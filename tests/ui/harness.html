@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- コンポーネントテスト用の土台。?component=名前 の部品だけを置く(?track= で選ぶトラック) -->
+<html lang="ja">
+<head><meta charset="utf-8"><title>component test</title><link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<div id="top"></div>
+<div id="arr"><div id="tl"></div><div id="ph"><i></i></div></div>
+<div id="split"></div>
+<div id="bot"><div id="tabs"></div><div id="pane"></div></div>
+<script type="module">
+import { $, h, inField } from '/static/core/dom.js';
+import { createApp } from '/static/core/app.js';
+
+const q = new URLSearchParams(location.search), name = q.get('component');
+const app = createApp(), S = app.s;
+window.daw = app;
+await app.loadCatalog(); await app.loadStems();
+
+const load = path => import(`/static/components/${path}.js`);
+const mod = await load(name);
+const tl = () => { const el = $('#tl'); el.textContent = ''; return el; };
+const pane = () => { const el = $('#pane'); el.textContent = ''; return el; };
+const column = child => pane().append(h('div', { id: 'rcol' }, child));
+const MOUNT = {
+  'control-bar': () => { const bar = mod.mountControlBar(app); app.views.bar = bar.update; },
+  'ruler': () => { app.views.arrange = () => tl().append(mod.rulerRow(app)); },
+  'chord-track': () => { app.views.arrange = () => tl().append(mod.chordRow(app)); },
+  'track-header': () => { app.views.arrange = () => tl().append(...S.P.tracks.map(t => h('div', { class: 'row2' }, mod.trackHeader(app, t)))); },
+  'track-lane': () => { app.views.arrange = () => tl().append(...S.P.tracks.map(t => h('div', { class: 'row2' }, mod.trackLane(app, t)))); app.keys.lanes = e => mod.laneKeys(app, e); },
+  'arrangement': () => { app.views.arrange = () => mod.renderArrangement(app); },
+  'bottom-panel': () => { app.views.bottom = () => mod.renderBottomPanel(app); mod.mountSplitter(app); },
+  'inspector': () => { app.views.bottom = () => pane().append(mod.inspector(app, app.sel())); },
+  'piano-roll': () => { app.views.bottom = () => column(mod.pianoRoll(app, app.sel())); app.keys.roll = e => mod.rollKeys(app, e); },
+  'velocity-lane': () => { app.views.bottom = () => column(mod.velocityLane(app, app.sel())); },
+  'library': () => { app.views.bottom = () => mod.library(app, pane()); },
+  'code-pane': () => { app.views.bottom = () => mod.codePane(app, pane()); },
+};
+MOUNT[name]();
+await app.loadPresets();
+app.setTool(S.tool);
+document.addEventListener('keydown', e => { if (!inField(e.target)) app.keys.lanes?.(e) || app.keys.roll?.(e); });
+const { projects } = await app.api('/api/projects');
+await app.loadProject(projects[0]);
+if (q.get('track')) { S.selId = q.get('track'); app.render(); app.renderBottom(); }
+window.dawReady = true;
+</script>
+</body>
+</html>

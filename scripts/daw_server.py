@@ -5,7 +5,8 @@
 
 http://127.0.0.1:<port>/ を開く。127.0.0.1 にしか待ち受けない(外部からは見えない)。標準ライブラリのみ。
 - 画面: トラックのタイムライン、ピアノロール、コード進行、stem・コード進行プリセットのライブラリ。
-- ホットリロード: stems/・presets/・work/daw/ のファイルや画面(daw_static/index.html)が更新されると、画面が自動でリロードされる。サーバーのコード(scripts/daw_*.py)が更新されたら、サーバーが自分で再起動する。
+- 画面は daw_static/ の index.html と、部品ごとの JavaScript(core/・components/)・CSS。/static/ で配る。
+- ホットリロード: stems/・presets/・work/daw/ のファイルや画面(daw_static/)が更新されると、画面が自動でリロードされる。サーバーのコード(scripts/daw_*.py)が更新されたら、サーバーが自分で再起動する。
 - 再生: ▶ は Sonic Pi の本物の音(ヘッドレスで常駐させた Sonic Pi に、再生位置から先のコードを送る。スピーカーから鳴る)。stem の試聴だけはブラウザの簡易音。
 """
 
@@ -52,6 +53,7 @@ class Player:
         self.replies: list[str] = []
         self.stopper: threading.Timer | None = None
         self.seq = 0
+        self.started, self.seconds = 0.0, 0.0   # 鳴らし始めた時刻と 1 周の長さ(seconds = 0 は停止中)
 
     def start(self) -> None:
         with self.lock:
@@ -105,17 +107,31 @@ class Player:
             self._send(f"PLAY {f}")
             beats = sliced["bars"] * sliced["meter"]
             seconds = beats * 60 / sliced["bpm"]
+            self.started, self.seconds = time.monotonic(), seconds
             if not body.get("loop"):
-                self.stopper = threading.Timer(seconds + 2.5, self.stop)   # 最後の余韻(リバーブなど)を待ってから止める
-                self.stopper.daemon = True
-                self.stopper.start()
+                self._stop_later(seconds)
         return {"ok": True, "seconds": round(seconds, 2), "check": check["output"] if check["code"] else ""}
+
+    def _stop_later(self, seconds: float) -> None:
+        self.stopper = threading.Timer(seconds + 2.5, self.stop)   # 最後の余韻(リバーブなど)を待ってから止める
+        self.stopper.daemon = True
+        self.stopper.start()
+
+    def set_loop(self, loop: bool) -> None:
+        """再生中の繰り返しの入り切り。コードは鳴り続けるので、停止の予約だけを変える。"""
+        with self.lock:
+            if self.stopper:
+                self.stopper.cancel()
+                self.stopper = None
+            if not loop and self.seconds:
+                self._stop_later(self.seconds - (time.monotonic() - self.started) % self.seconds)
 
     def stop(self) -> None:
         with self.lock:
             if self.stopper:
                 self.stopper.cancel()
                 self.stopper = None
+            self.seconds = 0.0
             if self.proc and self.proc.poll() is None:
                 try:
                     self._send("STOP")
@@ -137,10 +153,23 @@ PLAYER = Player()
 BOOT = str(time.time())  # 起動のたびに変わる(サーバーのコードが更新されて再起動したら、画面もリロードさせる)
 
 
+STATIC_TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
+
+
+def static_files() -> list[Path]:
+    return sorted(f for f in STATIC.rglob("*") if f.suffix in (".html", *STATIC_TYPES))
+
+
+def static_file(rel: str) -> Path | None:
+    """/static/<rel> で配るファイル。daw_static/ の中の .js と .css だけ。"""
+    f = (STATIC / rel).resolve()
+    return f if f.suffix in STATIC_TYPES and f.is_relative_to(STATIC.resolve()) and f.is_file() else None
+
+
 def version() -> str:
     """画面のホットリロード用。画面・stem・プリセット・曲のファイルの更新時刻と、サーバーの起動時刻から決まる文字列。"""
     h = hashlib.sha1(BOOT.encode())
-    files = [STATIC / "index.html", *sorted(codegen.STEMS.glob("*.json")), *sorted(codegen.PRESETS_DIR.glob("*.json")),
+    files = [*static_files(), *sorted(codegen.STEMS.glob("*.json")), *sorted(codegen.PRESETS_DIR.glob("*.json")),
              *(sorted(PROJECTS.glob("*.json")) if PROJECTS.is_dir() else [])]
     for f in files:
         try:
@@ -154,6 +183,21 @@ def project_path(name: str) -> Path:
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", name or ""):
         raise ValueError("プロジェクト名は英数字・_・- のみ(40 字まで)")
     return PROJECTS / f"{name}.json"
+
+
+def rename_project(old_name: str, new_name: str) -> None:
+    """曲の改名。同じ名前の曲があれば断る(macOS は大文字小文字を区別しないので、違いがそれだけの名前も同じ)。"""
+    old, new = project_path(old_name), project_path(new_name)
+    if not old.is_file():
+        raise ValueError("曲が見つかりません")
+    if any(f.name.lower() == new.name.lower() and f.name != old.name for f in PROJECTS.glob("*.json")):
+        raise FileExistsError(f"「{new_name}」は既にあります。別の名前にしてください")
+    data = {**json.loads(old.read_text(encoding="utf-8")), "name": new_name}
+    code = codegen.generate(data)   # 失敗するなら、何も変える前に
+    old.rename(new)
+    new.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    old.with_suffix(".rb").unlink(missing_ok=True)
+    new.with_suffix(".rb").write_text(code, encoding="utf-8")
 
 
 def check_code(code: str) -> dict:
@@ -207,6 +251,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if u.path in ("/", "/index.html"):
                 return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
+            if u.path.startswith("/static/"):
+                f = static_file(unquote(u.path.removeprefix("/static/")))
+                return self._send(200, f.read_bytes(), STATIC_TYPES[f.suffix]) if f else self._err("見つかりません", 404)
             if u.path == "/api/catalog":
                 return self._json(codegen.catalog())
             if u.path.startswith("/api/sample/"):
@@ -252,6 +299,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/stop":
                 PLAYER.stop()
                 return self._json({"ok": True})
+            if path == "/api/loop":
+                PLAYER.set_loop(bool(body.get("loop")))
+                return self._json({"ok": True})
             if path == "/api/player":
                 PLAYER.start()
                 return self._json({"ok": True, **PLAYER.status()})
@@ -262,6 +312,12 @@ class Handler(BaseHTTPRequestHandler):
                 f.write_text(json.dumps(body["project"], ensure_ascii=False, indent=1), encoding="utf-8")
                 f.with_suffix(".rb").write_text(codegen.generate(body["project"]), encoding="utf-8")  # 生成コードも常に最新にする(古い .rb を Sonic Pi で鳴らして「反映されない」を防ぐ)
                 return self._json({"version": version(), "ok": True, "name": proj["name"]})
+            if path == "/api/project/rename":
+                try:
+                    rename_project(str(body["from"]), str(body["to"]))
+                except FileExistsError as e:
+                    return self._err(str(e), 409)
+                return self._json({"version": version(), "ok": True})
             if path == "/api/preset":
                 pr = codegen.validate_preset(body["preset"])
                 pid = codegen.ident(body.get("id") or pr["name"], "") or "preset_" + hashlib.md5(pr["name"].encode()).hexdigest()[:6]
