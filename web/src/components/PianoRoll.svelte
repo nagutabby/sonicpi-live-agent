@@ -6,6 +6,7 @@
   import { clamp, track } from '../lib/dom';
   import { fitBars } from '../lib/edits';
   import { CELLS_PER_BEAT, HI, LO, MAX_BARS, NAMES, PCN, RH, SCALES, colorOf, midi, noteName, quantVel, velOpacity } from '../lib/music';
+  import { isClash } from '../lib/mine';
   import { sameSpot } from '../lib/roll';
   import type { Note, Track } from '../lib/types';
   import { edgeW, velWheel } from '../lib/widgets';
@@ -146,7 +147,7 @@
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div class="rlayer" bind:this={layer} style="position:absolute;left:48px;top:0;width:{tc * RCW}px;height:{(HI - LO + 1) * RH}px" onpointerdown={layerDown} oncontextmenu={ev => ev.preventDefault()}>
       {#each t.notes! as n (n)}
-        <div class={['nt', s.nsel.has(n) && 'sel']} style="background:{kc};opacity:{velOpacity(n[3])};left:{left(n)}px;top:{top(n)}px;width:{n[2] * CELLS_PER_BEAT * RCW - 1}px"
+        <div class={['nt', s.nsel.has(n) && 'sel', isClash(app, t, n) && 'clash']} style="background:{kc};opacity:{velOpacity(n[3])};left:{left(n)}px;top:{top(n)}px;width:{n[2] * CELLS_PER_BEAT * RCW - 1}px"
           title="velocity {n[3]}(⌥+スクロールで変更。選択中の音はまとめて)"
           onwheel={ev => wheel(ev, n)} onpointerdown={ev => noteDown(ev, n)}
           oncontextmenu={ev => { ev.preventDefault(); remove(s.nsel.has(n) ? [...s.nsel] : [n]); }}

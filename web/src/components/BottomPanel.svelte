@@ -3,9 +3,10 @@
   import type { App } from '../lib/app.svelte';
   import CodePane from './CodePane.svelte';
   import Library from './Library.svelte';
+  import MelodyMine from './MelodyMine.svelte';
   import EditorPane from './parts/EditorPane.svelte';
   let { app }: { app: App } = $props();
-  const TABS = [['edit', 'エディタ'], ['stems', 'ライブラリ(stem・プリセット)'], ['code', 'Sonic Pi コード']] as const;
+  const TABS = [['edit', 'エディタ'], ['stems', 'ライブラリ(stem・プリセット)'], ['code', 'Sonic Pi コード'], ['mine', 'メロディ採掘']] as const;
 </script>
 
 <div id="tabs">
@@ -15,6 +16,7 @@
   {#if app.s.P}
     {#if app.s.tab === 'stems'}<Library {app} />
     {:else if app.s.tab === 'code'}<CodePane {app} />
+    {:else if app.s.tab === 'mine'}<MelodyMine {app} />
     {:else}<EditorPane {app} />{/if}
   {/if}
 </div>

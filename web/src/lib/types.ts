@@ -37,7 +37,10 @@ export interface Project {
   prog: (Chord | null)[];
   markers?: { bar: number; name: string }[];
   tracks: Track[];
+  shelf?: Fragment[];   // メロディ採掘で拾った断片(曲には鳴らさない)
 }
+/** 素材から切り出した 1〜2 小節。音の位置は断片の頭からの拍。from = 素材の何小節目から拾ったか */
+export interface Fragment { name: string; from: number; bars: 1 | 2; notes: Note[] }
 export interface Stem { id: string; name: string; kind: Kind; voice: Voice; description?: string; source?: string }
 export interface Preset { id: string; name: string; project: Project }
 export interface Catalog {

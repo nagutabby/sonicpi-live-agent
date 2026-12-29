@@ -324,3 +324,18 @@ def test_sample_voice_vibrato_modulates_rate():
     assert v["vibrato"] == 0.3 and v["vibrato_rate"] == 12 and v["vibrato_delay"] == 0.25   # 範囲外は直す / 省略は既定
     code = g.generate(pr)
     assert "Math.sin(2 * Math::PI * 12 * k * 60.0 / current_bpm)" in code and "control s, rate:" in code
+
+
+def test_採掘の棚は曲と一緒に残る():
+    p = g.validate({"bars": 4, "shelf": [{"name": "A", "from": 3, "bars": 2, "notes": [[0, "C5", 1], [7.5, "eb5", 4]]}]})
+    assert p["shelf"] == [{"name": "A", "from": 3, "bars": 2, "notes": [[0, "c5", 1, 60], [7.5, "eb5", 0.5, 60]]}]
+
+
+def test_音のない断片は棚に残さず_棚がなければ項目もない():
+    assert "shelf" not in g.validate({"bars": 4, "shelf": [{"bars": 1, "notes": []}]})
+    assert "shelf" not in g.validate({"bars": 4})
+
+
+def test_プリセットには棚を入れない():
+    project = {"bars": 4, "shelf": [{"bars": 1, "notes": [[0, "c5", 1]]}]}
+    assert "shelf" not in g.validate_preset({"name": "x", "project": project})["project"]

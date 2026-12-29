@@ -27,6 +27,7 @@ pnpm test -t "空白をクリック"    # 名前で絞る
 | `Library.svelte`(stem・プリセット) | `library.test.ts` |
 | `CodePane.svelte` | `code-pane.test.ts` |
 | `BottomPanel.svelte`(タブ・高さ) | `bottom-panel.test.ts` |
+| `MelodyMine.svelte`(メロディ採掘のタブ) | `melody-mine.test.ts` |
 
 - 部品のテストは、その部品だけを置いた土台(`web/src/harness/`)で動かす: `daw.open(曲, { only: 'piano-roll', track: 'mel' })`。
 - **部品をまたぐ動き**(全体のキー、D の削除、⌘Z、拡大、ある部品の操作が別の部品に出ること)は `app.test.ts` に書き、画面全体を開く(`daw.open()`)。

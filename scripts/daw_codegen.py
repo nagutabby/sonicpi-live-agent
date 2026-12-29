@@ -70,6 +70,7 @@ def legacy_level_vel(ch: str) -> int:
 MAX_NOTES = 4096   # 1 トラックの音の最大数(超えた分は末尾から捨てられる)
 MAX_TRACKS = 40   # トラックの最大数(超えた分は末尾から捨てられる)
 MAX_BARS = 128   # 曲の最大小節数
+MAX_SHELF = 32   # メロディ採掘の棚に置ける断片の数
 INT_PARAMS = {"bits", "sample_rate", "vowel_sound", "voice"}
 ENVS = ("pluck", "stab", "pad", "swell")
 PITCH = re.compile(r"^([a-g])([sb]?)(-?\d)$")
@@ -272,6 +273,39 @@ def fx_track(t: dict, tid: str, v: dict, want: int) -> dict:
     return out
 
 
+def norm_notes(raw, beats_total: float, res: int) -> list:
+    """音程つきの音 [拍の位置, 音名, 長さ, ベロシティ, (ベンド)] を正規化する。"""
+    notes = []
+    note_res = res * 2
+    for n in (raw or [])[:MAX_NOTES]:
+        beat = round(num(n[0], 0, beats_total - 0.125, 0) * note_res) / note_res   # 音の位置・長さは 0.125 拍刻み(溜めなどの微妙なずらし用)
+        ln = max(round(num(n[2], 0.125, beats_total, 0.5) * note_res) / note_res, 1 / note_res)
+        pitch_sym(n[1])
+        if len(n) > 3 and n[3] is not None:
+            vel = quant_vel(n[3])
+        else:
+            vel = VEL_DEFAULT
+        item = [beat, str(n[1]).lower(), min(ln, beats_total - beat), vel]
+        if len(n) > 4 and num(n[4], -24, 24, 0):   # ピッチベンド(半音): 音の長さをかけて、この分だけ音程が動く
+            item.append(round(num(n[4], -24, 24, 0), 2))
+        notes.append(item)
+    notes.sort(key=lambda x: (x[0], name_midi(x[1])))
+    return notes
+
+
+def norm_shelf(raw, meter: int, res: int) -> list:
+    """メロディ採掘で拾った断片の棚。曲には鳴らさないが、曲と一緒に残す。"""
+    out = []
+    for i, f in enumerate((raw if isinstance(raw, list) else [])[:MAX_SHELF]):
+        if not isinstance(f, dict):
+            continue
+        bars = 1 if f.get("bars") == 1 else 2
+        notes = norm_notes(f.get("notes"), bars * meter, res)
+        if notes:
+            out.append({"name": str(f.get("name") or f"断片{i + 1}")[:16], "from": int(num(f.get("from"), 0, MAX_BARS - 1, 0)), "bars": bars, "notes": notes})
+    return out
+
+
 def validate(project: dict) -> dict:
     """範囲外・不正な値は直すか、ValueError。戻り値は正規化したプロジェクト。"""
     cat = catalog()
@@ -347,21 +381,7 @@ def validate(project: dict) -> dict:
             raw = t.get("notes")
             if raw is None and t.get("steps"):  # 古い形式(コード進行に従うグリッド)は、音程つきの音に直す
                 raw = legacy_notes(kind, str(t["steps"]), [c or tonic for c in prog], res, cells_bar, int(num(t.get("octave"), 2, 6, 4)))
-            notes = []
-            note_res = res * 2
-            for n in (raw or [])[:MAX_NOTES]:
-                beat = round(num(n[0], 0, beats_total - 0.125, 0) * note_res) / note_res   # 音の位置・長さは 0.125 拍刻み(溜めなどの微妙なずらし用)
-                ln = max(round(num(n[2], 0.125, beats_total, 0.5) * note_res) / note_res, 1 / note_res)
-                pitch_sym(n[1])
-                if len(n) > 3 and n[3] is not None:
-                    vel = quant_vel(n[3])
-                else:
-                    vel = VEL_DEFAULT
-                item = [beat, str(n[1]).lower(), min(ln, beats_total - beat), vel]
-                if len(n) > 4 and num(n[4], -24, 24, 0):   # ピッチベンド(半音): 音の長さをかけて、この分だけ音程が動く
-                    item.append(round(num(n[4], -24, 24, 0), 2))
-                notes.append(item)
-            notes.sort(key=lambda x: (x[0], name_midi(x[1])))
+            notes = norm_notes(raw, beats_total, res)
             tracks.append({"id": tid, "name": str(t.get("name") or tid)[:24], "kind": kind, "voice": voice,
                            "notes": notes, "mute": bool(t.get("mute")), "solo": bool(t.get("solo"))})
             continue
@@ -397,8 +417,12 @@ def validate(project: dict) -> dict:
     for x in tracks:
         if x["kind"] == "fx":  # 存在しないトラックは外す。空 = 全トラック
             x["targets"] = [i for i in x["targets"] if i in music]
-    return {"name": ident(project.get("name"), "song"), "bpm": bpm, "bars": bars, "meter": meter, "res": res,
-            "key": {"root": key_root, "scale": key_scale}, "prog": prog, "markers": markers, "tracks": tracks}
+    out = {"name": ident(project.get("name"), "song"), "bpm": bpm, "bars": bars, "meter": meter, "res": res,
+           "key": {"root": key_root, "scale": key_scale}, "prog": prog, "markers": markers, "tracks": tracks}
+    shelf = norm_shelf(project.get("shelf"), meter, res)
+    if shelf:
+        out["shelf"] = shelf
+    return out
 
 
 def slice_project(project: dict, start_cell: int = 0, end_cell: int | None = None) -> dict:
@@ -790,6 +814,7 @@ def validate_preset(d: dict) -> dict:
     if not name:
         raise ValueError("名前が空です")
     p = validate(d.get("project") or {})
+    p.pop("shelf", None)  # 採掘の棚は作業中のメモ。プリセットには入れない
     for t in p["tracks"]:
         t["mute"] = t["solo"] = False  # ミュート/ソロは保存しない
     return {"name": name, "description": str(d.get("description") or "")[:120], "project": p}

@@ -5,6 +5,7 @@ import { SvelteSet } from 'svelte/reactivity';
 import { createAudio, type Audio } from './audio';
 import { qs, clamp } from './dom';
 import { CELLS_PER_BEAT } from './music';
+import type { MineState } from './mine';
 import type { Catalog, Note, Preset, Project, Stem, Track } from './types';
 
 const stored = (key: string, fallback: string) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
@@ -26,6 +27,7 @@ export function createApp() {
     RCW: 24, curRoll: null as RollHandle | null,
     hist: [] as string[], future: [] as string[],   // 元に戻す・やり直す(曲の JSON)
     playing: false, waiting: false,
+    mine: null as MineState | null,   // メロディ採掘(lib/mine.ts)
     fs: false, menu: false, msg: { text: '', warn: false },
     stemQ: '', stemK: '', showUserStems: stored('showUserStems', '') === '1',
   });

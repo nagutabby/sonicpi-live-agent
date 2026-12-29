@@ -2,6 +2,7 @@
 import type { App } from './app.svelte';
 import { qs, clamp } from './dom';
 import { CELLS_PER_BEAT, NAMES, ampOf, midi } from './music';
+import type { PreviewEvent } from './mine';
 import type { Chord, Track } from './types';
 
 export interface Audio {
@@ -13,12 +14,15 @@ export interface Audio {
   loopChanged(): void;
   blip(m: number, t: Track): void;
   audition(t: Pick<Track, 'kind' | 'voice'>): Promise<void>;
+  /** 短い範囲を繰り返し鳴らす(ブラウザの簡易音)。source は周ごとに呼ぶので、鳴らす内容を途中で変えられる */
+  preview(source: () => { events: PreviewEvent[]; beats: number }, onLap: (lap: number) => void, onStop: () => void): void;
+  previewStop(): void;
 }
 
 export function createAudio(app: App): Audio {
   const S = app.s;
   let ac: AudioContext = null!, master: GainNode = null!;
-  const dest: AudioNode | null = null;
+  let dest: AudioNode | null = null;   // 鳴らす先(繰り返し試聴は、止めたら予約した音も消せるように別の口を使う)
   const init = () => { if (ac) return; ac = new AudioContext(); const comp = ac.createDynamicsCompressor(); master = ac.createGain(); master.gain.value = .6; master.connect(comp); comp.connect(ac.destination); };
   function pan(node: AudioNode, p: number) { if (!ac.createStereoPanner) return node; const s = ac.createStereoPanner(); s.pan.value = p; node.connect(s); return s; }
   const sampleBuf: Record<string, AudioBuffer | null> = {}, sampleLoading: Record<string, Promise<AudioBuffer | null>> = {};
@@ -61,7 +65,38 @@ export function createAudio(app: App): Audio {
   /* ▶ は Sonic Pi の本物の音(サーバーの常駐 Sonic Pi に、再生位置から先のコードを送る)。縦線は経過時間から出すので、数十 ms ずれることがある */
   let t0 = 0, seg: { from: number; first: number; back: number; lap: number } = null!, token = 0, endAt = Infinity;   // endAt = 繰り返さないとき、止める位置(マス。再生開始から)
   const LEAD = .5;   // Sonic Pi が音を先行して予約する時間(秒)。縦線をこの分だけ遅らせる
+  let pv: { timer: ReturnType<typeof setInterval>; out: GainNode; onStop: () => void } | null = null;
+  function previewStop() {
+    if (!pv) return;
+    clearInterval(pv.timer); pv.out.disconnect(); const done = pv.onStop; pv = null; done();
+  }
+  function preview(source: () => { events: PreviewEvent[]; beats: number }, onLap: (lap: number) => void, onStop: () => void) {
+    previewStop(); init(); ac.resume();
+    const out = ac.createGain(); out.connect(master);
+    let cur = source(), i = 0, lap = 0, head = ac.currentTime + .08;
+    for (const e of cur.events) { const t = S.P.tracks.find(x => x.id === e.tid); if (t?.kind === 'drum') loadSample(t.voice.name); }
+    const tick = () => {
+      const sec = 60 / S.P.bpm, horizon = ac.currentTime + .15;
+      for (;;) {
+        if (i >= cur.events.length) {
+          if (head + cur.beats * sec > horizon) return;
+          head += cur.beats * sec; i = 0; cur = source(); onLap(++lap); continue;
+        }
+        const e = cur.events[i]!, when = head + e.beat * sec;
+        if (when > horizon) return;
+        i++;
+        const t = S.P.tracks.find(x => x.id === e.tid); if (!t) continue;
+        dest = out;
+        if (e.midi === undefined) drum(t.voice.name, when, ampOf(t, e.vel), t.voice.pan!);
+        else tone(t, e.midi, when, e.len * sec, ampOf(t, e.vel) * .25);
+        dest = null;
+      }
+    };
+    pv = { timer: setInterval(tick, 25), out, onStop };
+    tick();
+  }
   async function start() {
+    previewStop();
     const my = ++token, [rs, re] = region(), from = S.cursor >= rs && S.cursor < re ? S.cursor : rs;
     app.say('Sonic Pi を準備中…(最初の1回は数秒〜十数秒かかります)'); S.waiting = true;
     try {
@@ -72,6 +107,7 @@ export function createAudio(app: App): Audio {
     } catch (e: any) { app.say(e.message, 1); } finally { S.waiting = false; }
   }
   function stop() {
+    previewStop();
     token++; if (S.playing) app.api('/api/stop', {}).catch(() => {}); if (rec && S.playing) document.title = 'REC_END';
     S.playing = false; app.say(''); app.setPlayhead(S.cursor);
   }
@@ -91,7 +127,7 @@ export function createAudio(app: App): Audio {
     const pos = cells < seg.first ? seg.from + cells : seg.back + (cells - seg.first) % seg.lap; app.setPlayhead(pos); app.follow(pos); requestAnimationFrame(frame);
   }
   return {
-    start, stop, seek, hit, chordBlip, loopChanged,
+    start, stop, seek, hit, chordBlip, loopChanged, preview, previewStop,
     blip: (m: number, t: Track) => { init(); ac.resume(); tone(t, m, ac.currentTime, .25, ampOf(t, S.lastVel) * .25); },
     audition: async (t: Pick<Track, 'kind' | 'voice'>) => {
       if (t.kind === 'fx') { app.say('エフェクトは単独では鳴りません。▶ で曲を鳴らして確かめます'); return; }

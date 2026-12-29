@@ -8,6 +8,7 @@
   import ControlBar from '../components/ControlBar.svelte';
   import Inspector from '../components/Inspector.svelte';
   import Library from '../components/Library.svelte';
+  import MelodyMine from '../components/MelodyMine.svelte';
   import PianoRoll from '../components/PianoRoll.svelte';
   import Ruler from '../components/Ruler.svelte';
   import TrackHeader from '../components/TrackHeader.svelte';
@@ -65,6 +66,7 @@
       {#if ready && S.P}
         {#if name === 'library'}<Library {app} />
         {:else if name === 'code-pane'}<CodePane {app} />
+        {:else if name === 'melody-mine'}<MelodyMine {app} />
         {:else if selected}
           {#key selected}
             {#if name === 'inspector'}<Inspector {app} t={selected} />
