@@ -1,0 +1,16 @@
+---
+import App from '../components/App.svelte';
+import '../styles/app.css';
+---
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonic Pi DAW</title>
+</head>
+<body>
+<!-- 画面の中身は、部品(components/)が作る。組み立ては App.svelte -->
+<App client:only="svelte" />
+</body>
+</html>

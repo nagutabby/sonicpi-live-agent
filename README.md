@@ -18,9 +18,10 @@
 
 ## セットアップ
 ```sh
-brew install uv ffmpeg mpv ruby
+brew install uv ffmpeg mpv ruby node pnpm
 brew install --cask sonic-pi
 uv sync
+cd web && pnpm install && pnpm build && cd ..   # DAW の画面(Astro + Svelte)をビルド。画面のソースを直したあとも実行する
 scripts/setup.sh        # 不足の確認
 ```
 
@@ -33,8 +34,15 @@ uv run scripts/wav_stats.py work/renders/current_v1.wav
 scripts/play.sh work/renders/current_v1.wav              # 試聴
 ```
 
+## DAW(画面で作曲・確認)
+```sh
+uv run scripts/daw_server.py --open   # http://127.0.0.1:8765/
+```
+
 ## 開発
-`uv run ruff check .` / `uv run pytest` / `shellcheck scripts/*.sh`
+- Python: `uv run ruff check .` / `uv run pytest`
+- 画面(`web/` に移動して実行): `pnpm check`(型)/ `pnpm test`(仕様テスト。Google Chrome が要る)/ `pnpm dev`(開発サーバー。API は起動中の `daw_server.py` に中継する)
+- シェル: `shellcheck scripts/*.sh`
 
 ## ライセンス
 | 対象 | ライセンス |

@@ -5,8 +5,8 @@
 
 http://127.0.0.1:<port>/ を開く。127.0.0.1 にしか待ち受けない(外部からは見えない)。標準ライブラリのみ。
 - 画面: トラックのタイムライン、ピアノロール、コード進行、stem・コード進行プリセットのライブラリ。
-- 画面は daw_static/ の index.html と、部品ごとの JavaScript(core/・components/)・CSS。/static/ で配る。
-- ホットリロード: stems/・presets/・work/daw/ のファイルや画面(daw_static/)が更新されると、画面が自動でリロードされる。サーバーのコード(scripts/daw_*.py)が更新されたら、サーバーが自分で再起動する。
+- 画面は web/(Astro + Svelte)のビルド結果 web/dist/ を配る。初回と画面を直したあとは `cd web && pnpm build`。
+- ホットリロード: stems/・presets/・work/daw/ のファイルや画面のビルド結果(web/dist/)が更新されると、画面が自動でリロードされる。サーバーのコード(scripts/daw_*.py)が更新されたら、サーバーが自分で再起動する。
 - 再生: ▶ は Sonic Pi の本物の音(ヘッドレスで常駐させた Sonic Pi に、再生位置から先のコードを送る。スピーカーから鳴る)。stem の試聴だけはブラウザの簡易音。
 """
 
@@ -33,7 +33,9 @@ import daw_codegen as codegen
 import sonicpi
 from common import ROOT, WORK
 
-STATIC = Path(__file__).resolve().parent / "daw_static"
+WEB = ROOT / "web"
+STATIC = WEB / "dist"   # cd web && pnpm build の出力
+BUILD_HINT = "画面がビルドされていません。cd web && pnpm install && pnpm build を実行してください(このページは自動で読み直します)"
 PROJECTS = WORK / "daw"
 
 
@@ -159,17 +161,28 @@ PLAYER = Player()
 BOOT = str(time.time())  # 起動のたびに変わる(サーバーのコードが更新されて再起動したら、画面もリロードさせる)
 
 
-STATIC_TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
+STATIC_TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
 
 
 def static_files() -> list[Path]:
-    return sorted(f for f in STATIC.rglob("*") if f.suffix in (".html", *STATIC_TYPES))
+    return sorted(f for f in STATIC.rglob("*") if f.suffix in STATIC_TYPES)
 
 
 def static_file(rel: str) -> Path | None:
-    """/static/<rel> で配るファイル。daw_static/ の中の .js と .css だけ。"""
+    """/<rel> で配るファイル。web/dist/ の中の .html・.js・.css だけ。"""
     f = (STATIC / rel).resolve()
     return f if f.suffix in STATIC_TYPES and f.is_relative_to(STATIC.resolve()) and f.is_file() else None
+
+
+def stale_build() -> str | None:
+    """画面のビルドがない・古いときの注意。古いままだと、直した内容が画面に出ない。"""
+    index = STATIC / "index.html"
+    if not index.is_file():
+        return BUILD_HINT
+    sources = [f for f in (WEB / "src").rglob("*") if f.is_file()]
+    if any(f.stat().st_mtime > index.stat().st_mtime for f in sources):
+        return "画面のソース(web/src/)がビルドより新しいです。cd web && pnpm build を実行してください"
+    return None
 
 
 def version() -> str:
@@ -255,11 +268,8 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         try:
-            if u.path in ("/", "/index.html"):
-                return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
-            if u.path.startswith("/static/"):
-                f = static_file(unquote(u.path.removeprefix("/static/")))
-                return self._send(200, f.read_bytes(), STATIC_TYPES[f.suffix]) if f else self._err("見つかりません", 404)
+            if not u.path.startswith("/api/"):
+                return self._serve_static(u.path)
             if u.path == "/api/catalog":
                 return self._json(codegen.catalog())
             if u.path.startswith("/api/sample/"):
@@ -277,6 +287,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(codegen.validate(json.loads(project_path(q.get("name", "")).read_text(encoding="utf-8"))))
         except (ValueError, FileNotFoundError) as e:
             return self._err(str(e))
+        self._err("見つかりません", 404)
+
+    def _serve_static(self, path: str) -> None:
+        f = static_file("index.html" if path == "/" else unquote(path.lstrip("/")))
+        if f:
+            return self._send(200, f.read_bytes(), STATIC_TYPES[f.suffix])
+        if path in ("/", "/index.html"):   # 未ビルド、またはビルドの最中
+            page = f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="2"><p>{BUILD_HINT}</p>'
+            return self._send(503, page.encode(), STATIC_TYPES[".html"])
         self._err("見つかりません", 404)
 
     def _serve_sample(self, name: str) -> None:
@@ -384,6 +403,8 @@ def main() -> None:
     a = ap.parse_args()
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
     url = f"http://127.0.0.1:{a.port}/"
+    if warning := stale_build():
+        print(f"[daw] 注意: {warning}", file=sys.stderr, flush=True)
     print(f"DAW ビューを起動しました: {url}(Ctrl+C で終了。このPCからだけ見えます)", flush=True)
     if a.open:
         webbrowser.open(url)

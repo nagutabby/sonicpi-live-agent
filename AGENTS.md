@@ -51,7 +51,7 @@
 
 曲づくりは、**DAW のファイルを読み書きして行う**(Sonic Pi のコードは手書きしない。DAW が生成する)。ユーザーは GUI(http://127.0.0.1:8765/)で見て・聴いて・直し、AI はファイルを書く。どちらが書いても同じファイルなので、混ぜて使える。
 
-**起動**: `uv run scripts/daw_server.py`(ローカル専用。起動済みか `curl -s localhost:8765/api/version` で確かめる)。ファイルを書き換えると、画面が自動でリロードされる(ユーザーが編集中のときは、保存のあとで反映される)。
+**起動**: `uv run scripts/daw_server.py`(ローカル専用。起動済みか `curl -s localhost:8765/api/version` で確かめる)。画面は `web/` のビルド結果を配るので、初回と画面のソースを直したあとは `cd web && pnpm install && pnpm build`(サーバーは起動時に、未ビルド・古いビルドを知らせる)。ファイルを書き換えると、画面が自動でリロードされる(ユーザーが編集中のときは、保存のあとで反映される)。
 
 **ファイル**
 
@@ -210,10 +210,10 @@ Drums → Bass → Chords → Melody →(任意: ボーカル。NEUTRINO の歌�
 
 ## テスト(仕様書)
 
-画面(`scripts/daw_static/`)の機能を足す・変える前に **`docs/test-spec.md` を読む**。画面の仕様は `tests/ui/` のテストが正(部品ごとに 1 ファイル、操作 1 つ = テスト 1 つ)。動きを変えるときは、先にテストを直してユーザーに確認する。テストを通すために期待値を書き換えたり消したりしない。
+画面(`web/src/`)の機能を足す・変える前に **`docs/test-spec.md` を読む**。画面の仕様は `web/tests/` のテストが正(部品ごとに 1 ファイル、操作 1 つ = テスト 1 つ)。動きを変えるときは、先にテストを直してユーザーに確認する。テストを通すために期待値を書き換えたり消したりしない。
 
 ## 開発メモ
 
-- 画面は `scripts/daw_static/`(ビルドなしの ES モジュール)。`main.js` が組み立て、`components/` が部品、`core/` が共有の状態と操作。部品は `app`(core/app.js)を通して状態を変える。`uv run pytest` は画面のテストも動かす(Google Chrome が要る。約 70 秒)。
+- 画面は `web/`(Astro + Svelte 5 + TypeScript の静的ビルド。`daw_server.py` が `web/dist/` を配る)。`src/pages/index.astro` が入口、`src/components/` が部品(`parts/` はその下請け)、`src/lib/` が共有の状態と操作。部品は `app`(`lib/app.svelte.ts`)を通して状態を変える。テストは `web/` で `pnpm test`(Vitest が Playwright で Google Chrome を動かす。約 40 秒、負荷が高いと数分)、型は `pnpm check`。`uv run pytest` は Python 側だけ。
 - Python は `uv`。`uv sync` → `uv run pytest` → `uv run ruff check .`。シェルは `shellcheck scripts/*.sh`。
 - 外部ツール: `Sonic Pi`(`brew install --cask sonic-pi`)と `ruby`、`ffmpeg`、`mpv`。`scripts/setup.sh` で確認。ボーカルには `NEUTRINO`(既定 `~/neutrino`、`.env` の `NEUTRINO_DIR` で変更)を使う。配置は読み取り専用で、実行時に `bin/` の実行権限と quarantine 属性の解除(`xattr -dr com.apple.quarantine`)が要る場合は、ユーザー自身に実行してもらう。

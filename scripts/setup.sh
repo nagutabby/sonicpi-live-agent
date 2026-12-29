@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 環境確認: uv / Sonic Pi / ruby / ffmpeg / mpv
+# 環境確認: uv / Sonic Pi / ruby / ffmpeg / mpv / node / pnpm / DAW の画面のビルド
 set -u
 # shellcheck source=lib.sh
 . "$(dirname "$0")/lib.sh"
@@ -15,5 +15,8 @@ SONIC_PI_APP_DIR="${SONIC_PI_APP:-/Applications/Sonic Pi.app}"
 if [ -f "$SONIC_PI_APP_DIR/Contents/Resources/app/server/ruby/bin/headless_boot.rb" ]; then ok "Sonic Pi(ライブコーディング本体。エージェントの試聴録音はヘッドレスで実時間)"; else ng "Sonic Pi(brew install --cask sonic-pi。標準外の場所なら .env に SONIC_PI_APP=/path/to/'Sonic Pi.app')"; fi
 if command -v ruby >/dev/null || [ -x "${SONIC_PI_RUBY:-}" ]; then ok "ruby(録音スクリプト用)"; else ng "ruby(brew install ruby。または .env に SONIC_PI_RUBY)"; fi
 if command -v mpv >/dev/null; then ok "mpv(試聴: scripts/play.sh)"; else ng "mpv(brew install mpv)"; fi
+if command -v node >/dev/null; then ok "node(DAW の画面のビルド)"; else ng "node(brew install node)"; fi
+if command -v pnpm >/dev/null; then ok "pnpm"; else ng "pnpm(brew install pnpm)"; fi
+if [ -f "$ROOT/web/dist/index.html" ]; then ok "DAW の画面(web/dist)"; else ng "DAW の画面が未ビルド(cd web && pnpm install && pnpm build)"; fi
 if [ "$MISSING" = 0 ]; then echo "すべて揃っています。"; else echo "不足があります。上の ✘ を解消してください。"; fi
 exit 0

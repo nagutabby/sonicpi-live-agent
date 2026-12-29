@@ -36,7 +36,7 @@ SERVER = "http://127.0.0.1:8765"
 CHROME = "Google Chrome"
 FLAG_WINDOW = (120, 80)   # ウィンドウの左上から、合図の四角を探す範囲(pt)
 TITLEBAR_PT = 32         # Chrome のアプリウィンドウの題名の帯の高さ(pt)
-SCHED_AHEAD = 0.5       # Sonic Pi が音を先行して予約する時間(秒)。画面の LEAD(daw_static/core/audio.js)と同じ値
+SCHED_AHEAD = 0.5       # Sonic Pi が音を先行して予約する時間(秒)。画面の LEAD(web/src/lib/audio.ts)と同じ値
 MIN_FLAG_PIXELS = 12      # マゼンタの画素がこの数以上あれば「合図あり」
 
 
