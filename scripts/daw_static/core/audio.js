@@ -50,10 +50,10 @@ export function createAudio(app) {
     const my = ++token, [rs, re] = region(), from = S.cursor >= rs && S.cursor < re ? S.cursor : rs;
     app.say('Sonic Pi を準備中…(最初の1回は数秒〜十数秒かかります)'); S.waiting = true; app.views.bar();
     try {
-      const sent = S.loop, r = await app.api('/api/play', { project: S.P, start_cell: from, end_cell: re, loop: sent });
+      const sent = S.loop, r = await app.api('/api/play', { project: S.P, start_cell: from, end_cell: re, loop: sent, loop_from: rs });
       if (my !== token) { app.api('/api/stop', {}).catch(() => {}); return; }
       if (r.check) app.say(r.check, 1); else app.say('Sonic Pi で再生中');
-      seg = { from, len: re - from }; t0 = performance.now() + LEAD * 1000; S.playing = true; endAt = S.loop ? Infinity : seg.len; if (sent !== S.loop) loopChanged(); if (rec) document.title = 'REC_PLAYING'; requestAnimationFrame(frame);
+      seg = { from, first: re - from, back: rs, lap: re - rs }; t0 = performance.now() + LEAD * 1000; S.playing = true; endAt = S.loop ? Infinity : seg.first; if (sent !== S.loop) loopChanged(); if (rec) document.title = 'REC_PLAYING'; requestAnimationFrame(frame);
     } catch (e) { app.say(e.message, 1); } finally { S.waiting = false; app.views.bar(); }
   }
   function stop() {
@@ -63,7 +63,8 @@ export function createAudio(app) {
   const elapsed = () => Math.max(0, (performance.now() - t0) / 1000) / stepSec();   // 再生開始からのマス数
   function loopChanged() {   // 再生中の入り切り: 切ったら今の周の終わりで止める。音は途切れさせない
     if (!S.playing) return;
-    endAt = S.loop ? Infinity : (Math.floor(elapsed() / seg.len) + 1) * seg.len;
+    const c = elapsed();
+    endAt = S.loop ? Infinity : c < seg.first ? seg.first : seg.first + (Math.floor((c - seg.first) / seg.lap) + 1) * seg.lap;
     app.api('/api/loop', { loop: S.loop }).catch(e => app.say(e.message, 1));
   }
   function seek(cell) { if (!S.playing) return; stop(); S.cursor = cell; start(); }
@@ -72,7 +73,7 @@ export function createAudio(app) {
     if (performance.now() >= t0) $('#recflag')?.remove();
     const cells = elapsed();
     if (cells >= endAt) { stop(); return; }
-    const pos = seg.from + cells % seg.len; app.setPlayhead(pos); app.follow(pos); requestAnimationFrame(frame);
+    const pos = cells < seg.first ? seg.from + cells : seg.back + (cells - seg.first) % seg.lap; app.setPlayhead(pos); app.follow(pos); requestAnimationFrame(frame);
   }
   return {
     start, stop, seek, hit, chordBlip, loopChanged,

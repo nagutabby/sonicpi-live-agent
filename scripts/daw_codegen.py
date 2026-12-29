@@ -569,20 +569,44 @@ def fx_opts(fx: dict) -> str:
     return ", ".join(f"{k}: {x:g}" for k, x in vals.items())
 
 
-def auto_loop(f: dict, sfx: str, pad: str, total: int) -> list[str]:
+def lap_head(name: str, args: str, total: int, lead_total: int | None) -> list[str]:
+    """live_loop の中の、音を順に鳴らす部分の始まり。lead_total があれば、1 周目だけ <name>_lead(途中からの分)を鳴らす。"""
+    if lead_total is None:
+        return ["  t = 0", f"  {name}.each do |{args}|", "    sleep b - t"]
+    return [f"  data, len = tick(:lap) == 0 ? [{name}_lead, {lead_total}] : [{name}, {total}]", "  t = 0", f"  data.each do |{args}|", "    sleep b - t"]
+
+
+def lap_tail(total: int, lead_total: int | None) -> list[str]:
+    return [f"  sleep {total if lead_total is None else 'len'} - t", "end"]
+
+
+def data_lines(name: str, literal: str, comment: str, lead: str | None) -> list[str]:
+    return [f"{name} = [{literal}]   # {comment}"] + ([] if lead is None else [f"{name}_lead = [{lead}]   # 1 周目(再生位置から)"])
+
+
+def auto_loop(f: dict, sfx: str, pad: str, total: int, lead_f: dict | None = None, lead_total: int | None = None) -> list[str]:
     """オートメーションの live_loop: 点と点の間を、<param>_slide でなめらかに動かす。"""
     au, fid = f["automation"], f["id"]
-    pts, prm = au["points"], au["param"]
-    segs = ", ".join(f"[{a[0]:g}, {b[0] - a[0]:g}, {b[1]:g}]" for a, b in zip(pts, pts[1:], strict=False))
-    lines = [f"auto_{fid}{sfx} = [{segs}]   # {f['name']}: [開始の拍, かける拍数, 行き先の値]",
-             f"live_loop :auto_{fid}{sfx} do", "  t = 0", f"  auto_{fid}{sfx}.each do |b, d, v|", "    sleep b - t",
+    prm = au["param"]
+
+    def segs(pts):
+        return ", ".join(f"[{a[0]:g}, {b[0] - a[0]:g}, {b[1]:g}]" for a, b in zip(pts, pts[1:], strict=False))
+
+    name = f"auto_{fid}{sfx}"
+    lines = [*data_lines(name, segs(au["points"]), f"{f['name']}: [開始の拍, かける拍数, 行き先の値]",
+                         None if lead_f is None else segs(lead_f["automation"]["points"])),
+             f"live_loop :{name} do", *lap_head(name, "b, d, v", total, lead_total),
              f"    control fx_{fid}{sfx}, {prm}_slide: d", f"    control fx_{fid}{sfx}, {prm}: v", "    t = b", "  end",
-             f"  sleep {total} - t", "end"]
+             *lap_tail(total, lead_total)]
     return [pad + ln for ln in lines]
 
 
-def generate(project: dict) -> str:
+def generate(project: dict, lead: dict | None = None) -> str:
+    """プロジェクトから Sonic Pi のコードを作る。lead(範囲の途中から後ろだけを切り出したプロジェクト)があれば、
+    各 live_loop の 1 周目だけ lead を鳴らし、2 周目から project 全体を繰り返す。"""
     p = validate(project)
+    head_of = {t["id"]: t for t in validate(lead)["tracks"]} if lead else {}
+    lead_total = validate(lead)["bars"] * p["meter"] if lead else None
     res, meter, bars = p["res"], p["meter"], p["bars"]
     out = [f"# {p['name']} / {p['bpm']:g} BPM / {bars} 小節 / key {p['key']['root']} {p['key']['scale']}",
            "# DAW 風 GUI(scripts/daw_server.py)が work/daw/ のプロジェクトから生成したコード。",
@@ -594,66 +618,82 @@ def generate(project: dict) -> str:
     fxs = [t for t in play if t["kind"] == "fx"]
     total = bars * meter
     loops: dict[str, list[str]] = {}   # トラック id -> live_loop の行
+
+    def hit_rows(t):
+        return ", ".join(f"[{h[0]:g}, {h[1]}]" for h in t["hits"])
+
+    def note_rows(t):
+        return ", ".join(f"[{n[0]:g}, {pitch_sym(n[1])}, {n[2]:g}, {n[3]}]" for n in t["notes"])
+
+    def bent_rows(rows):
+        return ", ".join(f"[{r[0]:g}, {pitch_sym(r[1])}, {r[2]:g}, {r[3]}, {r[4]:g}, {r[5]:g}, {r[6]:g}]" for r in rows)
+
+    def bends(t, lt, glide, force=False):
+        """ベンドつきの行 (全体, 1 周目)。どちらかにあれば、列の数をそろえて両方に作る。なければ (None, None)。"""
+        full, part = bend_rows(t["notes"], glide), bend_rows(lt["notes"], glide) if lt else None
+        if full is None and part is None and not force:
+            return None, None
+
+        def flat(ns):
+            return [[n[0], n[1], n[2], n[3], 0, 0, 0.25] for n in ns]
+
+        return full or flat(t["notes"]), (part or flat(lt["notes"])) if lt else None
+
     for t in music:
         i, v = t["id"], t["voice"]
+        lt = head_of.get(i)
         if t["kind"] == "drum":   # 1 マスごとのベロシティで、サンプルを鳴らす
-            hits = ", ".join(f"[{h[0]:g}, {h[1]}]" for h in t["hits"])
-            out.append(f"hits_{i} = [{hits}]   # [拍の位置, ベロシティ]")
+            out += data_lines(f"hits_{i}", hit_rows(t), "[拍の位置, ベロシティ]", hit_rows(lt) if lt else None)
             opts = [f"amp: {amp_expr(v)}"] + ([f"pan: {v['pan']:g}"] if v.get("pan") else []) + ([f"rate: {v['rate']:g}"] if v.get("rate") else [])
-            loops[i] = [f"live_loop :{i} do", "  t = 0", f"  hits_{i}.each do |b, vel|", "    sleep b - t",
-                        f"    sample {sample_ref(v['name'])}, {', '.join(opts)}", "    t = b", "  end", f"  sleep {total} - t", "end"]
+            loops[i] = [f"live_loop :{i} do", *lap_head(f"hits_{i}", "b, vel", total, lead_total),
+                        f"    sample {sample_ref(v['name'])}, {', '.join(opts)}", "    t = b", "  end", *lap_tail(total, lead_total)]
         elif sample_pitches(v["name"]):   # 音名つき wav: いちばん近い音の wav を rate で音程をずらして鳴らす
             table = ", ".join(f"[{m}, {json.dumps(path)}]" for m, path in sample_pitches(v["name"]))
             out.append(f"smp_{i} = [{table}]   # [MIDI 番号, wav]")
-            rows = bend_rows(t["notes"], v.get("glide", 0))
+            rows, lead_rows = bends(t, lt, v.get("glide", 0), force=bool(v.get("vibrato")))
             if v.get("vibrato"):   # ビブラート(+グライド): 音の間じゅう、細かい刻みで rate を動かす(0.05 拍ごとに control)
-                rows = rows or [[n[0], n[1], n[2], n[3], 0, 0, 0.25] for n in t["notes"]]
-                notes = ", ".join(f"[{r[0]:g}, {pitch_sym(r[1])}, {r[2]:g}, {r[3]}, {r[4]:g}, {r[5]:g}, {r[6]:g}]" for r in rows)
-                out.append(f"notes_{i} = [{notes}]   # [拍の位置, 音名, 長さ(拍), ベロシティ, ピッチベンド(半音), 滑り始めまでの拍, 滑る拍数]")
+                out += data_lines(f"notes_{i}", bent_rows(rows), "[拍の位置, 音名, 長さ(拍), ベロシティ, ピッチベンド(半音), 滑り始めまでの拍, 滑る拍数]", bent_rows(lead_rows) if lt else None)
                 vd, vr, vl = v["vibrato"], v["vibrato_rate"], v["vibrato_delay"]
-                loops[i] = [f"live_loop :{i} do", "  t = 0", f"  notes_{i}.each do |b, n, l, vel, bd, gs, g|", "    sleep b - t",
+                loops[i] = [f"live_loop :{i} do", *lap_head(f"notes_{i}", "b, n, l, vel, bd, gs, g", total, lead_total),
                             f"    m, f = smp_{i}.min_by {{ |k, _| (k - note(n)).abs }}",
                             f"    s = sample f, rate: 2**((note(n) - m) / 12.0), {sample_opts(v)}, sustain: l * 60.0 / current_bpm, rate_slide: 0.05",
                             "    in_thread do", "      k = 0.0", "      while k < l",
                             "        sg = (bd != 0 && k >= gs) ? bd * [(k - gs) / g, 1.0].min : 0.0",
                             f"        vb = {vd:g} * [[(k - {vl:g}) / 0.5, 0.0].max, 1.0].min * Math.sin(2 * Math::PI * {vr:g} * k * 60.0 / current_bpm)   # 幅 {vd:g} 半音・{vr:g} Hz。かかり始めは {vl:g} 拍後から 0.5 拍かけて深くなる",
                             "        control s, rate: 2**((note(n) + sg + vb - m) / 12.0)", "        sleep 0.05", "        k += 0.05", "      end", "    end",
-                            "    t = b", "  end", f"  sleep {total} - t", "end"]
+                            "    t = b", "  end", *lap_tail(total, lead_total)]
             elif rows is not None:   # グライド・ベンド: sample の rate を、滑り始める拍で次の音程へ動かす(rate_slide)
-                notes = ", ".join(f"[{r[0]:g}, {pitch_sym(r[1])}, {r[2]:g}, {r[3]}, {r[4]:g}, {r[5]:g}, {r[6]:g}]" for r in rows)
-                out.append(f"notes_{i} = [{notes}]   # [拍の位置, 音名, 長さ(拍), ベロシティ, ピッチベンド(半音), 滑り始めまでの拍, 滑る拍数]")
-                loops[i] = [f"live_loop :{i} do", "  t = 0", f"  notes_{i}.each do |b, n, l, vel, bd, gs, g|", "    sleep b - t",
+                out += data_lines(f"notes_{i}", bent_rows(rows), "[拍の位置, 音名, 長さ(拍), ベロシティ, ピッチベンド(半音), 滑り始めまでの拍, 滑る拍数]", bent_rows(lead_rows) if lt else None)
+                loops[i] = [f"live_loop :{i} do", *lap_head(f"notes_{i}", "b, n, l, vel, bd, gs, g", total, lead_total),
                             f"    m, f = smp_{i}.min_by {{ |k, _| (k - note(n)).abs }}",
                             f"    s = sample f, rate: 2**((note(n) - m) / 12.0), {sample_opts(v)}, sustain: l * 60.0 / current_bpm, rate_slide: g",
                             "    if bd != 0", "      in_thread do", "        sleep gs", "        control s, rate: 2**((note(n) + bd - m) / 12.0)", "      end", "    end",
-                            "    t = b", "  end", f"  sleep {total} - t", "end"]
+                            "    t = b", "  end", *lap_tail(total, lead_total)]
             else:
-                notes = ", ".join(f"[{n[0]:g}, {pitch_sym(n[1])}, {n[2]:g}, {n[3]}]" for n in t["notes"])
-                out.append(f"notes_{i} = [{notes}]   # [拍の位置, 音名, 長さ(拍), ベロシティ]")
-                loops[i] = [f"live_loop :{i} do", "  t = 0", f"  notes_{i}.each do |b, n, l, vel|", "    sleep b - t",
+                out += data_lines(f"notes_{i}", note_rows(t), "[拍の位置, 音名, 長さ(拍), ベロシティ]", note_rows(lt) if lt else None)
+                loops[i] = [f"live_loop :{i} do", *lap_head(f"notes_{i}", "b, n, l, vel", total, lead_total),
                             f"    m, f = smp_{i}.min_by {{ |k, _| (k - note(n)).abs }}",
                             f"    sample f, rate: 2**((note(n) - m) / 12.0), {sample_opts(v)}, sustain: l * 60.0 / current_bpm",
-                            "    t = b", "  end", f"  sleep {total} - t", "end"]
+                            "    t = b", "  end", *lap_tail(total, lead_total)]
         else:
-            rows = bend_rows(t["notes"], v.get("glide", 0))
+            rows, lead_rows = bends(t, lt, v.get("glide", 0))
             bent = rows is not None
             if bent:
-                notes = ", ".join(f"[{r[0]:g}, {pitch_sym(r[1])}, {r[2]:g}, {r[3]}, {r[4]:g}, {r[5]:g}, {r[6]:g}]" for r in rows)
-                out.append(f"notes_{i} = [{notes}]   # [拍の位置, 音名, 長さ(拍), ベロシティ, ピッチベンド(半音), 滑り始めまでの拍, 滑る拍数]")
+                out += data_lines(f"notes_{i}", bent_rows(rows), "[拍の位置, 音名, 長さ(拍), ベロシティ, ピッチベンド(半音), 滑り始めまでの拍, 滑る拍数]", bent_rows(lead_rows) if lt else None)
                 play = [f"    s = play n, {opts_str(v, 'note')}, sustain: l, note_slide: g",
                         "    if bd != 0", "      in_thread do", "        sleep gs", "        control s, note: note(n) + bd", "      end", "    end"]
             else:
-                notes = ", ".join(f"[{n[0]:g}, {pitch_sym(n[1])}, {n[2]:g}, {n[3]}]" for n in t["notes"])
-                out.append(f"notes_{i} = [{notes}]   # [拍の位置, 音名, 長さ(拍), ベロシティ]")
+                out += data_lines(f"notes_{i}", note_rows(t), "[拍の位置, 音名, 長さ(拍), ベロシティ]", note_rows(lt) if lt else None)
                 play = [f"    play n, {opts_str(v, 'note')}, sustain: l"]
-            loops[i] = [f"live_loop :{i} do", f"  use_synth :{v['name']}", "  t = 0",
-                        f"  notes_{i}.each do |b, n, l, vel{', bd, gs, g' if bent else ''}|", "    sleep b - t",
-                        *play, "    t = b", "  end",
-                        f"  sleep {total} - t", "end"]
+            loops[i] = [f"live_loop :{i} do", f"  use_synth :{v['name']}",
+                        *lap_head(f"notes_{i}", f"b, n, l, vel{', bd, gs, g' if bent else ''}", total, lead_total),
+                        *play, "    t = b", "  end", *lap_tail(total, lead_total)]
     for f in fxs:
         if f["voice"]["name"] == "sidechain":
-            hits = ", ".join(f"{k / res:g}" for k, c in enumerate(f["steps"]) if c == "X")
-            out.append(f"hits_{f['id']} = [{hits}]   # {f['name']}: 音量を下げる拍の位置")
+            def ducks(x):
+                return ", ".join(f"{k / res:g}" for k, c in enumerate(x["steps"]) if c == "X")
+
+            out += data_lines(f"hits_{f['id']}", ducks(f), f"{f['name']}: 音量を下げる拍の位置", ducks(head_of[f["id"]]) if lead else None)
     out.append("")
     # 同じエフェクトの組み合わせが掛かるトラックは、1 つの with_fx(同じエフェクトの実体)を共有する
     groups: dict[tuple, list[str]] = {}
@@ -674,14 +714,14 @@ def generate(project: dict) -> str:
             if f["voice"]["name"] == "sidechain":
                 head.append(f"{pad}with_fx :level, amp: 1, amp_slide: 0.02 do |lv_{fid}{sfx}|")
                 pad += "  "
-                head += duck_loop(f, sfx, pad, total)
+                head += duck_loop(f, sfx, pad, total, lead_total)
             else:
                 au = f.get("automation")
                 var = f" |fx_{fid}{sfx}|" if au else ""
-                head.append(f"{pad}with_fx :{f['voice']['name']}, {fx_opts(f)} do{var}")
+                head.append(f"{pad}with_fx :{f['voice']['name']}, {fx_opts(head_of.get(fid, f))} do{var}")   # 最初の値は、再生を始める位置のもの
                 pad += "  "
                 if au:
-                    head += auto_loop(f, sfx, pad, total)
+                    head += auto_loop(f, sfx, pad, total, head_of.get(fid), lead_total)
         block = head + [pad + ln if ln else "" for ln in body]
         for _ in chain:
             pad = pad[:-2]
@@ -694,14 +734,14 @@ def generate(project: dict) -> str:
     return "\n".join(out)
 
 
-def duck_loop(f: dict, sfx: str, pad: str, total: int) -> list[str]:
+def duck_loop(f: dict, sfx: str, pad: str, total: int, lead_total: int | None = None) -> list[str]:
     """サイドチェインの live_loop: hits の位置で :level の amp を下げ、すぐ戻す。"""
     fid, p = f["id"], f["voice"]["params"]
     lv = f"lv_{fid}{sfx}"
-    lines = [f"live_loop :duck_{fid}{sfx} do", "  t = 0", f"  hits_{fid}.each do |b|", "    sleep b - t",
+    lines = [f"live_loop :duck_{fid}{sfx} do", *lap_head(f"hits_{fid}", "b", total, lead_total),
              f"    control {lv}, amp_slide: 0.02", f"    control {lv}, amp: {1 - p['depth']:g}", "    sleep 0.04",
              f"    control {lv}, amp_slide: {p['release']:g}", f"    control {lv}, amp: 1", "    t = b + 0.04", "  end",
-             f"  sleep {total} - t", "end"]
+             *lap_tail(total, lead_total)]
     return [pad + ln for ln in lines]
 
 

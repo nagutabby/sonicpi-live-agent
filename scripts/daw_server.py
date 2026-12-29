@@ -53,7 +53,7 @@ class Player:
         self.replies: list[str] = []
         self.stopper: threading.Timer | None = None
         self.seq = 0
-        self.started, self.seconds = 0.0, 0.0   # 鳴らし始めた時刻と 1 周の長さ(seconds = 0 は停止中)
+        self.started, self.first, self.seconds = 0.0, 0.0, 0.0   # 鳴らし始めた時刻 / 1 周目の長さ / 2 周目からの長さ(seconds = 0 は停止中)
 
     def start(self) -> None:
         with self.lock:
@@ -88,9 +88,15 @@ class Player:
         self.proc.stdin.flush()
 
     def play(self, body: dict) -> dict:
-        """body: project, start_cell, end_cell(省略 = 最後まで), loop。範囲を鳴らす。loop でなければ、終わったら止める。"""
-        sliced = codegen.slice_project(body["project"], int(body.get("start_cell", 0)), body.get("end_cell"))
-        code = codegen.generate(sliced)
+        """body: project, start_cell, end_cell(省略 = 最後まで), loop, loop_from(繰り返す範囲の頭)。loop でなければ、終わったら止める。
+        範囲の途中から鳴らすときは、1 周目だけ start_cell から、2 周目からは loop_from から。"""
+        start, end, back = int(body.get("start_cell", 0)), body.get("end_cell"), body.get("loop_from")
+        part = codegen.slice_project(body["project"], start, end)
+        if back is not None and int(back) < start:
+            whole = codegen.slice_project(body["project"], int(back), end)
+            code = codegen.generate(whole, lead=part)
+        else:
+            whole, code = part, codegen.generate(part)
         check = check_code(code)
         if check["code"] == 2:
             raise ValueError("生成コードに誤りがあります: " + check["output"][-300:])
@@ -105,12 +111,11 @@ class Player:
             f.write_text(code, encoding="utf-8")
             self.errors.clear()
             self._send(f"PLAY {f}")
-            beats = sliced["bars"] * sliced["meter"]
-            seconds = beats * 60 / sliced["bpm"]
-            self.started, self.seconds = time.monotonic(), seconds
+            first, lap = (x["bars"] * x["meter"] * 60 / x["bpm"] for x in (part, whole))
+            self.started, self.first, self.seconds = time.monotonic(), first, lap
             if not body.get("loop"):
-                self._stop_later(seconds)
-        return {"ok": True, "seconds": round(seconds, 2), "check": check["output"] if check["code"] else ""}
+                self._stop_later(first)
+        return {"ok": True, "seconds": round(first, 2), "check": check["output"] if check["code"] else ""}
 
     def _stop_later(self, seconds: float) -> None:
         self.stopper = threading.Timer(seconds + 2.5, self.stop)   # 最後の余韻(リバーブなど)を待ってから止める
@@ -124,7 +129,8 @@ class Player:
                 self.stopper.cancel()
                 self.stopper = None
             if not loop and self.seconds:
-                self._stop_later(self.seconds - (time.monotonic() - self.started) % self.seconds)
+                elapsed = time.monotonic() - self.started
+                self._stop_later(self.first - elapsed if elapsed < self.first else self.seconds - (elapsed - self.first) % self.seconds)
 
     def stop(self) -> None:
         with self.lock:

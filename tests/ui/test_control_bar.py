@@ -350,3 +350,40 @@ def test_別名で保存で既にある名前を入れても上書きしない(d
     save_as(daw, "Keep")
     assert [t["name"] for t in daw.server.projects["keep"]["tracks"]] == ["残すメロディ"]
     assert daw.st("P", "x.name") == "song"
+
+
+def play_from_bar_2(daw):
+    """2 小節の曲を、2 小節目から再生する(1 小節がちょうど 1 秒)。"""
+    open_bar(daw, proj=project(bars=2) | {"bpm": 240})
+    daw.page.evaluate("() => { window.daw.s.cursor = 16; }")
+    daw.page.locator("#play").click()
+    daw.page.wait_for_timeout(200)
+
+
+def test_途中から再生するときは繰り返しの頭も送る(daw):
+    """2 周目から範囲全体にするために、範囲の頭を伝える。
+    決定: ユーザー(欠陥として修正、2026-12-29)
+    """
+    play_from_bar_2(daw)
+    body = daw.posts("/api/play")[0]
+    assert (body["start_cell"], body["end_cell"], body["loop_from"]) == (16, 32, 0)
+
+
+def test_途中から再生したサイクルの2周目は範囲の頭へ戻る(daw):
+    """繰り返すのは、再生位置の後ろだけでなく範囲全体。
+    決定: ユーザー(欠陥として修正、2026-12-29)
+    """
+    play_from_bar_2(daw)
+    daw.page.wait_for_function("() => document.querySelector('#time').textContent.startsWith('1.')", timeout=3000)
+
+
+def test_2周目でサイクルを切ると範囲の終わりまで鳴る(daw):
+    """1 周目が短くても、今の周の終わりで止める。
+    決定: ユーザー(欠陥として修正、2026-12-29)
+    """
+    play_from_bar_2(daw)
+    daw.page.wait_for_timeout(1600)
+    daw.page.locator("#cycle").click()
+    daw.page.wait_for_timeout(800)
+    assert daw.st("playing") is True
+    daw.page.wait_for_function("() => !window.daw.s.playing")

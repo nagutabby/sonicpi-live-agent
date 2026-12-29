@@ -9,7 +9,7 @@ import pytest
 @pytest.fixture
 def player():
     p = daw_server.Player()
-    p.seconds, p.started = 4.0, time.monotonic() - 9.0   # 4 秒の曲を鳴らし始めて 9 秒(3 周目の 1 秒目)
+    p.first, p.seconds, p.started = 4.0, 4.0, time.monotonic() - 9.0   # 4 秒の曲を鳴らし始めて 9 秒(3 周目の 1 秒目)
     yield p
     if p.stopper:
         p.stopper.cancel()
