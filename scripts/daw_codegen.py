@@ -585,7 +585,7 @@ def data_lines(name: str, literal: str, comment: str, lead: str | None) -> list[
 
 
 def auto_loop(f: dict, sfx: str, pad: str, total: int, lead_f: dict | None = None, lead_total: int | None = None) -> list[str]:
-    """オートメーションの live_loop: 点と点の間を、<param>_slide でなめらかに動かす。"""
+    """オートメーションの live_loop: 点と点の間を、<param>_slide でなめらかに動かす。周の終わりで、次の周の頭の値に戻す。"""
     au, fid = f["automation"], f["id"]
     prm = au["param"]
 
@@ -593,11 +593,14 @@ def auto_loop(f: dict, sfx: str, pad: str, total: int, lead_f: dict | None = Non
         return ", ".join(f"[{a[0]:g}, {b[0] - a[0]:g}, {b[1]:g}]" for a, b in zip(pts, pts[1:], strict=False))
 
     name = f"auto_{fid}{sfx}"
+    lap = total if lead_total is None else "len"
     lines = [*data_lines(name, segs(au["points"]), f"{f['name']}: [開始の拍, かける拍数, 行き先の値]",
                          None if lead_f is None else segs(lead_f["automation"]["points"])),
              f"live_loop :{name} do", *lap_head(name, "b, d, v", total, lead_total),
              f"    control fx_{fid}{sfx}, {prm}_slide: d", f"    control fx_{fid}{sfx}, {prm}: v", "    t = b", "  end",
-             *lap_tail(total, lead_total)]
+             f"  sleep [{lap} - t - 0.05, 0].max",
+             f"  control fx_{fid}{sfx}, {prm}_slide: 0.05, {prm}: {au['points'][0][1]:g}   # 次の周の頭の値に戻す",
+             f"  sleep [{lap} - t, 0.05].min", "end"]
     return [pad + ln for ln in lines]
 
 

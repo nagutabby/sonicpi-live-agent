@@ -107,7 +107,27 @@ def test_オートメーションは1周目は再生位置の値から始まる(
           "automation": {"param": "cutoff", "points": [[0, 50], [8, 130]]}}
     ev = run(from_bar_2(song(drum([0]), fx)), 12)
     assert [e[3]["cutoff"] for e in ev if e[0] == "fx"] == [90]
-    assert [e[1] for e in ev if e[0] == "auto_f" and "cutoff" in e[3]] == [0, 4]
+    assert moves(ev) == [(0, 130), (3.95, 50), (4, 130), (11.95, 50)]   # 2 周目の前に、範囲の頭の値(90 ではなく 50)へ
+
+
+def moves(events):
+    """オートメーションが値を指示した (拍, 行き先の値)。"""
+    return [(e[1], e[3]["cutoff"]) for e in events if e[0] == "auto_f" and "cutoff" in e[3]]
+
+
+def sweep(points):
+    fx = {"id": "f", "name": "f", "kind": "fx", "voice": {"name": "lpf"}, "targets": [], "automation": {"param": "cutoff", "points": points}}
+    return g.generate(song(drum([0]), fx))
+
+
+def test_オートメーションは2周目も最初の値から動く():
+    ev = run(sweep([[0, 50], [8, 130]]), 24)
+    assert moves(ev) == [(0, 130), (7.95, 50), (8, 130), (15.95, 50), (16, 130), (23.95, 50)]
+
+
+def test_周の終わりに点が2つあっても周の長さは変わらない():
+    ev = run(sweep([[0, 50], [8, 60], [8, 130]]), 16)
+    assert [t for t, v in moves(ev) if v == 60] == [0, 8]
 
 
 class Sent(daw_server.Player):
