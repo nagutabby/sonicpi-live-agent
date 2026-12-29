@@ -167,3 +167,30 @@ def test_2周目の途中で繰り返しを切ると範囲の終わりに停止�
     p.set_loop(False)
     assert p.stopper.interval == pytest.approx(3.0 + 2.5, abs=0.2)
     p.stopper.cancel()
+
+
+def test_同じ拍の2点は書いた順で切り替わる():
+    ev = run(sweep([[0, 130], [4, 130], [4, 50], [8, 50]]), 8)
+    assert [v for t, v in moves(ev) if t == 4] == [50, 50]   # 4 拍目で 130 から 50 へ下げ、そのまま保つ
+
+
+def test_頭に2点あるときは後の値から始まる():
+    code = sweep([[0, 50], [0, 90], [8, 130]])
+    ev = run(code, 16)
+    assert [e[3]["cutoff"] for e in ev if e[0] == "fx"] == [90]
+    assert (7.95, 90) in moves(ev)
+
+
+def test_終わりの拍の切り替えは2周目の最初の値を崩さない():
+    ev = run(sweep([[0, 50], [8, 130], [8, 60]]), 16)
+    assert moves(ev) == [(0, 130), (7.95, 50), (8, 130), (15.95, 50)]
+
+
+@pytest.mark.parametrize(("start", "first"), [(16, 50), (8, 130)])
+def test_切り出しは切り替えの前後の値を守る(start, first):
+    """切り出しの頭がちょうど切り替えの拍なら、切り替えた後の値から。終わりがその拍なら、切り替える前の値で終わる。"""
+    fx = {"id": "f", "name": "f", "kind": "fx", "voice": {"name": "lpf"}, "targets": [],
+          "automation": {"param": "cutoff", "points": [[0, 130], [4, 130], [4, 50], [8, 50]]}}
+    proj = song(drum([0]), fx)
+    assert g.slice_project(proj, start)["tracks"][1]["automation"]["points"][0] == [0, first]
+    assert g.slice_project(proj, 0, 16)["tracks"][1]["automation"]["points"][-1] == [4, 130]

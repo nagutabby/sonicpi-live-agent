@@ -264,7 +264,9 @@ def fx_track(t: dict, tid: str, v: dict, want: int) -> dict:
     au = t.get("automation")   # {"param": "cutoff", "points": [[拍, 値], …]}: 値を時間で動かす(点の間は直線でなめらかに)
     if isinstance(au, dict) and (au.get("param") in spec or au.get("param") == "mix") and isinstance(au.get("points"), list):
         lo, hi = (0, 1) if au["param"] == "mix" else spec[au["param"]][1:3]
-        pts = sorted({(round(num(x[0], 0, want, 0) * 4) / 4, round(num(x[1], lo, hi, lo), 3)) for x in au["points"][:64]})
+        pts = sorted(((round(num(x[0], 0, want, 0) * 4) / 4, round(num(x[1], lo, hi, lo), 3)) for x in au["points"][:64]),
+                     key=lambda x: x[0])   # 拍の順。同じ拍の点は書いた順のまま(値を急に切り替える指定)
+        pts = [x for k, x in enumerate(pts) if not k or x != pts[k - 1]]
         if len(pts) >= 2:
             out["automation"] = {"param": au["param"], "points": [list(x) for x in pts]}
     return out
@@ -417,14 +419,17 @@ def slice_project(project: dict, start_cell: int = 0, end_cell: int | None = Non
         if x.get("automation"):   # 範囲の頭の値から始める
             pts = x["automation"]["points"]
 
-            def at(b, pts=pts):
+            def at(b, after, pts=pts):   # 同じ拍に点が並ぶ(急な切り替え)ときは、after なら切り替えた後の値
+                same = [v for bb, v in pts if bb == b]
+                if same:
+                    return same[-1] if after else same[0]
                 if b <= pts[0][0]:
                     return pts[0][1]
                 for (b0, v0), (b1, v1) in zip(pts, pts[1:], strict=False):
                     if b0 <= b <= b1:
                         return v0 + (v1 - v0) * (b - b0) / (b1 - b0) if b1 > b0 else v1
                 return pts[-1][1]
-            q = [[0, at(t0)]] + [[b - t0, v] for b, v in pts if t0 < b < t1] + [[t1 - t0, at(t1)]]
+            q = [[0, at(t0, True)]] + [[b - t0, v] for b, v in pts if t0 < b < t1] + [[t1 - t0, at(t1, False)]]
             x["automation"] = {**x["automation"], "points": q}
         if "hits" in x:   # 範囲の中の音だけ。範囲の頭からの拍に直す
             x["hits"] = [[h[0] - t0, h[1], min(h[2], t1 - h[0])] for h in x["hits"] if t0 <= h[0] < t1]
@@ -560,12 +565,18 @@ def active(tracks: list[dict]) -> list[dict]:
     return (soloed or [t for t in music if not t["mute"]]) + [t for t in tracks if t["kind"] == "fx" and not t["mute"]]
 
 
+def start_value(points: list) -> float:
+    """オートメーションの、周の頭の値。0 拍に点が並ぶときは後の値。"""
+    head = [v for b, v in points if b <= 0]
+    return head[-1] if head else points[0][1]
+
+
 def fx_opts(fx: dict) -> str:
     v = fx["voice"]
     vals = {"mix": v["mix"], **v["params"]}
     au = fx.get("automation")
     if au:   # オートメーションの最初の値から始める
-        vals[au["param"]] = au["points"][0][1]
+        vals[au["param"]] = start_value(au["points"])
     return ", ".join(f"{k}: {x:g}" for k, x in vals.items())
 
 
@@ -589,17 +600,17 @@ def auto_loop(f: dict, sfx: str, pad: str, total: int, lead_f: dict | None = Non
     au, fid = f["automation"], f["id"]
     prm = au["param"]
 
-    def segs(pts):
-        return ", ".join(f"[{a[0]:g}, {b[0] - a[0]:g}, {b[1]:g}]" for a, b in zip(pts, pts[1:], strict=False))
+    def segs(pts, end):   # 周の終わりでの急な切り替えは入れない(すぐ次の周の頭の値に戻る)
+        return ", ".join(f"[{a[0]:g}, {b[0] - a[0]:g}, {b[1]:g}]" for a, b in zip(pts, pts[1:], strict=False) if not (a[0] == b[0] >= end))
 
     name = f"auto_{fid}{sfx}"
     lap = total if lead_total is None else "len"
-    lines = [*data_lines(name, segs(au["points"]), f"{f['name']}: [開始の拍, かける拍数, 行き先の値]",
-                         None if lead_f is None else segs(lead_f["automation"]["points"])),
+    lines = [*data_lines(name, segs(au["points"], total), f"{f['name']}: [開始の拍, かける拍数, 行き先の値]",
+                         None if lead_f is None else segs(lead_f["automation"]["points"], lead_total)),
              f"live_loop :{name} do", *lap_head(name, "b, d, v", total, lead_total),
              f"    control fx_{fid}{sfx}, {prm}_slide: d", f"    control fx_{fid}{sfx}, {prm}: v", "    t = b", "  end",
              f"  sleep [{lap} - t - 0.05, 0].max",
-             f"  control fx_{fid}{sfx}, {prm}_slide: 0.05, {prm}: {au['points'][0][1]:g}   # 次の周の頭の値に戻す",
+             f"  control fx_{fid}{sfx}, {prm}_slide: 0.05, {prm}: {start_value(au['points']):g}   # 次の周の頭の値に戻す",
              f"  sleep [{lap} - t, 0.05].min", "end"]
     return [pad + ln for ln in lines]
 
