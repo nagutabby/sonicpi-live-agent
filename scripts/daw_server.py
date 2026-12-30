@@ -113,7 +113,7 @@ class Player:
             f.write_text(code, encoding="utf-8")
             self.errors.clear()
             self._send(f"PLAY {f}")
-            first, lap = (x["bars"] * x["meter"] * 60 / x["bpm"] for x in (part, whole))
+            first, lap = (codegen.duration_seconds(x) for x in (part, whole))
             self.started, self.first, self.seconds = time.monotonic(), first, lap
             if not body.get("loop"):
                 self._stop_later(first)

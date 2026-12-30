@@ -4,6 +4,7 @@ import { qs, clamp } from './dom';
 import { CELLS_PER_BEAT, NAMES, ampOf, midi } from './music';
 import type { PreviewEvent } from './mine';
 import type { Chord, Track } from './types';
+import { beatSeconds, secondsBeat } from './tempo';
 
 export interface Audio {
   start(): Promise<void>;
@@ -60,10 +61,9 @@ export function createAudio(app: App): Audio {
   const chordBlip = (c: Chord) => { init(); ac.resume(); const t = { voice: { name: 'saw', pan: 0, cutoff: 90, env: 'stab' } }; const base = NAMES.indexOf(c[0]) + 60, iv = S.cat.chords[c[1]]!; iv.forEach(x => tone(t, base + x, ac.currentTime + .01, .5, .15 / Math.sqrt(iv.length))); };
 
   const region = (): [number, number] => { const cb = app.cellsBar(); return S.loopR ? [S.loopR.a * cb, (S.loopR.b + 1) * cb] : [0, app.totalCells()]; };
-  const stepSec = () => 60 / S.P.bpm / CELLS_PER_BEAT;
   const rec = new URLSearchParams(location.search).has('rec');
   /* ▶ は Sonic Pi の本物の音(サーバーの常駐 Sonic Pi に、再生位置から先のコードを送る)。縦線は経過時間から出すので、数十 ms ずれることがある */
-  let t0 = 0, seg: { from: number; first: number; back: number; lap: number } = null!, token = 0, endAt = Infinity;   // endAt = 繰り返さないとき、止める位置(マス。再生開始から)
+  let t0 = 0, seg: { from: number; first: number; back: number; lap: number } = null!, token = 0, endAt = Infinity;   // endAt = 繰り返さないとき、止める時刻(秒。再生開始から)
   const LEAD = .5;   // Sonic Pi が音を先行して予約する時間(秒)。縦線をこの分だけ遅らせる
   let pv: { timer: ReturnType<typeof setInterval>; out: GainNode; onStop: () => void } | null = null;
   function previewStop() {
@@ -103,7 +103,7 @@ export function createAudio(app: App): Audio {
       const sent = S.loop, r = await app.api('/api/play', { project: S.P, start_cell: from, end_cell: re, loop: sent, loop_from: rs });
       if (my !== token) { app.api('/api/stop', {}).catch(() => {}); return; }
       if (r.check) app.say(r.check, 1); else app.say('Sonic Pi で再生中');
-      seg = { from, first: re - from, back: rs, lap: re - rs }; t0 = performance.now() + LEAD * 1000; S.playing = true; endAt = S.loop ? Infinity : seg.first; if (sent !== S.loop) loopChanged(); if (rec) document.title = 'REC_PLAYING'; requestAnimationFrame(frame);
+      seg = { from, first: re - from, back: rs, lap: re - rs }; t0 = performance.now() + LEAD * 1000; S.playing = true; endAt = S.loop ? Infinity : firstSec(); if (sent !== S.loop) loopChanged(); if (rec) document.title = 'REC_PLAYING'; requestAnimationFrame(frame);
     } catch (e: any) { app.say(e.message, 1); } finally { S.waiting = false; }
   }
   function stop() {
@@ -111,20 +111,26 @@ export function createAudio(app: App): Audio {
     token++; if (S.playing) app.api('/api/stop', {}).catch(() => {}); if (rec && S.playing) document.title = 'REC_END';
     S.playing = false; app.say(''); app.setPlayhead(S.cursor);
   }
-  const elapsed = () => Math.max(0, (performance.now() - t0) / 1000) / stepSec();   // 再生開始からのマス数
+  const elapsed = () => Math.max(0, (performance.now() - t0) / 1000);   // 再生開始からの秒数
+  const secAt = (cell: number) => beatSeconds(S.P, cell / CELLS_PER_BEAT);   // テンポの点を含めた、曲の頭からの秒数
+  const firstSec = () => secAt(seg.from + seg.first) - secAt(seg.from), lapSec = () => secAt(seg.back + seg.lap) - secAt(seg.back);
+  function position(sec: number) {   // 再生開始から sec 秒後の、曲の中の位置(マス)
+    const one = sec < firstSec(), head = one ? seg.from : seg.back, since = one ? sec : (sec - firstSec()) % lapSec();
+    return secondsBeat(S.P, secAt(head) + since) * CELLS_PER_BEAT;
+  }
   function loopChanged() {   // 再生中の入り切り: 切ったら今の周の終わりで止める。音は途切れさせない
     if (!S.playing) return;
     const c = elapsed();
-    endAt = S.loop ? Infinity : c < seg.first ? seg.first : seg.first + (Math.floor((c - seg.first) / seg.lap) + 1) * seg.lap;
+    endAt = S.loop ? Infinity : c < firstSec() ? firstSec() : firstSec() + (Math.floor((c - firstSec()) / lapSec()) + 1) * lapSec();
     app.api('/api/loop', { loop: S.loop }).catch((e: Error) => app.say(e.message, 1));
   }
   function seek(cell: number) { if (!S.playing) return; stop(); S.cursor = cell; start(); }
   function frame() {
     if (!S.playing) return;
     if (performance.now() >= t0) qs('#recflag')?.remove();
-    const cells = elapsed();
-    if (cells >= endAt) { stop(); return; }
-    const pos = cells < seg.first ? seg.from + cells : seg.back + (cells - seg.first) % seg.lap; app.setPlayhead(pos); app.follow(pos); requestAnimationFrame(frame);
+    const sec = elapsed();
+    if (sec >= endAt) { stop(); return; }
+    const pos = position(sec); app.setPlayhead(pos); app.follow(pos); requestAnimationFrame(frame);
   }
   return {
     start, stop, seek, hit, chordBlip, loopChanged, preview, previewStop,

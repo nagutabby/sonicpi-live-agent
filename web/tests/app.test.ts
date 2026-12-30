@@ -1,5 +1,5 @@
 // app: 部品をまたぐ動き(全体のキー操作、削除の D キー、元に戻す、拡大、部品どうしの反映)。
-import { expect, test, drum, melody, project, range, reverb, truthy } from './daw';
+import { expect, test, drum, melody, project, range, reverb, truthy, type Daw } from './daw';
 import { generate } from './codegen';
 
 // ---- キー操作
@@ -433,4 +433,34 @@ test('スライダーを触った直後の矢印キーは音を動かさない',
   await daw.page.locator('.settings label').filter({ hasText: '明るさ cutoff' }).locator('input').focus();
   await daw.press('ArrowRight');
   expect((await daw.notes())[0][0]).toEqual(0);
+});
+
+// テンポの点(D と ⌘Z は全体のキーなので、ここで確かめる)
+/** 拍の位置にあたる、テンポの段の画面上の点 */
+async function tempoAt(daw: Daw, beat: number) {
+  const box = (await daw.page.locator('.tl').boundingBox())!;
+  return { x: box.x + box.width / (4 * 4 * 4) * beat * 4 + 1, y: box.y + box.height / 2 };
+}
+const tempoPoints = (daw: Daw) => daw.st('P', 'x.tempo ?? []');
+const withTempo = (tempo: number[][]) => project([], { tempo });
+
+/** 削除の操作は、音と同じにする。
+ * 決定: ユーザー(テンポトラックの仕様を確認、2026-12-30)
+ */
+test('点の上で D を押すと消える', async ({ daw }) => {
+  await daw.open(withTempo([[4, 100]]));
+  const p = await tempoAt(daw, 4);
+  await daw.page.mouse.move(p.x, p.y);
+  await daw.page.keyboard.press('d');
+  expect(await tempoPoints(daw)).toEqual([]);
+});
+
+/** 打ち込みの試行錯誤を戻せるようにする。
+ * 決定: AGENTS.md に記載(⌘Z)
+ */
+test('点を消したあと ⌘Z で戻る', async ({ daw }) => {
+  await daw.open(withTempo([[4, 100]]));
+  await daw.page.locator('.tl .tp').click({ button: 'right' });
+  await daw.page.keyboard.press('Meta+z');
+  expect(await tempoPoints(daw)).toEqual([[4, 100]]);
 });

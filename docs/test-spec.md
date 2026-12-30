@@ -17,6 +17,7 @@ pnpm test -t "空白をクリック"    # 名前で絞る
 |---|---|
 | `ControlBar.svelte`(再生系・LCD・道具・☰) | `control-bar.test.ts` |
 | `Ruler.svelte`(小節・ループ・セクション名) | `ruler.test.ts` |
+| `TempoLane.svelte`(テンポの点) | `tempo-lane.test.ts` |
 | `ChordTrack.svelte` | `chord-track.test.ts` |
 | `TrackHeader.svelte` | `track-header.test.ts` |
 | `TrackLane.svelte`(ドラム・サイドチェインの音) | `track-lane.test.ts` |

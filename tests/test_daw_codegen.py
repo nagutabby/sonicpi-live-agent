@@ -144,6 +144,23 @@ def test_fx_unknown_name_rejected():
         g.validate(fx_project({"id": "f", "kind": "fx", "voice": {"name": "nope"}}))
 
 
+def test_eq_and_compressor_generate_with_clamped_params():
+    code = g.generate(fx_project({"id": "eq", "kind": "fx", "voice": {"name": "eq", "params": {"low_shelf": -9, "mid": -0.2}}, "targets": ["bass"]},
+                                 {"id": "cp", "kind": "fx", "voice": {"name": "compressor", "params": {"threshold": 0.3}}, "targets": ["bass"]}))
+    assert "with_fx :eq, mix: 1, low_shelf: -1, " in code and "mid: -0.2" in code
+    assert "with_fx :compressor, mix: 1, threshold: 0.3, " in code
+
+
+def test_notes_keep_a_64th_offset():
+    p = g.validate({"bars": 1, "tracks": [{"id": "lead", "kind": "melody", "voice": {"name": "saw"}, "notes": [[1.5625, "c4", 0.5, 60]]}]})
+    assert p["tracks"][0]["notes"] == [[1.5625, "c4", 0.5, 60]]
+
+
+def test_drum_hits_keep_a_64th_offset():
+    p = g.validate({"bars": 1, "tracks": [{"id": "hat", "kind": "drum", "voice": {"name": "hat_cab"}, "hits": [[0.5625, 60]]}]})
+    assert p["tracks"][0]["hits"] == [[0.5625, 60, 0.25]]
+
+
 def test_fx_wraps_targets_only():
     code = g.generate(fx_project({"id": "rv", "kind": "fx", "voice": {"name": "reverb"}, "targets": ["bass"]}))
     body = code.split("use_bpm", 1)[1]
@@ -339,3 +356,48 @@ def test_音のない断片は棚に残さず_棚がなければ項目もない(
 def test_プリセットには棚を入れない():
     project = {"bars": 4, "shelf": [{"bars": 1, "notes": [[0, "c5", 1]]}]}
     assert "shelf" not in g.validate_preset({"name": "x", "project": project})["project"]
+
+
+# テンポトラック(点の間は直線、同じ拍の 2 点は急な切り替え)
+
+
+def tempo_project(tempo):
+    return {"bpm": 120, "bars": 2, "tempo": tempo, "tracks": [
+        {"id": "lead", "kind": "melody", "voice": {"name": "saw"}, "notes": [[0, "c4", 1, 60], [4, "c4", 1, 60], [6, "c4", 1, 60]]},
+        {"id": "kick", "kind": "drum", "voice": {"name": "bd_haus"}, "hits": [[6, 60]]},
+    ]}
+
+
+def test_no_tempo_points_generates_the_same_code():
+    p = tempo_project([])
+    plain = {k: v for k, v in p.items() if k != "tempo"}
+    assert g.generate(p) == g.generate(plain)
+
+
+def test_tempo_jump_stretches_later_positions_and_lengths():
+    # 4 拍目から半分の速さ: それより後は、曲の BPM で数えた拍が 2 倍になる
+    code = g.generate(tempo_project([[4, 60]]))
+    assert "notes_lead = [[0, :c4, 1, 60], [4, :c4, 2, 60], [8, :c4, 2, 60]]" in code
+    assert "hits_kick = [[8, 60]]" in code
+
+
+def test_tempo_ramp_changes_speed_gradually():
+    # 0 → 4 拍で 120 → 60 へ直線: 4 拍目までの時間は 8·ln2 = 5.545 拍分
+    code = g.generate(tempo_project([[0, 120], [4, 60]]))
+    assert "[5.545" in code
+
+
+def test_tempo_points_are_clamped():
+    p = g.validate(tempo_project([[99, 999], [2, 1]]))
+    assert p["tempo"] == [[2, 40], [8, 240]]
+
+
+def test_slice_keeps_the_tempo_in_effect_at_its_head():
+    p = tempo_project([[0, 120], [8, 60]])
+    part = g.slice_project(p, start_cell=16)   # 4 拍目から
+    assert part["tempo"] == [[0, 90], [4, 60]]
+
+
+def test_duration_includes_tempo_points():
+    assert g.duration_seconds(tempo_project([])) == 4.0
+    assert g.duration_seconds(tempo_project([[4, 60]])) == 6.0

@@ -4,6 +4,7 @@
   import { closeSoundPop, openPicker } from '../lib/popups';
   import ChordTrack from './ChordTrack.svelte';
   import Ruler from './Ruler.svelte';
+  import TempoLane from './TempoLane.svelte';
   import TrackHeader from './TrackHeader.svelte';
   import TrackLane from './TrackLane.svelte';
   import StemMenu from './parts/StemMenu.svelte';
@@ -17,6 +18,7 @@
 </script>
 
 <Ruler {app} />
+<TempoLane {app} />
 <ChordTrack {app} />
 {#each app.s.P.tracks as t (t)}
   <div class="row2"><TrackHeader {app} {t} /><TrackLane {app} {t} /></div>

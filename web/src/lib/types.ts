@@ -36,6 +36,7 @@ export interface Project {
   key: { root: string; scale: 'major' | 'minor' };
   prog: (Chord | null)[];
   markers?: { bar: number; name: string }[];
+  tempo?: [beat: number, bpm: number][];   // 曲の途中で速さを変える点(点の間は直線)
   tracks: Track[];
   shelf?: Fragment[];   // メロディ採掘で拾った断片(曲には鳴らさない)
 }

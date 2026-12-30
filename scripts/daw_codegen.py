@@ -13,6 +13,7 @@ GUI から来る値はすべて検証して(名前・音名・コード種類・
 from __future__ import annotations
 
 import json
+import math
 import re
 
 from common import ROOT
@@ -36,6 +37,15 @@ FX_INFO = {
     "wobble": ("ワブル", "フィルターを往復させて、うねらせる", 1, {"phase": ("周期(拍)", 0.25, 4, 1), "cutoff_min": ("最小カットオフ", 30, 100, 60), "cutoff_max": ("最大カットオフ", 60, 130, 110)}),
     "bitcrusher": ("ビットクラッシャー", "解像度を落として、ざらざらしたデジタル音にする", 0.6, {"bits": ("ビット数", 4, 16, 8), "sample_rate": ("サンプルレート", 1000, 44100, 8000)}),
     "vowel": ("フォルマント(母音)", "声の母音の響き(フォルマント)を作り、声らしくする", 1, {"vowel_sound": ("母音(1あ 2え 3い 4お 5う)", 1, 5, 4), "voice": ("声の種類(0〜4 高い→低い)", 0, 4, 4)}),
+    "eq": ("EQ(帯域ごとの音量)", "低・中・高の帯域を持ち上げたり削ったりする。強さは 1 が +15dB、-1 が -15dB", 1, {
+        "low_shelf": ("最低域の強さ", -1, 1, 0), "low_shelf_note": ("最低域の境目(音の番号)", 20, 130, 43),
+        "low": ("低域の強さ", -1, 1, 0), "low_note": ("低域の中心", 20, 130, 59),
+        "mid": ("中域の強さ", -1, 1, 0), "mid_note": ("中域の中心", 20, 130, 83),
+        "high": ("高域の強さ", -1, 1, 0), "high_note": ("高域の中心", 20, 130, 105),
+        "high_shelf": ("最高域の強さ", -1, 1, 0), "high_shelf_note": ("最高域の境目", 20, 130, 114)}),
+    "compressor": ("コンプレッサー", "大きい音を抑えて、音量の差を小さくする", 1, {
+        "threshold": ("効き始める大きさ", 0, 1, 0.2), "slope_above": ("超えた分の残し方(小さいほど強く抑える)", 0, 1, 0.5),
+        "clamp_time": ("抑え始める速さ(拍)", 0.001, 0.5, 0.01), "relax_time": ("戻る速さ(拍)", 0.001, 0.5, 0.1)}),
     "sidechain": ("サイドチェイン", "グリッドの X の位置で対象の音量を下げ、すぐ戻す。キックに合わせて他の音が息をする", 1, {"depth": ("下げる深さ", 0, 1, 0.8), "release": ("戻る時間(拍)", 0.05, 1.5, 0.4)}),
 }
 AMP_MAX = 32.0      # トラックの amp(音量)の最大。ノートごとのベロシティと掛け合わせる
@@ -273,12 +283,88 @@ def fx_track(t: dict, tid: str, v: dict, want: int) -> dict:
     return out
 
 
+def norm_tempo(raw, beats_total: float) -> list:
+    """テンポの点 [拍の位置, BPM]。拍の順(同じ拍の点は書いた順 = 急な切り替え)。"""
+    pts = []
+    for x in (raw if isinstance(raw, list) else [])[:128]:
+        if not isinstance(x, (list, tuple)) or len(x) < 2:
+            raise ValueError(f"tempo は [拍の位置, BPM] の形で書いてください: {x}")
+        pts.append([round(num(x[0], 0, beats_total, 0) * 16) / 16, round(num(x[1], 40, 240, 120), 2)])
+    return sorted(pts, key=lambda x: x[0])
+
+
+def tempo_points(p: dict) -> list:
+    """計算に使う点の列。最初の点より前は曲の BPM なので、最初の点の拍に曲の BPM の点を足す。最後の点より後は最後の値。"""
+    pts = p.get("tempo") or []
+    return [[pts[0][0], p["bpm"]], *pts] if pts else []
+
+
+def value_at(pts: list, b: float, after: bool) -> float:
+    """点の列の、拍 b での値(点の間は直線)。同じ拍に点が並ぶ(急な切り替え)ときは、after なら切り替えた後の値。"""
+    same = [v for bb, v in pts if bb == b]
+    if same:
+        return same[-1] if after else same[0]
+    if b <= pts[0][0]:
+        return pts[0][1]
+    for (b0, v0), (b1, v1) in zip(pts, pts[1:], strict=False):
+        if b0 <= b <= b1:
+            return v0 + (v1 - v0) * (b - b0) / (b1 - b0) if b1 > b0 else v1
+    return pts[-1][1]
+
+
+def tempo_warp(p: dict):
+    """拍の位置を、曲の BPM で数えた拍に直す関数。生成コードの use_bpm は 1 つのままで、位置と長さを伸び縮みさせてテンポを変える。"""
+    pts, base = tempo_points(p), p["bpm"]
+
+    def warp(b: float) -> float:
+        if not pts:
+            return b
+        out = min(b, pts[0][0]) * base / pts[0][1]
+        for (b0, v0), (b1, v1) in zip(pts, pts[1:], strict=False):
+            x = min(b, b1)
+            if x <= b0:
+                continue
+            if v0 == v1:
+                out += (x - b0) * base / v0
+            else:   # 直線で変わる区間: 1 拍の時間 base / bpm(x) を積分する
+                k = (v1 - v0) / (b1 - b0)
+                out += base / k * math.log((v0 + k * (x - b0)) / v0)
+        return out + max(b - pts[-1][0], 0) * base / pts[-1][1]
+
+    return warp
+
+
+def duration_seconds(project: dict) -> float:
+    """曲を 1 周鳴らす時間(秒)。テンポの点を含める。"""
+    p = validate(project)
+    return tempo_warp(p)(p["bars"] * p["meter"]) * 60 / p["bpm"]
+
+
+def warp_tracks(tracks: list[dict], warp) -> list[dict]:
+    """音の位置と長さ、オートメーションの点を、テンポに合わせて伸び縮みさせた写し。"""
+    def span(start, length):
+        a = warp(start)
+        return round(a, 4), round(warp(start + length) - a, 4)
+
+    out = []
+    for t in tracks:
+        x = {**t}
+        if "hits" in x:
+            x["hits"] = [[s, h[1], ln] for h in x["hits"] for s, ln in [span(h[0], h[2])]]
+        if "notes" in x:
+            x["notes"] = [[s, n[1], ln, *n[3:]] for n in x["notes"] for s, ln in [span(n[0], n[2])]]
+        if x.get("automation"):
+            x["automation"] = {**x["automation"], "points": [[round(warp(b), 4), v] for b, v in x["automation"]["points"]]}
+        out.append(x)
+    return out
+
+
 def norm_notes(raw, beats_total: float, res: int) -> list:
     """音程つきの音 [拍の位置, 音名, 長さ, ベロシティ, (ベンド)] を正規化する。"""
     notes = []
-    note_res = res * 2
+    note_res = res * 4
     for n in (raw or [])[:MAX_NOTES]:
-        beat = round(num(n[0], 0, beats_total - 0.125, 0) * note_res) / note_res   # 音の位置・長さは 0.125 拍刻み(溜めなどの微妙なずらし用)
+        beat = round(num(n[0], 0, beats_total - 0.125, 0) * note_res) / note_res   # 音の位置・長さは 0.0625 拍(64 分)刻み(溜めなどの微妙なずらし用)
         ln = max(round(num(n[2], 0.125, beats_total, 0.5) * note_res) / note_res, 1 / note_res)
         pitch_sym(n[1])
         if len(n) > 3 and n[3] is not None:
@@ -394,7 +480,7 @@ def validate(project: dict) -> dict:
         for h in (raw or [])[:MAX_NOTES]:
             if not isinstance(h, (list, tuple)) or not h:
                 raise ValueError(f"{tid}: hits は [拍の位置, ベロシティ] の形で書いてください: {h}")
-            beat = round(num(h[0], 0, beats_total - 1 / res, 0) * res) / res
+            beat = round(num(h[0], 0, beats_total - 1 / res, 0) * res * 4) / (res * 4)   # 位置は音程つきの音と同じ 0.0625 拍刻み(裏拍の溜め用)
             if len(h) > 1 and h[1] is not None:
                 vel = quant_vel(h[1])
             else:
@@ -419,10 +505,18 @@ def validate(project: dict) -> dict:
             x["targets"] = [i for i in x["targets"] if i in music]
     out = {"name": ident(project.get("name"), "song"), "bpm": bpm, "bars": bars, "meter": meter, "res": res,
            "key": {"root": key_root, "scale": key_scale}, "prog": prog, "markers": markers, "tracks": tracks}
+    tempo = norm_tempo(project.get("tempo"), bars * meter)
+    if tempo:
+        out["tempo"] = tempo
     shelf = norm_shelf(project.get("shelf"), meter, res)
     if shelf:
         out["shelf"] = shelf
     return out
+
+
+def cut_points(pts: list, t0: float, t1: float) -> list:
+    """点の列から拍 [t0, t1] を切り出し、頭からの拍に直す。両端には、そこで効いている値を置く。"""
+    return [[0, value_at(pts, t0, True)]] + [[b - t0, v] for b, v in pts if t0 < b < t1] + [[t1 - t0, value_at(pts, t1, False)]]
 
 
 def slice_project(project: dict, start_cell: int = 0, end_cell: int | None = None) -> dict:
@@ -443,18 +537,7 @@ def slice_project(project: dict, start_cell: int = 0, end_cell: int | None = Non
         if x.get("automation"):   # 範囲の頭の値から始める
             pts = x["automation"]["points"]
 
-            def at(b, after, pts=pts):   # 同じ拍に点が並ぶ(急な切り替え)ときは、after なら切り替えた後の値
-                same = [v for bb, v in pts if bb == b]
-                if same:
-                    return same[-1] if after else same[0]
-                if b <= pts[0][0]:
-                    return pts[0][1]
-                for (b0, v0), (b1, v1) in zip(pts, pts[1:], strict=False):
-                    if b0 <= b <= b1:
-                        return v0 + (v1 - v0) * (b - b0) / (b1 - b0) if b1 > b0 else v1
-                return pts[-1][1]
-            q = [[0, at(t0, True)]] + [[b - t0, v] for b, v in pts if t0 < b < t1] + [[t1 - t0, at(t1, False)]]
-            x["automation"] = {**x["automation"], "points": q}
+            x["automation"] = {**x["automation"], "points": cut_points(pts, t0, t1)}
         if "hits" in x:   # 範囲の中の音だけ。範囲の頭からの拍に直す
             x["hits"] = [[h[0] - t0, h[1], min(h[2], t1 - h[0])] for h in x["hits"] if t0 <= h[0] < t1]
         if "notes" in x:
@@ -466,6 +549,8 @@ def slice_project(project: dict, start_cell: int = 0, end_cell: int | None = Non
             x["notes"] = notes
         tracks.append(x)
     first = a // cb
+    if p.get("tempo"):
+        p = {**p, "tempo": cut_points(tempo_points(p), t0, t1)}
     return {**p, "bars": bars, "prog": p["prog"][first : first + bars] or [None], "markers": [], "tracks": tracks}
 
 
@@ -643,18 +728,27 @@ def generate(project: dict, lead: dict | None = None) -> str:
     """プロジェクトから Sonic Pi のコードを作る。lead(範囲の途中から後ろだけを切り出したプロジェクト)があれば、
     各 live_loop の 1 周目だけ lead を鳴らし、2 周目から project 全体を繰り返す。"""
     p = validate(project)
-    head_of = {t["id"]: t for t in validate(lead)["tracks"]} if lead else {}
-    lead_total = validate(lead)["bars"] * p["meter"] if lead else None
     res, meter, bars = p["res"], p["meter"], p["bars"]
+    warp = tempo_warp(p)
+    tracks = warp_tracks(p["tracks"], warp) if p.get("tempo") else p["tracks"]
+    head_of, lead_total, lead_warp = {}, None, warp
+    if lead:
+        q = validate(lead)
+        lead_warp, lead_total = tempo_warp(q), q["bars"] * meter
+        head_of = {t["id"]: t for t in (warp_tracks(q["tracks"], lead_warp) if q.get("tempo") else q["tracks"])}
+        if q.get("tempo"):
+            lead_total = round(lead_warp(lead_total), 4)
     out = [f"# {p['name']} / {p['bpm']:g} BPM / {bars} 小節 / key {p['key']['root']} {p['key']['scale']}",
            "# DAW 風 GUI(scripts/daw_server.py)が work/daw/ のプロジェクトから生成したコード。",
            HELPERS.read_text(encoding="utf-8").rstrip(), "",
            f"use_bpm {p['bpm']:g}", f"grid_res {res}", f"grid_meter {meter}",
            "# コード進行(ガイド。ピアノロールのコードトーン表示用): " + " / ".join(f"{c[0]} {c[1]}" if c else "なし" for c in p["prog"]), ""]
-    play = active(p["tracks"])
+    play = active(tracks)
     music = [t for t in play if t["kind"] != "fx"]
     fxs = [t for t in play if t["kind"] == "fx"]
-    total = bars * meter
+    total = round(warp(bars * meter), 4) if p.get("tempo") else bars * meter
+    if p.get("tempo"):
+        out[-2:-2] = ["# テンポの変化([拍, BPM]。音の位置と長さを伸び縮みさせて反映している): " + " / ".join(f"[{b:g}, {v:g}]" for b, v in p["tempo"])]
     loops: dict[str, list[str]] = {}   # トラック id -> live_loop の行
 
     def hit_rows(t):
@@ -728,10 +822,10 @@ def generate(project: dict, lead: dict | None = None) -> str:
                         *play, "    t = b", "  end", *lap_tail(total, lead_total)]
     for f in fxs:
         if f["voice"]["name"] == "sidechain":
-            def ducks(x):
-                return ", ".join(f"{k / res:g}" for k, c in enumerate(x["steps"]) if c == "X")
+            def ducks(x, w):
+                return ", ".join(f"{w(k / res):g}" for k, c in enumerate(x["steps"]) if c == "X")
 
-            out += data_lines(f"hits_{f['id']}", ducks(f), f"{f['name']}: 音量を下げる拍の位置", ducks(head_of[f["id"]]) if lead else None)
+            out += data_lines(f"hits_{f['id']}", ducks(f, warp), f"{f['name']}: 音量を下げる拍の位置", ducks(head_of[f["id"]], lead_warp) if lead else None)
     out.append("")
     # 同じエフェクトの組み合わせが掛かるトラックは、1 つの with_fx(同じエフェクトの実体)を共有する
     groups: dict[tuple, list[str]] = {}

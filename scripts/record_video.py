@@ -160,7 +160,7 @@ def main() -> int:
     bars = a.bars or proj["bars"] - a.start_bar
     if a.start_bar < 0 or bars < 1 or a.start_bar + bars > proj["bars"]:
         sys.exit(f"[エラー] 範囲が曲の外です(曲は {proj['bars']} 小節)")
-    seconds = bars * proj["meter"] * 60 / proj["bpm"]
+    seconds = daw_codegen.duration_seconds(daw_codegen.slice_project(proj, a.start_bar * cells_bar, (a.start_bar + bars) * cells_bar))
     out_dir = WORK / "videos"
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = f"{name}_{a.start_bar + 1}-{a.start_bar + bars}"

@@ -39,6 +39,14 @@ input[type=range]{padding:0;accent-color:var(--acc)}
 #tl{display:block;width:max-content;min-width:100%;position:relative}
 .rrow{display:flex;position:sticky;top:0;z-index:5;background:var(--panel)}   /* 小節の行は、再生位置の縦線の下 */
 .row2{display:flex}
+/* テンポトラック */
+.hd.tempohd{height:36px;cursor:default}
+.lane.tl{position:relative;height:36px;width:calc(var(--cw)*var(--tc));overflow:hidden;border-bottom:1px solid var(--line);touch-action:none}
+.tline{position:absolute;left:0;top:0;height:36px;pointer-events:none}
+.tline polyline{fill:none;stroke:var(--acc);stroke-width:1.5;opacity:.6;vector-effect:non-scaling-stroke}
+.tp{position:absolute;top:12px;width:10px;height:12px;cursor:move}
+.tp i{position:absolute;left:1px;top:2px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.tp b{position:absolute;left:12px;top:-1px;font-size:10px;font-weight:400;color:var(--dim);pointer-events:none;white-space:nowrap}
 .rl,.rr{height:26px;background:var(--panel);border-bottom:1px solid var(--line)}
 .rl{position:sticky;left:0;z-index:8;width:var(--hw);flex:none;border-right:1px solid var(--line);display:flex;align-items:center;padding:0 8px;color:var(--dim)}
 .rr{display:flex}

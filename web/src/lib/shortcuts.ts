@@ -37,7 +37,7 @@ function keys(app: App) {
    押したままポインタを動かすと、通った音を消す(クリック不要)。1 回の押下は、⌘Z 1 回で戻る */
 function eraser(app: App) {
   let pointer = { x: -1, y: -1 }, held: { x: number; y: number } | null = null;   // held = D を押している間の状態 { x, y, erased }
-  const noteAt = (x: number, y: number) => document.elementFromPoint(x, y)?.closest('.sn, .nt') as (Element & { erase?: () => void }) | null | undefined;
+  const noteAt = (x: number, y: number) => document.elementFromPoint(x, y)?.closest('.sn, .nt, .tp') as (Element & { erase?: () => void }) | null | undefined;
   const deleteSelection = () => { const key = { key: 'Delete', preventDefault() {} }; return app.keys.lanes?.(key) || app.keys.roll?.(key); };
   document.addEventListener('keydown', e => {
     if (e.code !== 'KeyD' || e.metaKey || e.ctrlKey || e.altKey || dialog() || textInput(e.target)) return;

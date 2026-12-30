@@ -53,7 +53,7 @@ export function lastBarLoss(app: App) {
     else if (t.hits) gone += t.hits.filter(x => x[0] >= beat).length;   // ドラムの長さは見た目だけなので、短くなる分は数えない
     else for (const x of t.notes || []) { if (x[0] >= beat) gone++; else if (x[0] + x[2] > beat) cut++; }
   }
-  return { gone, cut, marker: (P.markers || []).find(m => m.bar === b) };
+  return { gone, cut, marker: (P.markers || []).find(m => m.bar === b), tempo: (P.tempo ?? []).filter(x => x[0] >= beat).length };
 }
 
 export function moveTrack(app: App, from: string | null, to: string) {
@@ -76,6 +76,7 @@ export function fitBars(app: App, n: number) {
   const P = app.s.P, old = P.bars, cb = app.cellsBar(); P.bars = n;
   while (P.prog.length < n) P.prog.push(null);
   P.prog.length = n; P.markers = (P.markers || []).filter(m => m.bar < n);
+  if (P.tempo) P.tempo = P.tempo.filter(x => x[0] < n * P.meter);
   for (const t of P.tracks) {
     if (t.steps != null) t.steps = (t.steps + '.'.repeat(Math.max(n - old, 0) * cb)).slice(0, n * cb);
     else if (t.hits) t.hits = t.hits.filter(x => x[0] < n * P.meter).map(x => [x[0], x[1], Math.min(x[2], n * P.meter - x[0])] as [number, number, number]);

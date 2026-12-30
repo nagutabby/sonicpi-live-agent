@@ -11,6 +11,7 @@
   import MelodyMine from '../components/MelodyMine.svelte';
   import PianoRoll from '../components/PianoRoll.svelte';
   import Ruler from '../components/Ruler.svelte';
+  import TempoLane from '../components/TempoLane.svelte';
   import TrackHeader from '../components/TrackHeader.svelte';
   import TrackLane from '../components/TrackLane.svelte';
   import VelocityLane from '../components/VelocityLane.svelte';
@@ -51,6 +52,7 @@
 <div id="arr"><div id="tl">
   {#if ready && S.P}
     {#if name === 'ruler'}<Ruler {app} />
+    {:else if name === 'tempo-lane'}<TempoLane {app} />
     {:else if name === 'chord-track'}<ChordTrack {app} />
     {:else if name === 'track-header'}{#each S.P.tracks as t (t)}<div class="row2"><TrackHeader {app} {t} /></div>{/each}
     {:else if name === 'track-lane'}{#each S.P.tracks as t (t)}<div class="row2"><TrackLane {app} {t} /></div>{/each}

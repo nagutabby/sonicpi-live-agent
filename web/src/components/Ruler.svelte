@@ -16,8 +16,8 @@
     P.markers = next.sort((x, y) => x.bar - y.bar); app.dirty();
   }
   function removeLastBar() {
-    const n = s.P.bars, { gone, cut, marker } = lastBarLoss(app);
-    const loss = [gone && `${gone} 音が消えます`, cut && `${cut} 音が短くなります`, marker && `セクション名「${marker.name}」が消えます`].filter(Boolean);
+    const n = s.P.bars, { gone, cut, marker, tempo } = lastBarLoss(app);
+    const loss = [gone && `${gone} 音が消えます`, cut && `${cut} 音が短くなります`, marker && `セクション名「${marker.name}」が消えます`, tempo && `テンポの点が ${tempo} 個消えます`].filter(Boolean);
     if (loss.length && !confirm(`${n} 小節目を削除すると、${loss.join('。')}。削除しますか?`)) return;
     setBars(app, n - 1);
   }
