@@ -138,134 +138,212 @@
 | L100 | glitch の自作サンプルと、スライサー + スタッター | #グリッチ #glitch #ビットクラッシャー #bitcrusher #スライサー #slicer #スタッター #stutter #タイムストレッチ #time-stretch #atempo #自作サンプル #synthesized-sample |
 | L101 | ピアノを wav(Knight)に替える、イントロのピアノ(3和音 + トップノートをなぞる + 9th) | #ピアノ #piano #wav音源 #sampled-instrument #アップライト #upright #9th #ninth #トップノート #top-note #追従 #follow #声部 #voicing |
 | L102 | イントロの「暗闇に向かう」オートメーション(lpf と reverb の mix) | #オートメーション #automation #ローパス #lpf #リバーブ #reverb #mix #room #音色変化 #timbre-automation |
+| L103 | ミドルテンポの跳ねるキック(2小節フレーズのシンコペーション) | #キック #kick #bd_haus #シンコペーション #syncopation #16分グリッド #ベロシティ #velocity #amp #強弱 #BPM #2小節フレーズ #two-bar-phrase #先取り #anticipation |
+| L104 | 2・4拍のバックビート(跳ねるキックを支えるスネア) | #スネア #snare #sn_dolf #バックビート #backbeat #ベロシティ #velocity #amp |
+| L105 | 8分ハット(裏拍を強くする) | #ハイハット #hi-hat #hat_cab #8分音符 #eighth-note #拍の裏 #off-beat #ベロシティ #velocity #amp #強弱 #アクセント #accent |
+| L106 | 乱数の素材から選んだハーモニックマイナーの旋律(R4) | #メロディ #melody #ハーモニックマイナー #harmonic-minor #増2度 #augmented-second #導音 #leading-tone #解決 #resolution #乱数 #randomizer #繰り返し #repetition #Dマイナー |
+| L107 | 32小節の起承転結と、ピアノ/ストリングスの受け渡し | #起承転結 #phrase-structure #8小節 #半終止 #half-cadence #終止 #cadence #音域 #register #ストリングス #strings #wav音源 #sampled-instrument #ピアノ #piano #受け渡し #orchestration #ベロシティ #velocity |
+| L108 | 強さは平らに、音の数で抑揚を付けるピアノ(コードの音 + 分散和音のつなぎ) | #ピアノ #piano #引き算 #subtraction #コードトーン #chord-tone #分散和音 #arpeggio #密度 #density #抑揚 #dynamics #ベロシティ #velocity #フィル #fill #ペダルポイント #pedal-point #共通音保持 #common-tone #ストリングス #strings #オクターブ重ね #layering |
+| L109 | ピアノを3役に分ける(高音の旋律・低音の支え・リリースカットの刻み) | #ピアノ #piano #声部 #voicing #役割分担 #orchestration #音域の住み分け #range-separation #根音 #root #裏拍 #off-beat #リリース #release #スタッカート #staccato #wav音源 #sampled-instrument #pan |
+| L110 | 弦の旋律(オクターブ重ね)とピアノの対旋律 | #対旋律 #counter-melody #反進行 #contrary-motion #オクターブ重ね #layering #バイオリン #violin #ヴィオラ #viola #ストリングス #strings #ピアノ #piano #コードトーン #chord-tone #相補的なリズム #complementary-rhythm |
+| L111 | 音を短く切って緊迫感を出す(持続低音 → キックに合わせた刻み) | #アーティキュレーション #articulation #スタッカート #staccato #リリース #release #休符 #rest #ペダルポイント #pedal-point #緊迫感 #tension #キックとベースの位置 #チェロ #cello |
+| L112 | 8分の刻みと、ローパスのオートメーションで作る抑揚 | #刻み #chop #8分音符 #eighth-note #オスティナート #ostinato #アクセント #accent #ベロシティ #velocity #ローパス #lpf #cutoff #オートメーション #automation #クレッシェンド #crescendo #音色変化 #timbre-automation #ストリングス #strings #チェロ #cello |
+| L113 | ペンタトニックへの置き換え(半音のぶつかりをなくす) | #ペンタトニック #pentatonic #sus #sus2 #sus4 #半音 #semitone #導音 #leading-tone #コード進行 #chord-progression |
+| L114 | 役割の入れ替え(ピアノが旋律・弦はスタッカート・フルートの対旋律) | #オーケストレーション #orchestration #対旋律 #countermelody #反進行 #contrary-motion #スタッカート #staccato #アクセント #accent #3-3-2 #強弱 #dynamics #ユニゾン #unison #開離配置 #open-voicing #フルート #flute |
+| L115 | ラインクリシェのアルペジオ | #クリシェ #line-cliche #アルペジオ #arpeggio #16分音符 #sixteenth-note #半音階 #chromatic #内声 #inner-voice #アクセント #accent #ハープ #harp |
+| L116 | 8小節の区切りを Csus2 にして浮かせる | #浮遊感 #floating #sus2 #sus和音 #suspended #ペダルポイント #pedal-point #共通音 #common-tone #5度積み #fifth-voicing #タイ #tie #つなぎ #transition |
+| L117 | クリシェを上の声部へ移し、pluck とパッドを重ねる | #プラック #pluck #パッド #pad #アルペジオ #arpeggio #クリシェ #line-cliche #トップノート #top-note #アクセント #accent #ベロシティ #velocity #声部連結 #voice-leading #共通音 #common-tone #シンセ #synth |
+| L118 | アルペジオの強さをそろえて背景にする | #アルペジオ #arpeggio #ベロシティ #velocity #amp #音量バランス #mix-balance #前景と背景 #foreground-background #プラック #pluck |
+| L119 | 区切りの装飾(クラッシュ・フィル・サブベース・グリッチ・ライザー・ダウンリフター) | #クラッシュ #crash-cymbal #フィル #drum-fill #タム #tom #サブベース #sub-bass #根音 #root #グリッチ #glitch #スタッター #stutter #ライザー #riser #ダウンリフター #downlifter #ノイズ #noise #ハイパス #hpf #ローパス #lpf #オートメーション #automation #展開 #arrangement |
+| L120 | ドラムンベース風の2ステップと、密度で作る抑揚・16分の刻み | #ドラムンベース #drum-and-bass #2ステップ #two-step #バックビート #backbeat #ゴーストノート #ghost-note #密度 #density #抑揚 #dynamics #16分音符 #sixteenth-note #スネアロール #snare-roll #ビルドアップ #build-up #刻み #chop #連打 #repeated-note #サブベース #sub-bass |
+| L121 | リバース(逆再生)のフィルイン | #リバース #reverse #逆再生 #フィルイン #fill-in #リバースシンバル #reverse-cymbal #クレッシェンド #crescendo #加速 #acceleration #つなぎ #transition #サンプル #sample |
+| L122 | 休符・音の動き・シンコペーションでグルーヴを作り直す | #グルーヴ #groove #休符 #rest #シンコペーション #syncopation #3-3-2 #tresillo #音価 #note-length #アクセント #accent #旋律の輪郭 #melodic-contour #順次進行 #stepwise-motion #コードトーン #chord-tone #リズム型 #rhythmic-cell |
+| L123 | 弦の出だしを持ち上げた音源でアタックを出す | #アタック #attack #エンベロープ #envelope #トランジェント #transient #スタッカート #staccato #サンプル加工 #sample-editing #ストリングス #strings |
+| L124 | 母音フィルターの合成音で歌う旋律 | #フォルマント #formant #母音 #vowel #ノコギリ波 #sawtooth #倍音 #harmonics #バンドパス #bandpass #レガート #legato #グライド #glide #ポルタメント #portamento #ビブラート #vibrato #フレーズ #phrase #息継ぎ #breath #ユニゾン #unison |
+| L125 | 楽器の旋律を歌うようにする(レガート・フレーズの山・息継ぎ) | #カンタービレ #cantabile #レガート #legato #フレージング #phrasing #息継ぎ #breath #抑揚 #dynamics #クレッシェンド #crescendo #グライド #glide #ビブラート #vibrato #ストリングス #strings |
+| L126 | キックのサイドチェインと、ピアノ・弦のリバーブ | #サイドチェイン #sidechain #ダッキング #ducking #ポンピング #pumping #キック #kick #リバーブ #reverb #残響 #空間 #space #エフェクトの順番 #fx-order |
+| L127 | 2つのリフで作る展開(コール&レスポンスと足し引き) | #展開 #arrangement #構成 #structure #リフ #riff #コールアンドレスポンス #call-and-response #足し引き #layering #イントロ #intro #ビルドアップ #build-up #ドロップ #drop #ブレイク #break #アウトロ #outro #無音 #silence |
+| L128 | テンションコードでドロップを鮮やかにする(ベース・アルペジオ・ベル) | #テンション #tension-chord #m9 #major9 #add9 #9th #アルペジオ #arpeggio #ベル #bell #ベース #bass #リース #reese #dsaw #音域の住み分け #register |
+| L129 | 録音して測る自動ミックス(amp と pan) | #ミックス #mix #音量バランス #mix-balance #LUFS #ラウドネス #loudness #ピーク #peak #パン #pan #定位 #自動化 #automation-tool #EQ #eq #コンプレッサー #compressor |
+| L130 | ピアノのクリシェ → アルペジオと、跳躍を追う単音の pluck | #クリシェ #line-cliche #アルペジオ #arpeggio #ピアノ #piano #跳躍 #leap #オクターブ重ね #octave-doubling #伴奏 #accompaniment #展開 #arrangement |
+| L131 | pluck をピアノに置き換え、ピアノ低音を抜く | #ピアノ #piano #音色 #timbre #リバーブ #reverb #音域 #register #低域 #low-end #引き算 #subtraction |
+| L132 | 着地の音を 16 分遅らせる「溜め」と、ドロップのテンションパッド | #シンコペーション #syncopation #溜め #laid-back #弱起 #pickup #テンション #tension #11th #13th #4度積み #quartal #パッド #pad #レイヤー #layer |
+| L133 | 音の密度に合わせてリバーブを減らす | #リバーブ #reverb #mix量 #wet #密度 #density #オートメーション #automation #グルーヴ #groove #シンコペーション #syncopation #休符 #rest |
+| L134 | フレーズの終わりを 9th・sus4 にして余韻を残す | #9th #ナインス #sus4 #11th #非解決 #unresolved #余韻 #フレーズ #phrase #終止 #cadence #コードトーン #chord-tone #ペンタトニック #pentatonic |
+| L135 | フレーズの終わりをコードの 7th にする(低音ピアノと分担) | #7th #セブンス #長7度 #maj7 #短7度 #dom7 #コードトーン #chord-tone #余韻 #終止 #cadence #低音ピアノ #分担 #voicing #短9度 |
+| L136 | 会話のようなコール&レスポンス(ベースに噛み合う呼びかけと 4 種類の応え) | #コールアンドレスポンス #call-and-response #トレシーロ #tresillo #3-3-2 #ピッチベンド #pitch-bend #ベロシティ #velocity #抑揚 #phrasing #割り込み #overlap #対話 #休符 #rest #モチーフ #motif |
+| L137 | 小節の終わりを sus2・sus4 にして次へつなぐ | #sus2 #sus4 #掛留 #suspension #非解決 #unresolved #タイ #tie #レガート #legato #コードトーン #chord-tone #つなぎ |
+| L138 | 出すぎる音を、長さ・強さ・重ね・回数で抑える | #音量バランス #mix-balance #マスキング #masking #ベロシティ #velocity #音価 #note-length #オクターブ重ね #octave-doubling #反復 #repetition #sus2 |
+| L139 | 不自然な G の着地を、近い音・解決した音に置き換える | #着地 #終止 #cadence #解決 #resolution #声部進行 #voice-leading #順次進行 #stepwise #跳躍 #leap #同音反復 #sus2 #コードトーン #chord-tone |
+| L140 | 呼びかけと応えの音域を寄せ、音量と重ねを減らす | #音域 #register #跳躍 #leap #オクターブ #octave #声部進行 #voice-leading #音量バランス #mix-balance #重ね #doubling #引き算 #subtraction #コールアンドレスポンス #call-and-response |
+| L141 | 裏の音を 64 分遅らせる(スウィング) | #スウィング #swing #裏拍 #offbeat #レイドバック #laid-back #グルーヴ #groove #ハイハット #hi-hat #タイミング #timing |
+| L142 | テンポトラック: ビルドアップで前のめりにし、ドロップ直前で溜める | #テンポ #tempo #テンポトラック #tempo-map #アッチェレランド #accelerando #リタルダンド #ritardando #溜め #緊張と解放 #tension-release #ビルドアップ #build-up #ドロップ #drop |
+| L143 | 裏拍の遅れをやめ、旋律のアタックを遅くする | #アタック #attack #エンベロープ #envelope #ADSR #裏拍 #offbeat #グリッド #quantize #グルーヴ #groove #ピアノ #piano |
 
 **タグ索引**(五十音・アルファベット順)
 
 | タグ | エントリ |
 |---|---|
+| #11th | L132, L134 |
+| #13th | L132 |
 | #16分 | L039, L045, L063, L069, L088 |
-| #16分グリッド | L001, L023, L031, L073 |
-| #16分音符 | L095 |
+| #16分グリッド | L001, L023, L031, L073, L103 |
+| #16分音符 | L095, L115, L120 |
 | #16小節 | L070 |
-| #3-3-2 | L006, L023, L049, L084, L087 |
+| #2ステップ | L120 |
+| #2小節フレーズ | L103 |
+| #3-3-2 | L006, L023, L049, L084, L087, L114, L122, L136 |
 | #32分音符 | L038 |
 | #3つ打ち | L095 |
 | #3度 | L018, L035, L076 |
 | #3連符 | L002 |
 | #4つ打ち | L010 |
 | #4和音 | L074 |
+| #4度積み | L132 |
 | #5度 | L061, L065 |
-| #7th | L053 |
+| #5度積み | L116 |
+| #7th | L053, L135 |
 | #808 | L049, L059 |
-| #8分音符 | L051 |
-| #9th | L041, L047, L053, L053, L060, L074, L101 |
+| #8分音符 | L051, L105, L112 |
+| #8小節 | L107 |
+| #9th | L041, L047, L053, L053, L060, L074, L101, L128, L134 |
 | #9度 | L041 |
 | #A-フリジアン | L099 |
-| #acceleration | L039, L040 |
-| #accent | L019, L038, L040 |
-| #add9 | L091 |
+| #accelerando | L142 |
+| #acceleration | L039, L040, L121 |
+| #accent | L019, L038, L040, L105, L112, L114, L115, L117, L122 |
+| #accompaniment | L130 |
+| #add9 | L091, L128 |
+| #ADSR | L143 |
 | #aliasing | L093 |
-| #amp | L002, L031, L046, L047, L064, L073 |
+| #amp | L002, L031, L046, L047, L064, L073, L103, L104, L105, L118 |
 | #amp_slide | L004, L028, L066 |
 | #anacrusis | L090 |
+| #anticipation | L103 |
 | #arch | L054 |
-| #arpeggio | L043, L074, L088, L089 |
+| #arpeggio | L043, L074, L088, L089, L108, L115, L117, L118, L128, L130 |
+| #arrangement | L119, L127, L130 |
+| #articulation | L111 |
 | #atempo | L100 |
-| #attack | L030, L083, L093 |
+| #attack | L030, L083, L093, L123, L143 |
 | #attack-release | L052 |
-| #automation | L072, L075, L079, L098, L099, L102 |
-| #backbeat | L001, L025 |
-| #bandpass | L015 |
-| #bass | L026, L052, L059, L064 |
+| #augmented-second | L106 |
+| #automation | L072, L075, L079, L098, L099, L102, L112, L119, L133 |
+| #automation-tool | L129 |
+| #backbeat | L001, L025, L104, L120 |
+| #bandpass | L015, L124 |
+| #bass | L026, L052, L059, L064, L128 |
 | #bass-extension | L047 |
 | #bass-riff | L003 |
 | #bd_808 | L049 |
 | #bd_boom | L062 |
-| #bd_haus | L062 |
+| #bd_haus | L062, L103 |
 | #bd_klub | L062 |
 | #bd_tek | L023 |
+| #bell | L128 |
 | #bend | L096 |
 | #bitcrusher | L078, L100 |
 | #blade | L033, L035 |
 | #bnoise | L078 |
 | #borrowed-chord | L024, L053 |
+| #BPM | L103 |
 | #brass | L047 |
-| #break | L067, L068, L097 |
+| #break | L067, L068, L097, L127 |
 | #breakdown | L036 |
-| #breath | L054 |
-| #build-up | L010, L030, L039, L040, L042, L067 |
-| #call-and-response | L033, L060, L096 |
+| #breath | L054, L124, L125 |
+| #build-up | L010, L030, L039, L040, L042, L067, L120, L127, L142 |
+| #cadence | L107, L134, L135, L139 |
+| #call-and-response | L033, L060, L096, L127, L136, L140 |
+| #cantabile | L125 |
 | #CC-BY | L022 |
 | #CC0 | L022 |
-| #cello | L035 |
+| #cello | L035, L111, L112 |
 | #chiplead | L043 |
 | #chiptune | L043, L046 |
-| #chop | L019, L040 |
+| #chop | L019, L040, L112, L120 |
 | #chord-mapping | L097 |
-| #chord-progression | L007, L024, L029, L036, L052, L055, L067 |
-| #chord-tone | L008, L041, L074, L076 |
+| #chord-progression | L007, L024, L029, L036, L052, L055, L067, L113 |
+| #chord-tone | L008, L041, L074, L076, L108, L110, L122, L134, L135, L137, L139 |
 | #chord_true | L053 |
 | #chords | L053, L053, L057 |
+| #chromatic | L115 |
 | #clap | L015 |
 | #cliche | L056 |
 | #cnoise | L078 |
-| #common-tone | L053, L053 |
+| #common-tone | L053, L053, L108, L116, L117 |
+| #complementary-rhythm | L110 |
+| #compressor | L129 |
 | #contrabass | L091 |
+| #contrary-motion | L110, L114 |
 | #contrast | L011 |
 | #control | L004, L028, L033, L040, L059, L066, L068, L075 |
-| #counter-melody | L054, L058, L087, L096 |
+| #counter-melody | L054, L058, L087, L096, L110 |
+| #countermelody | L114 |
 | #cowbell | L060 |
 | #crash | L010 |
-| #crescendo | L035, L036, L039, L042, L069, L090 |
+| #crash-cymbal | L119 |
+| #crescendo | L035, L036, L039, L042, L069, L090, L112, L121, L125 |
 | #cut | L057 |
-| #cutoff | L005, L024, L026, L029, L030, L047 |
+| #cutoff | L005, L024, L026, L029, L030, L047, L112 |
 | #cutoff_slide | L010, L042 |
 | #damp | L025 |
 | #Db7 | L053 |
 | #define | L020, L044 |
-| #density | L013, L071 |
+| #density | L013, L071, L108, L120, L133 |
 | #detune | L005, L024 |
 | #dim7 | L097 |
 | #diminished-seventh | L090, L097 |
 | #distort | L064 |
 | #distortion | L063, L064, L065, L077 |
+| #dom7 | L135 |
 | #dominant | L007, L055, L097 |
 | #dotted | L054 |
 | #dotted-eighth | L006, L023 |
 | #double-stop | L041 |
-| #drop | L067, L071, L097 |
+| #doubling | L140 |
+| #downlifter | L119 |
+| #drop | L067, L071, L097, L127, L142 |
 | #drop_gain | L021 |
-| #dsaw | L009, L030, L048, L056, L065 |
-| #ducking | L004, L028, L066 |
-| #dynamics | L035, L088 |
+| #drum-and-bass | L120 |
+| #drum-fill | L119 |
+| #dsaw | L009, L030, L048, L056, L065, L128 |
+| #ducking | L004, L028, L066, L126 |
+| #dynamics | L035, L088, L108, L114, L120, L125 |
+| #Dマイナー | L106 |
+| #eighth-note | L105, L112 |
 | #eighth-notes | L051 |
 | #env-pad | L024 |
 | #env-stab | L026 |
-| #EQ | L016, L046, L047, L050, L058, L063 |
-| #eq | L050, L058, L063, L094 |
+| #envelope | L123, L143 |
+| #EQ | L016, L046, L047, L050, L058, L063, L129 |
+| #eq | L050, L058, L063, L094, L129 |
 | #equalizer | L016, L046 |
 | #fade-in | L029 |
 | #fatigue-score | L054, L056 |
 | #fifth | L061 |
-| #fill | L034, L072 |
+| #fifth-voicing | L116 |
+| #fill | L034, L072, L108 |
+| #fill-in | L121 |
 | #finger-snap | L050 |
 | #finish | L034 |
-| #floating | L091 |
-| #flute | L096 |
+| #floating | L091, L116 |
+| #flute | L096, L114 |
 | #fold | L026, L027, L052 |
 | #follow | L101 |
-| #formant | L017, L045, L063 |
+| #foreground-background | L118 |
+| #formant | L017, L045, L063, L124 |
 | #foundation | L068 |
 | #from | L045 |
 | #functional-harmony | L089 |
 | #FX | L038 |
+| #fx-order | L126 |
 | #gain-staging | L021 |
 | #gate | L040, L047 |
 | #get | L044 |
-| #ghost-note | L037, L073, L082, L088 |
-| #glide | L008, L033, L075, L096 |
+| #ghost-note | L037, L073, L082, L088, L120 |
+| #glide | L008, L033, L075, L096, L124, L125 |
 | #glide-ms | L017 |
-| #glitch | L034, L038, L040, L042, L043, L057, L064, L078, L100 |
+| #glitch | L034, L038, L040, L042, L043, L057, L064, L078, L100, L119 |
 | #grid_chop | L045 |
 | #grid_dotted | L056 |
 | #grid_each | L061 |
@@ -274,251 +352,320 @@
 | #grid_repeat_phrase | L054, L056 |
 | #grid_song_rel | L070 |
 | #grid_vsing | L063 |
-| #groove | L084 |
+| #groove | L084, L122, L133, L141, L143 |
 | #groove-first | L003 |
+| #half-cadence | L107 |
 | #half-time | L001, L023, L025, L049, L050, L081, L082 |
 | #hard | L012, L032 |
-| #harmonic-minor | L055 |
-| #harmonics | L064 |
+| #harmonic-minor | L055, L106 |
+| #harmonics | L064, L124 |
 | #harmony | L018, L035, L076 |
+| #harp | L115 |
+| #hat_cab | L105 |
 | #hat_snap | L031, L034, L051 |
 | #headroom | L062 |
-| #hi-hat | L002, L031, L051, L069, L073, L084, L095 |
+| #hi-hat | L002, L031, L051, L069, L073, L084, L095, L105, L141 |
 | #high_shelf | L016, L046, L047, L050 |
-| #hpf | L025, L031, L098 |
+| #hpf | L025, L031, L098, L119 |
 | #i-VI-III-VII | L007 |
 | #impact | L068 |
 | #in_thread | L028, L040, L044, L080 |
-| #intro | L029, L067 |
-| #kick | L001, L023, L049, L062, L066, L073, L081, L083, L094 |
+| #inner-voice | L115 |
+| #intro | L029, L067, L127 |
+| #kick | L001, L023, L049, L062, L066, L073, L081, L083, L094, L103, L126 |
 | #kick-layer | L030 |
 | #kick-lock | L026, L032 |
-| #layer | L068, L094 |
-| #layering | L009, L071 |
+| #laid-back | L132, L141 |
+| #layer | L068, L094, L132 |
+| #layering | L009, L071, L108, L110, L127 |
 | #lead | L030 |
-| #leading-tone | L008, L085, L086, L097 |
-| #legato | L033, L089 |
+| #leading-tone | L008, L085, L086, L097, L106, L113 |
+| #leap | L130, L139, L140 |
+| #legato | L033, L089, L124, L125, L137 |
 | #level | L028, L066, L068 |
 | #LFO | L005 |
 | #license | L022 |
+| #line-cliche | L115, L117, L130 |
 | #live_loop | L020 |
 | #long-tail | L024, L025 |
 | #long-tone | L058, L086, L087, L092 |
-| #low-end | L083 |
+| #loudness | L129 |
+| #low-end | L083, L131 |
 | #low-tom | L030 |
 | #low_shelf | L016, L050 |
-| #lpf | L012, L049, L051, L072, L079, L094, L099, L102 |
-| #m9 | L091 |
-| #masking | L016 |
-| #melody | L008, L033, L054, L056, L059, L060, L086 |
+| #lpf | L012, L049, L051, L072, L079, L094, L099, L102, L112, L119 |
+| #LUFS | L129 |
+| #m9 | L091, L128 |
+| #maj7 | L135 |
+| #major9 | L128 |
+| #masking | L016, L138 |
+| #melodic-contour | L122 |
+| #melody | L008, L033, L054, L056, L059, L060, L086, L106 |
 | #minor | L053 |
 | #MIT | L022 |
-| #mix | L102 |
-| #mix-balance | L055, L058, L062 |
+| #mix | L102, L129 |
+| #mix-balance | L055, L058, L062, L118, L129, L138, L140 |
+| #mix量 | L133 |
+| #motif | L136 |
 | #natural-minor | L024, L052 |
 | #NEUTRINO | L017, L045 |
 | #NEUTRINO規約 | L022 |
 | #ninth | L041, L101 |
-| #noise | L015, L042, L078, L098 |
-| #note-length | L048 |
+| #noise | L015, L042, L078, L098, L119 |
+| #note-length | L048, L122, L138 |
 | #note_slide | L008, L033, L059 |
-| #octave-doubling | L059, L061 |
-| #offbeat | L090 |
+| #octave | L140 |
+| #octave-doubling | L059, L061, L130, L138 |
+| #off-beat | L105, L109 |
+| #offbeat | L090, L141, L143 |
 | #on_air | L020 |
-| #outro | L067, L079, L099 |
-| #pad | L024, L029, L093 |
+| #open-voicing | L114 |
+| #orchestration | L107, L109, L114 |
+| #ostinato | L112 |
+| #outro | L067, L079, L099, L127 |
+| #overlap | L136 |
+| #pad | L024, L029, L093, L117, L132 |
 | #palm-mute | L065 |
-| #pan | L009, L031, L043, L063 |
-| #peak | L021 |
-| #pedal-point | L065, L085 |
+| #pan | L009, L031, L043, L063, L109, L129 |
+| #peak | L021, L129 |
+| #pedal-point | L065, L085, L108, L111, L116 |
+| #pentatonic | L113, L134 |
 | #perc_snap | L050 |
 | #percussion | L037 |
 | #phase | L040 |
 | #phonk | L056 |
-| #phrase | L070 |
+| #phrase | L070, L124, L134 |
+| #phrase-structure | L107 |
+| #phrasing | L125, L136 |
 | #phrygian | L085, L086, L099 |
-| #piano | L012, L032, L036, L060, L061, L070, L074, L079, L086, L088, L101 |
-| #pitch-bend | L075 |
+| #piano | L012, L032, L036, L060, L061, L070, L074, L079, L086, L088, L101, L107, L108, L109, L110, L130, L131, L143 |
+| #pickup | L132 |
+| #pitch-bend | L075, L136 |
 | #pitch-drop | L030 |
 | #pitch-lock | L017, L045 |
 | #plan | L020 |
-| #pluck | L047 |
+| #pluck | L047, L117, L118 |
 | #pnoise | L015 |
-| #portamento | L008, L033, L059, L075 |
+| #portamento | L008, L033, L059, L075, L124 |
 | #power-chord | L030, L065, L077 |
 | #pre-drop | L069 |
 | #pretty_bell | L014 |
 | #prophet | L076 |
-| #range-separation | L012, L027, L032, L035 |
+| #pumping | L126 |
+| #quantize | L143 |
+| #quartal | L132 |
+| #randomizer | L106 |
+| #range-separation | L012, L027, L032, L035, L109 |
 | #rate | L034, L037, L038, L062 |
 | #rbpf | L015 |
-| #release | L044, L089, L092 |
-| #repetition | L054, L056 |
+| #reese | L128 |
+| #register | L107, L128, L131, L140 |
+| #release | L044, L089, L092, L109, L111 |
+| #repeated-note | L120 |
+| #repetition | L054, L056, L106, L138 |
 | #res | L005, L026 |
-| #resolution | L007 |
-| #rest | L011, L029, L030, L036, L089, L092, L098 |
-| #reverb | L014, L024, L025, L035, L046, L058, L061, L063, L098, L102 |
-| #reverse-cymbal | L072 |
+| #resolution | L007, L106, L139 |
+| #rest | L011, L029, L030, L036, L089, L092, L098, L111, L122, L133, L136 |
+| #reverb | L014, L024, L025, L035, L046, L058, L061, L063, L098, L102, L126, L131, L133 |
+| #reverse | L121 |
+| #reverse-cymbal | L072, L121 |
 | #reverse-kick | L036, L062, L069 |
+| #rhythmic-cell | L122 |
 | #rhythmic-chop | L039 |
-| #riff | L061, L070 |
-| #riser | L010, L036, L042, L072, L098 |
+| #riff | L061, L070, L127 |
+| #riser | L010, L036, L042, L072, L098, L119 |
+| #ritardando | L142 |
 | #rlpf | L042 |
 | #RMS | L021 |
 | #roll | L002, L069 |
 | #roman-numeral | L007 |
 | #room | L102 |
-| #root | L026, L027 |
+| #root | L026, L027, L109, L119 |
+| #sample | L121 |
+| #sample-editing | L123 |
 | #sample_duration | L062 |
-| #sampled-instrument | L091, L101 |
+| #sampled-instrument | L091, L101, L107, L109 |
 | #saw | L026, L052, L093 |
+| #sawtooth | L124 |
 | #scale | L048, L076 |
 | #sched_ahead | L080 |
 | #secondary-dominant | L053, L053, L055 |
 | #section | L067 |
-| #semitone | L060 |
+| #semitone | L060, L113 |
 | #set | L044 |
 | #set_sched_ahead_time | L066 |
-| #sidechain | L004, L028, L033, L066, L093 |
-| #silence | L068, L069 |
+| #sidechain | L004, L028, L033, L066, L093, L126 |
+| #silence | L068, L069, L127 |
 | #sine | L003, L027, L052, L064 |
 | #sixteenth | L069, L095 |
+| #sixteenth-note | L115, L120 |
 | #sleep | L020 |
 | #slicer | L040, L042, L100 |
 | #slide | L059, L075 |
 | #smooth | L017 |
-| #sn_dolf | L025 |
-| #snare | L001, L025, L050, L073, L082 |
-| #snare-roll | L010, L095 |
+| #sn_dolf | L025, L104 |
+| #snare | L001, L025, L050, L073, L082, L104 |
+| #snare-roll | L010, L095, L120 |
 | #solo | L089 |
 | #song-assembly | L044 |
-| #space | L081, L086 |
+| #space | L081, L086, L126 |
 | #square-wave | L043 |
 | #stab | L032, L039, L053, L053 |
-| #staccato | L043, L047, L087, L088, L096 |
+| #staccato | L043, L047, L087, L088, L096, L109, L111, L114, L123 |
 | #start-finish | L019 |
 | #stem追加 | L042 |
+| #stepwise | L139 |
+| #stepwise-motion | L122 |
 | #stereo-width | L009 |
-| #strings | L033 |
-| #structure | L067, L097 |
-| #stutter | L034, L057, L100 |
-| #sub-bass | L003, L027, L049, L052, L058, L064 |
+| #strings | L033, L107, L108, L110, L112, L123, L125 |
+| #structure | L067, L097, L127 |
+| #stutter | L034, L057, L100, L119 |
+| #sub-bass | L003, L027, L049, L052, L058, L064, L119, L120 |
 | #subdominant | L048, L060, L099 |
+| #subtraction | L108, L131, L140 |
 | #subtractive-arrangement | L099 |
 | #supersaw | L005, L024, L033, L039, L053, L053, L054, L057, L093 |
+| #sus | L113 |
 | #sus-to-tonic | L089 |
-| #sus2 | L099 |
-| #sus4 | L089 |
-| #suspended | L091 |
+| #sus2 | L099, L113, L116, L137, L138, L139 |
+| #sus4 | L089, L113, L134, L137 |
+| #suspended | L091, L116 |
+| #suspension | L137 |
 | #sustain | L044, L092 |
-| #sus和音 | L091 |
+| #sus和音 | L091, L116 |
 | #swell | L035 |
-| #swing | L054 |
-| #syncopation | L006, L023, L049, L056, L058, L073, L077, L084, L094, L095 |
+| #swing | L054, L141 |
+| #syncopation | L006, L023, L049, L056, L058, L073, L077, L084, L094, L095, L103, L122, L132, L133 |
+| #synth | L117 |
 | #synthesized-sample | L100 |
 | #tame | L054, L056, L061 |
-| #tension | L041, L060, L074 |
+| #tempo | L142 |
+| #tempo-map | L142 |
+| #tension | L041, L060, L074, L111, L132 |
+| #tension-chord | L128 |
+| #tension-release | L142 |
 | #third | L018, L035, L076 |
 | #tick | L067 |
-| #timbre-automation | L102 |
+| #tie | L116, L137 |
+| #timbre | L131 |
+| #timbre-automation | L102, L112 |
 | #time-state | L044 |
 | #time-stretch | L100 |
 | #time_warp | L030 |
-| #timing | L066 |
+| #timing | L066, L141 |
 | #timpani | L090, L094 |
-| #tom | L037 |
+| #tom | L037, L119 |
 | #too-far-behind | L080 |
 | #top-layer | L068 |
-| #top-note | L013, L041, L101 |
-| #transition | L090 |
+| #top-note | L013, L041, L101, L117 |
+| #transient | L123 |
+| #transition | L090, L116, L121 |
 | #tremolo | L014, L093 |
 | #tremolo-strings | L098 |
+| #tresillo | L122, L136 |
 | #tri | L077 |
 | #trill | L060 |
 | #triple-hit | L095 |
 | #triplet | L002 |
 | #tutti | L019 |
-| #unison | L019 |
+| #two-bar-phrase | L103 |
+| #two-step | L120 |
+| #unison | L019, L114, L124 |
+| #unresolved | L134, L137 |
 | #upright | L101 |
 | #V7 | L007, L055 |
 | #variation | L054, L070, L071 |
 | #vel | L012, L032 |
-| #velocity | L002, L031, L037, L051, L061, L081, L082, L084, L087, L088, L097 |
+| #velocity | L002, L031, L037, L051, L061, L081, L082, L084, L087, L088, L097, L103, L104, L105, L107, L108, L112, L117, L118, L136, L138 |
 | #vibraphone | L014 |
-| #vibrato | L033, L035 |
+| #vibrato | L033, L035, L124, L125 |
 | #vibrato_delay | L035 |
-| #viola | L092 |
-| #violin | L035, L087 |
+| #viola | L092, L110 |
+| #violin | L035, L087, L110 |
 | #vocal-chop | L045, L063 |
 | #vocoder | L017, L045 |
-| #voice-leading | L024, L029, L030, L036 |
-| #voicing | L091, L101 |
-| #vowel | L017, L045 |
+| #voice-leading | L024, L029, L030, L036, L117, L139, L140 |
+| #voicing | L091, L101, L109, L135 |
+| #vowel | L017, L045, L124 |
 | #vox | L063 |
 | #wav-sustain | L092 |
 | #wav_stats | L021 |
-| #wav音源 | L091, L101 |
+| #wav音源 | L091, L101, L107, L109 |
+| #wet | L133 |
 | #whole-tone | L060 |
 | #with_fx | L040, L068, L080 |
 | #wobble | L005 |
-| #つなぎ | L034, L039, L090 |
-| #アウトロ | L067, L079, L099 |
+| #つなぎ | L034, L039, L090, L116, L121, L137 |
+| #アウトロ | L067, L079, L099, L127 |
 | #アウフタクト | L090 |
-| #アクセント | L019, L034, L038, L040 |
-| #アタック | L083 |
+| #アクセント | L019, L034, L038, L040, L105, L112, L114, L115, L117, L122 |
+| #アタック | L083, L123, L143 |
 | #アタックとリリース | L052 |
+| #アッチェレランド | L142 |
 | #アップライト | L101 |
-| #アルペジオ | L043, L074, L088 |
+| #アルペジオ | L043, L074, L088, L115, L117, L118, L128, L130 |
 | #アルペジオに重ねる | L045 |
+| #アーティキュレーション | L111 |
 | #イコライザー | L016, L046, L094 |
-| #イントロ | L013, L029, L067, L079 |
+| #イントロ | L013, L029, L067, L079, L127 |
 | #インパクト | L068 |
-| #オクターブ | L065 |
+| #エフェクトの順番 | L126 |
+| #エンベロープ | L123, L143 |
+| #オクターブ | L065, L140 |
 | #オクターブ上のpad | L047 |
-| #オクターブ重ね | L009, L059, L061, L074 |
-| #オートメーション | L072, L075, L079, L098, L099, L102 |
+| #オクターブ重ね | L009, L059, L061, L074, L108, L110, L130, L138 |
+| #オスティナート | L112 |
+| #オーケストレーション | L114 |
+| #オートメーション | L072, L075, L079, L098, L099, L102, L112, L119, L133 |
 | #カウベル | L060 |
 | #カウンターメロディ | L054, L058 |
-| #キック | L001, L023, L049, L062, L066, L073, L081, L083, L094 |
+| #カンタービレ | L125 |
+| #キック | L001, L023, L049, L062, L066, L073, L081, L083, L094, L103, L126 |
 | #キックからの距離 | L004, L028 |
-| #キックとベースの位置 | L003, L026, L028, L052 |
+| #キックとベースの位置 | L003, L026, L028, L052, L111 |
 | #キックの重ね | L030 |
 | #キックロック | L026, L032 |
 | #ギザギザ | L093 |
-| #クラッシュ | L010 |
+| #クラッシュ | L010, L119 |
 | #クラップ | L015 |
-| #クリシェ | L056 |
-| #クレッシェンド | L035, L036, L039, L042, L069, L090 |
-| #グライド | L008, L033, L075, L096 |
-| #グリッチ | L034, L038, L057, L064, L078, L100 |
-| #グリッド | L061 |
-| #グルーヴ | L084 |
+| #クリシェ | L056, L115, L117, L130 |
+| #クレッシェンド | L035, L036, L039, L042, L069, L090, L112, L121, L125 |
+| #グライド | L008, L033, L075, L096, L124, L125 |
+| #グリッチ | L034, L038, L057, L064, L078, L100, L119 |
+| #グリッド | L061, L143 |
+| #グルーヴ | L084, L122, L133, L141, L143 |
 | #グルーヴ先行 | L003 |
 | #ゲインステージング | L021, L028, L030, L032 |
 | #ゲート | L040 |
 | #コンガ | L037 |
 | #コントラスト | L011, L036 |
 | #コントラバス | L091 |
+| #コンプレッサー | L129 |
 | #コード | L053, L053, L057 |
 | #コードの置換 | L097 |
-| #コードトーン | L008, L018, L041, L074, L076 |
-| #コード進行 | L007, L024, L029, L036, L052, L055, L067 |
+| #コードトーン | L008, L018, L041, L074, L076, L108, L110, L122, L134, L135, L137, L139 |
+| #コード進行 | L007, L024, L029, L036, L052, L055, L067, L113 |
 | #コール&レスポンス | L033, L087 |
-| #コールアンドレスポンス | L096 |
-| #ゴーストノート | L037, L073, L082, L084, L088 |
-| #サイドチェイン | L004, L028, L033, L047, L066, L093 |
+| #コールアンドレスポンス | L096, L127, L136, L140 |
+| #ゴーストノート | L037, L073, L082, L084, L088, L120 |
+| #サイドチェイン | L004, L028, L033, L047, L066, L093, L126 |
 | #サイン波 | L027, L052, L064 |
 | #サブドミナント | L007, L048, L060, L099 |
-| #サブベース | L003, L027, L052, L058, L064 |
+| #サブベース | L003, L027, L052, L058, L064, L119, L120 |
 | #サブ低音 | L049 |
+| #サンプル | L121 |
+| #サンプル加工 | L123 |
 | #サンプル測定 | L083 |
-| #シンコペーション | L006, L023, L049, L056, L058, L073, L077, L084, L094, L095 |
-| #スタッカート | L043, L047, L087, L088, L096 |
-| #スタッター | L034, L057, L100 |
+| #シンコペーション | L006, L023, L049, L056, L058, L073, L077, L084, L094, L095, L103, L122, L132, L133 |
+| #シンセ | L117 |
+| #スウィング | L141 |
+| #スタッカート | L043, L047, L087, L088, L096, L109, L111, L114, L123 |
+| #スタッター | L034, L057, L100, L119 |
 | #スタブ | L032, L053, L053 |
 | #ステレオ幅 | L009 |
-| #スネア | L001, L025, L050, L073, L082 |
-| #スネアロール | L010, L095 |
+| #ストリングス | L107, L108, L110, L112, L123, L125 |
+| #スネア | L001, L025, L050, L073, L082, L104 |
+| #スネアロール | L010, L095, L120 |
 | #スライサー | L040, L100 |
 | #スライス | L019 |
 | #スライド | L059 |
@@ -527,202 +674,273 @@
 | #セカンダリードミナント | L053, L053, L055 |
 | #セクション | L007, L029, L036, L067 |
 | #セクション構成 | L085 |
+| #セブンス | L135 |
 | #ソロ | L089 |
+| #タイ | L116, L137 |
+| #タイミング | L141 |
 | #タイムストレッチ | L100 |
-| #タム | L037 |
+| #タム | L037, L119 |
 | #ダイナミクス | L035 |
-| #ダッキング | L004, L028, L066 |
+| #ダウンリフター | L119 |
+| #ダッキング | L004, L028, L066, L126 |
 | #ダブルストップ | L041 |
-| #チェロ | L035 |
+| #チェロ | L035, L111, L112 |
 | #チップチューン | L043 |
 | #チョップ | L040, L042 |
 | #ティンパニ | L090, L094 |
 | #テクスチャ | L078 |
-| #テンション | L041, L060, L074 |
+| #テンション | L041, L060, L074, L128, L132 |
+| #テンポ | L142 |
+| #テンポトラック | L142 |
 | #ディストーション | L063, L064, L065, L077 |
-| #トップノート | L013, L041, L048, L101 |
+| #トップノート | L013, L041, L048, L101, L117 |
 | #トニック | L007 |
 | #トラック分け | L082, L088 |
+| #トランジェント | L123 |
 | #トリル | L060 |
+| #トレシーロ | L136 |
 | #トレモロ | L014, L093 |
 | #トレモロ奏法 | L098 |
 | #ドミナント | L007, L097 |
-| #ドロップ | L067, L071, L097 |
+| #ドラムンベース | L120 |
+| #ドロップ | L067, L071, L097, L127, L142 |
 | #ドロップB | L037, L038 |
 | #ドロップ前 | L039, L040, L069 |
-| #ナインス | L041, L047, L053, L060 |
+| #ナインス | L041, L047, L053, L060, L134 |
 | #ナチュラルマイナー | L024, L048, L052 |
-| #ノイズ | L015, L042, L078, L098 |
-| #ノコギリ波 | L093 |
+| #ノイズ | L015, L042, L078, L098, L119 |
+| #ノコギリ波 | L093, L124 |
 | #ノリ | L006, L031 |
 | #ハイシェルフ | L046 |
-| #ハイハット | L002, L031, L051, L069, L073, L084, L095 |
-| #ハイパス | L098 |
+| #ハイハット | L002, L031, L051, L069, L073, L084, L095, L105, L141 |
+| #ハイパス | L098, L119 |
 | #ハイパスフィルター | L010 |
 | #ハモリ | L018, L035, L076 |
 | #ハーフタイム | L001, L023, L025, L049, L050, L081, L082 |
-| #ハーモニックマイナー | L055 |
-| #バックビート | L001, L025 |
-| #バンドパス | L015 |
-| #パッド | L009, L024, L029, L093 |
+| #ハープ | L115 |
+| #ハーモニックマイナー | L055, L106 |
+| #バイオリン | L110 |
+| #バックビート | L001, L025, L104, L120 |
+| #バンドパス | L015, L124 |
+| #パッド | L009, L024, L029, L093, L117, L132 |
 | #パワーコード | L030, L048, L065, L077 |
 | #パワーコード風 | L061 |
-| #パン | L043, L063 |
+| #パン | L043, L063, L129 |
 | #パーカッション | L037 |
 | #ビットクラッシャー | L078, L100 |
 | #ビブラフォン | L014 |
-| #ビブラート | L033, L035 |
-| #ビルドアップ | L010, L030, L039, L040, L042, L067 |
-| #ピアノ | L012, L032, L060, L061, L070, L074, L079, L086, L088, L101 |
+| #ビブラート | L033, L035, L124, L125 |
+| #ビルドアップ | L010, L030, L039, L040, L042, L067, L120, L127, L142 |
+| #ピアノ | L012, L032, L060, L061, L070, L074, L079, L086, L088, L101, L107, L108, L109, L110, L130, L131, L143 |
 | #ピッチドロップ | L030 |
-| #ピッチベンド | L075 |
-| #ピーク | L021 |
-| #フィル | L034, L072 |
+| #ピッチベンド | L075, L136 |
+| #ピーク | L021, L129 |
+| #フィル | L034, L072, L108, L119 |
+| #フィルイン | L121 |
 | #フィンガースナップ | L050 |
 | #フェードアウト | L079 |
 | #フェードイン | L029 |
-| #フォルマント | L017, L045, L063 |
+| #フォルマント | L017, L045, L063, L124 |
 | #フリジアン | L085, L086 |
-| #フルート | L096 |
-| #フレーズ | L070 |
+| #フルート | L096, L114 |
+| #フレージング | L125 |
+| #フレーズ | L070, L124, L134 |
 | #ブリッジミュート | L065 |
-| #ブレイク | L036, L067, L068, L097 |
+| #ブレイク | L036, L067, L068, L097, L127 |
+| #プラック | L117, L118 |
 | #ヘッドルーム | L021, L027, L062 |
-| #ベロシティ | L002, L031, L037, L051, L061, L073, L081, L082, L084, L087, L088, L097 |
+| #ベル | L128 |
+| #ベロシティ | L002, L031, L037, L051, L061, L073, L081, L082, L084, L087, L088, L097, L103, L104, L105, L107, L108, L112, L117, L118, L136, L138 |
 | #ベンド | L096 |
-| #ベース | L026, L052, L059, L064 |
+| #ベース | L026, L052, L059, L064, L128 |
 | #ベースリフ | L003 |
-| #ペダルポイント | L065, L085 |
+| #ペダルポイント | L065, L085, L108, L111, L116 |
+| #ペンタトニック | L113, L134 |
 | #ボコーダー | L017, L045 |
 | #ボーカルチョップ | L045, L063 |
-| #ポルタメント | L008, L033, L059, L075 |
+| #ポルタメント | L008, L033, L059, L075, L124 |
+| #ポンピング | L126 |
 | #マイナーの増加 | L089 |
 | #マイナー化 | L053 |
-| #マスキング | L016 |
-| #メロディ | L008, L033, L054, L056, L059, L060 |
+| #マスキング | L016, L138 |
+| #ミックス | L129 |
+| #メロディ | L008, L033, L054, L056, L059, L060, L106 |
 | #メロディ昇格 | L013 |
+| #モチーフ | L136 |
 | #モーダルミクスチャー | L053 |
-| #ユニゾン | L019 |
-| #ライザー | L010, L036, L042, L072, L098 |
+| #ユニゾン | L019, L114, L124 |
+| #ライザー | L010, L036, L042, L072, L098, L119 |
 | #ライセンス | L022 |
+| #ラウドネス | L129 |
 | #リズミカルな刻み | L039 |
+| #リズム型 | L122 |
+| #リタルダンド | L142 |
+| #リバース | L121 |
 | #リバースキック | L036, L062, L072 |
-| #リバースシンバル | L072 |
-| #リバーブ | L014, L015, L024, L025, L035, L058, L061, L063, L098, L102 |
-| #リフ | L061, L070 |
-| #リリース | L089, L092 |
+| #リバースシンバル | L072, L121 |
+| #リバーブ | L014, L015, L024, L025, L035, L058, L061, L063, L098, L102, L126, L131, L133 |
+| #リフ | L061, L070, L127 |
+| #リリース | L089, L092, L109, L111 |
+| #リース | L128 |
 | #リード | L030 |
 | #リードシンセ | L048 |
-| #レイヤー | L009, L068, L071, L094 |
-| #レガート | L033, L089 |
+| #レイドバック | L141 |
+| #レイヤー | L009, L068, L071, L094, L132 |
+| #レガート | L033, L089, L124, L125, L137 |
 | #ロングテイル | L024, L025 |
 | #ロングトーン | L058, L086, L087, L092 |
-| #ローパス | L012, L049, L051, L094, L099, L102 |
+| #ローパス | L012, L049, L051, L094, L099, L102, L112, L119 |
 | #ローパスフィルター | L005, L072, L079 |
 | #ローマ数字 | L007 |
 | #ロール | L002, L069 |
 | #ロー・タム | L030 |
 | #ワブル | L005 |
 | #ヴァイオリン | L035, L087 |
-| #ヴィオラ | L092 |
+| #ヴィオラ | L092, L110 |
 | #上ハモリ | L018 |
 | #上モノ | L068 |
 | #下ハモリ | L018, L076 |
 | #主旋律 | L086 |
+| #乱数 | L106 |
 | #付点 | L054 |
 | #付点8分 | L006, L023 |
-| #休符 | L011, L029, L089, L092, L098 |
-| #伴奏 | L032 |
+| #休符 | L011, L029, L089, L092, L098, L111, L122, L133, L136 |
+| #伴奏 | L032, L130 |
 | #伸ばし切る | L044 |
-| #低域 | L027 |
-| #低音ピアノ | L032, L036, L085 |
+| #低域 | L027, L131 |
+| #低音ピアノ | L032, L036, L085, L135 |
 | #低音管楽器 | L047 |
 | #余白 | L086 |
-| #倍音 | L064 |
+| #余韻 | L134, L135 |
+| #倍音 | L064, L124 |
 | #借用和音 | L024, L053, L085 |
+| #先取り | L103 |
 | #全音 | L060 |
-| #共通音保持 | L053, L053 |
+| #共通音 | L116, L117 |
+| #共通音保持 | L053, L053, L108 |
+| #内声 | L115 |
 | #再生トラブル | L080 |
-| #分散和音 | L089 |
-| #刻み | L019 |
-| #加速 | L039, L040 |
+| #分担 | L135 |
+| #分散和音 | L089, L108 |
+| #刻み | L019, L112, L120 |
+| #前景と背景 | L118 |
+| #割り込み | L136 |
+| #加速 | L039, L040, L121 |
 | #区間 | L020 |
-| #半音 | L060, L085, L087 |
-| #反復 | L054 |
+| #半終止 | L107 |
+| #半音 | L060, L085, L087, L113 |
+| #半音階 | L115 |
+| #反復 | L054, L138 |
 | #反復と変化 | L070 |
+| #反進行 | L110, L114 |
+| #受け渡し | L107 |
+| #同音反復 | L139 |
 | #問いと答え | L060 |
 | #土台 | L068 |
-| #声部 | L091, L101 |
+| #増2度 | L106 |
+| #声部 | L091, L101, L109 |
+| #声部連結 | L117 |
+| #声部進行 | L139, L140 |
 | #変化 | L054 |
 | #変数のスコープ | L044 |
-| #密度 | L013, L071 |
-| #対旋律 | L087, L096 |
-| #導音 | L008, L085, L086, L097 |
+| #定位 | L129 |
+| #密度 | L013, L071, L108, L120, L133 |
+| #対旋律 | L087, L096, L110, L114 |
+| #対話 | L136 |
+| #導音 | L008, L085, L086, L097, L106, L113 |
 | #小節の表 | L020 |
 | #少なさ | L038 |
+| #展開 | L119, L127, L130 |
 | #属七 | L053, L055 |
 | #山なり | L054 |
 | #左右相関 | L009 |
 | #帯域 | L016, L046, L083 |
 | #帯域設計 | L015 |
 | #平行調 | L007 |
-| #引き算 | L038, L099 |
+| #引き算 | L038, L099, L108, L131, L140 |
 | #弦楽器 | L033 |
+| #弱起 | L132 |
 | #強いキック | L062 |
-| #強弱 | L002, L031, L035, L051, L088 |
+| #強弱 | L002, L031, L035, L051, L088, L103, L105, L114 |
+| #役割分担 | L109 |
 | #微調整 | L046 |
-| #息継ぎ | L054 |
-| #拍の裏 | L006 |
+| #息継ぎ | L054, L124, L125 |
+| #抑揚 | L108, L120, L125, L136 |
+| #拍の裏 | L006, L105 |
+| #掛留 | L137 |
 | #散りばめる | L043 |
+| #旋律の輪郭 | L122 |
 | #曲全体の組み立て | L044 |
 | #期待 | L036 |
-| #根音 | L026, L027 |
-| #構成 | L067, L097 |
+| #根音 | L026, L027, L109, L119 |
+| #構成 | L067, L097, L127 |
 | #構成管理 | L020 |
 | #機能和声 | L089 |
 | #歌声合成 | L017, L045 |
+| #残響 | L126 |
 | #段階的な展開 | L013, L029, L042, L071 |
-| #母音 | L017, L045 |
-| #浮遊感 | L091 |
+| #母音 | L017, L045, L124 |
+| #浮遊感 | L091, L116 |
 | #深み | L057 |
 | #減七和音 | L090 |
-| #溜め | L054, L056, L061 |
-| #無音 | L011, L029, L030, L036, L068, L072 |
+| #溜め | L054, L056, L061, L132, L142 |
+| #無音 | L011, L029, L030, L036, L068, L072, L127 |
 | #疲労度 | L054, L056 |
+| #相補的なリズム | L110 |
+| #着地 | L139 |
 | #矩形波 | L043 |
+| #短7度 | L135 |
+| #短9度 | L135 |
+| #空間 | L126 |
+| #終止 | L107, L134, L135, L139 |
+| #緊張と解放 | L142 |
 | #緊張感 | L048 |
+| #緊迫感 | L111 |
+| #繰り返し | L106 |
 | #繰り返しと変化 | L071 |
 | #背後から支える | L012 |
 | #胴鳴り | L015 |
 | #自作サンプル | L100 |
+| #自動化 | L129 |
 | #落差 | L011 |
 | #裏打ち | L090 |
-| #解決 | L007 |
+| #裏拍 | L109, L141, L143 |
+| #解決 | L007, L106, L139 |
 | #試験録音 | L016, L021, L046 |
 | #調声 | L017, L045 |
+| #起承転結 | L107 |
+| #足し引き | L127 |
 | #跳ね | L054 |
+| #跳躍 | L130, L139, L140 |
 | #近接転回 | L024, L029, L030, L036 |
 | #追従 | L101 |
-| #逆再生 | L062 |
+| #逆再生 | L062, L121 |
 | #逆再生キック | L069 |
-| #連打 | L038, L056 |
+| #連打 | L038, L056, L120 |
 | #配布 | L022 |
 | #配置 | L063 |
 | #重なり | L077 |
+| #重ね | L140 |
 | #鋸波 | L052 |
 | #録音スクリプト | L044 |
+| #長7度 | L135 |
+| #開離配置 | L114 |
 | #間 | L011, L029, L030, L036, L072 |
 | #隙間 | L081 |
 | #隠し味 | L037 |
 | #静寂 | L069 |
+| #非解決 | L134, L137 |
 | #音を引く | L011, L077 |
-| #音価 | L048 |
-| #音域の住み分け | L012, L027, L031, L032, L035, L074, L079 |
+| #音価 | L048, L122, L138 |
+| #音域 | L107, L131, L140 |
+| #音域の住み分け | L012, L027, L031, L032, L035, L074, L079, L109, L128 |
+| #音色 | L131 |
 | #音色の置き換え | L050 |
-| #音色変化 | L102 |
+| #音色変化 | L102, L112 |
 | #音色選び | L083 |
-| #音量バランス | L055, L058, L062 |
+| #音量バランス | L055, L058, L062, L118, L129, L138, L140 |
 | #音階 | L048, L076 |
+| #順次進行 | L122, L139 |
 <!-- INDEX:END -->
 
 ## エントリ
@@ -1969,3 +2187,501 @@
 - 聴きどころ: 約 15〜37 秒
 - 課題: `cutoff` の終わりを 75 から 90 にして、暗さの深さを聴く
 - 関連: L089, L099
+
+### L103 ミドルテンポの跳ねるキック(2小節フレーズのシンコペーション)
+- タグ: #キック #kick #bd_haus #シンコペーション #syncopation #16分グリッド #ベロシティ #velocity #amp #強弱 #BPM #2小節フレーズ #two-bar-phrase #先取り #anticipation
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/proposals/73_kick_C_haneru.rb`)
+- 決めた人: ユーザーが選んだ(5案から C)。BPM 140 は AI が決めた(ユーザーは未確認)
+- 選んだ案: C 跳ねる。A(1小節2回)より動きがあり、B(4つ打ち)と違って拍の頭を外す。D(3-3-2)より打数が少ない。E は鼓動型(`bd_808`)
+- コード: `[[0,90],[1.75,50],[2.5,70], [4,90],[4.5,50],[6.5,70],[7.75,40]]`(拍の位置と強さ。2小節を4回)
+- 意味(理論): 1拍目の頭を強く打って小節の始まりを示し、ほかは拍の頭を外す(シンコペーション)。1.75 は3拍目の16分手前、7.75 は次の小節の手前で、次の拍を先取りするので前へ転がる。2小節目の形を変えて、1小節の繰り返しに聞こえにくくする。2拍目と4拍目の頭は空け、スネアの場所にする
+- 数値: BPM 140(1拍 約0.43秒、1小節 約1.71秒、8小節 約13.7秒)。`amp` = 強さ ÷ 60(90→1.5、70→約1.17、50→約0.83、40→約0.67)。音量・帯域は未測定
+- 聴きどころ: 約3.3秒(2小節目の終わりの先取り)
+- 課題: `1.75` の打点の強さを 50→80 にして、跳ね方の違いを聴く
+- 関連: L006, L023
+
+### L104 2・4拍のバックビート(跳ねるキックを支えるスネア)
+- タグ: #スネア #snare #sn_dolf #バックビート #backbeat #ベロシティ #velocity #amp
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/proposals/82_snare_B_backbeat.rb`)
+- 決めた人: ユーザーが選んだ(5案から B)
+- 選んだ案: B 2・4拍。A(3拍目だけ)より拍がはっきりし、C・D(小さな音や崩し)より単純。E は同じ位置で音色だけが違う(`perc_snap`)
+- コード: `[[1,70],[3,70], [5,70],[7,70], …]`(拍の位置と強さ。位置は0始まり)
+- 意味(理論): バックビート(2拍目と4拍目を打つ)は、拍の位置の基準になる。キック(L103)が拍の頭を外して動くので、スネアを固定するとシンコペーションが聞き取りやすい。打点はキックと重ならない
+- 数値: `amp` = 70 ÷ 60 ≒ 1.17。BPM 140 で打点の間隔は約0.86秒。音量・帯域は未測定
+- 聴きどころ: 約0.4秒(最初のスネア)から、キックとの掛け合い
+- 課題: B を `perc_snap` に替えて、曲の重さの違いを聴く
+- 関連: L103, L001
+
+### L105 8分ハット(裏拍を強くする)
+- タグ: #ハイハット #hi-hat #hat_cab #8分音符 #eighth-note #拍の裏 #off-beat #ベロシティ #velocity #amp #強弱 #アクセント #accent
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/proposals/92_hat_B_8bu.rb`)
+- 決めた人: ユーザーが選んだ(5案から B)
+- 選んだ案: B 8分。A(裏拍だけ)より刻みが続き、C(16分)より余白がある。D は末尾の16分あり、E は開いたハット
+- コード: `[[0,30],[0.5,60],[1,30],[1.5,60], …]`(0.5拍ごと、表30・裏60)
+- 意味(理論): 8分音符で拍を細かく示し、裏(拍の間)を強くすることで揺れが出る。強弱を交互にすると機械的に聞こえにくい
+- 数値: `amp` = 強さ ÷ 60(表0.5、裏1.0)。BPM 140 で打点の間隔は約0.21秒。音量・帯域は未測定
+- 聴きどころ: どの小節でも、裏の打点が前へ押す感じ
+- 課題: 裏の強さを60→100にして、ノリの変化を聴く
+- 関連: L103, L104, L002
+
+### L106 乱数の素材から選んだハーモニックマイナーの旋律(R4)
+- タグ: #メロディ #melody #ハーモニックマイナー #harmonic-minor #増2度 #augmented-second #導音 #leading-tone #解決 #resolution #乱数 #randomizer #繰り返し #repetition #Dマイナー
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/proposals/R4_mel_random.rb`)
+- 決めた人: ユーザーが選んだ(5候補から R4)。ハーモニックマイナーはユーザーの指示、D は AI の仮決めをそのまま使用
+- 選んだ案: R4 異国風。R1〜R3・R5 と違い、B♭→C# が2回出て、最後が D に着く
+- コード: `C#5 C#5 B♭4 C#5 D5 | E5 D5 C#5 D5`(2小節を4回)
+- 意味(理論): ハーモニックマイナーは短音階の第7音を半音上げる(C→C#)。B♭とC#の間が増2度(半音3つ)になり、異国風に聞こえる。C# は導音で、半音上の D(主音)へ進むと落ち着く
+- 数値: BPM 140、2小節 約3.43秒。生成は密度ふつう・跳躍小・音域 C4〜A5。音量は未測定
+- 聴きどころ: 約0.4秒の B♭→C#、約3秒の C#→D
+- 課題: C# を1つ C に変えて、色の違いを聴く
+- 関連: L008
+
+### L107 32小節の起承転結と、ピアノ/ストリングスの受け渡し
+- タグ: #起承転結 #phrase-structure #8小節 #半終止 #half-cadence #終止 #cadence #音域 #register #ストリングス #strings #wav音源 #sampled-instrument #ピアノ #piano #受け渡し #orchestration #ベロシティ #velocity
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/daw/mid_artcore_32.json` の `piano` `strings`、元は `work/proposals/E1_mel32_kishoutenketsu.rb`)
+- 決めた人: E1 はユーザーが選んだ(5案から)。ストリングスでトラックを分けるのはユーザーの指示。17〜24小節を弦にする割り振りと音色の値は AI が決めた(ユーザーは未確認)
+- 選んだ案: E1 起承転結。E2〜E5 と違い、R4 を示す→繰り返す→高く長い旋律→R4 に戻る
+- コード: `{"name":"work/samples/violin_section","amp":12,"skip":0.8,"attack":0.03,"release":0.4}`
+- 意味(理論): 8小節ごとに役割を分けると区切りが聞こえる。低い A で止める半終止は続きを待たせ、D で終わると落ち着く。17小節から音域を上げて音を長くし、楽器も弦に替えると、場面が変わったことが伝わる
+- 数値: 強さは 8小節ごとに 60→70→80→70。17小節は約27.4秒。弦の最高音は B♭5 で、録音された音域(〜D5)より最大8半音高い(音が薄くなる可能性。未確認)。音量は未測定
+- 聴きどころ: 約27〜41秒(弦の部分)
+- 課題: 弦を1オクターブ下げて、温かさと高揚感を聴き比べる
+- 関連: L106
+
+### L108 強さは平らに、音の数で抑揚を付けるピアノ(コードの音 + 分散和音のつなぎ)
+- タグ: #ピアノ #piano #引き算 #subtraction #コードトーン #chord-tone #分散和音 #arpeggio #密度 #density #抑揚 #dynamics #ベロシティ #velocity #フィル #fill #ペダルポイント #pedal-point #共通音保持 #common-tone #ストリングス #strings #オクターブ重ね #layering
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/daw/mid_artcore_32.json` の `piano` `pad` `pedal`)
+- 決めた人: P2 はユーザーが選んだ(5案から)。強さを平らにして音を足すのはユーザーの指示。足す場所と音は AI が決めた。下の弦(pad / pedal)はユーザーの指示(安定感)を受けて AI が作り、採否は未確認
+- 選んだ案: P2 コードの音だけ。P1・P3 と違い半音のぶつかりがなくなり、P4 より旋律の形が残る
+- コード: `[拍, 音名, 0.5, 70]` の8分音符を、4・8・12・16・20・24・26・28・30・31小節の後半に追加
+- 意味(理論): 強さが同じでも、音が増えると盛り上がって聞こえ、減ると静かに聞こえる(密度の抑揚)。フレーズの切れ目にコードの音を下から順に弾くと(分散和音)、次の音へ向かう流れができる。最後は D を2つの高さで重ねて締める
+- 数値: 強さは全部 70(`amp` 0.63 × 70 ÷ 60)。半音のぶつかりは元の旋律46% → P2 で0%(足したあとの値は上の実行結果)。音量は未測定
+- 聴きどころ: 約50秒から(30・31小節で音が一番増える)
+- 課題: 31小節の足した音を1つおきに消して、盛り上がりの差を聴く
+- 関連: L106, L107
+
+### L109 ピアノを3役に分ける(高音の旋律・低音の支え・リリースカットの刻み)
+- タグ: #ピアノ #piano #声部 #voicing #役割分担 #orchestration #音域の住み分け #range-separation #根音 #root #裏拍 #off-beat #リリース #release #スタッカート #staccato #wav音源 #sampled-instrument #pan
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/daw/mid_artcore_32.json` の `piano` `piano_low` `piano_cut`)
+- 決めた人: 3つに分けるのはユーザーの指示、役割は A をユーザーが選んだ。刻みの位置(1.5拍と3.5拍)・音の高さ・音量・音色は AI が決めた(ユーザーは未確認)
+- 選んだ案: A 旋律・支え・刻み。B(会話)・C(分散の低音)・D(刻みが旋律)・E(順に登場)と違い、今の旋律を変えない
+- コード: 低音 `[i*4, "g3", 4, 70]`、刻み `[i*4+1.5, "bb3"/"d4"/"g4", 0.25, 70]` + `{"name":"work/samples/piano_knight","release":0.03}`
+- 意味(理論): 長い根音は和音の土台になる。音を0.25拍で切り、余韻(release)も短くすると、歯切れよく(スタッカート)聞こえて拍の裏が前に出る。高音・中音・低音に分けると、音がぶつかりにくい。`:piano` は変換の時点で余韻の指定が使われないので、刻みは録音ピアノにした
+- 数値: 刻みは1小節2回×3音 = 192音。低音は32音(D3〜B♭3)。pan 低音 −0.2 / 刻み +0.2。音量は未測定
+- 聴きどころ: 約0.6秒からの裏拍の刻み
+- 課題: 刻みの `release` を 0.03 → 0.3 にして、歯切れの違いを聴く
+- 関連: L108, L101
+- 追記(2026-12-29): ユーザーの指示で、高音と低音のピアノも録音ピアノ(`piano_knight`)に統一した。`amp` は高音3.5・低音2.0(AI が決めた。未測定)、`release` は高音1.5・低音1.0。録音ピアノは弱い打鍵の音で、`:piano` より柔らかい(聴感は未確認)
+
+### L110 弦の旋律(オクターブ重ね)とピアノの対旋律
+- タグ: #対旋律 #counter-melody #反進行 #contrary-motion #オクターブ重ね #layering #バイオリン #violin #ヴィオラ #viola #ストリングス #strings #ピアノ #piano #コードトーン #chord-tone #相補的なリズム #complementary-rhythm
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/daw/mid_artcore_32.json` の `strings` `viola` `piano`)
+- 決めた人: 弦を旋律、ピアノを対旋律にするのはユーザーの指示。対旋律の音・音量・どの旋律を弦に使うかは AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。弦の旋律は、1〜16・25〜32小節が P2(コードの音だけ)、17〜24小節は E1 のまま
+- コード: ヴィオラ = バイオリンの各音の12半音下。ピアノ `[2,"g5",0.5,70]` のように、旋律が新しい音を打たない位置に置く
+- 意味(理論): 対旋律は、主旋律が伸びているときに動き(リズムの補い合い)、上がるときは下がる(反進行)と、2本が別々の線として聞こえる。オクターブ重ねは、同じ旋律を太くする。ピアノの低音・刻みは変えていない
+- 数値: 旋律74音、対旋律93音。同じ瞬間に打つ音0、打った瞬間の旋律との半音0・同じ音0。`amp` はバイオリン12、ヴィオラ9、対旋律は直前の値の0.7倍。音量のバランスは未測定
+- 聴きどころ: 約1秒からの掛け合い
+- 課題: ヴィオラをミュートして、太さの違いを聴く
+- 関連: L109, L107
+
+### L111 音を短く切って緊迫感を出す(持続低音 → キックに合わせた刻み)
+- タグ: #アーティキュレーション #articulation #スタッカート #staccato #リリース #release #休符 #rest #ペダルポイント #pedal-point #緊迫感 #tension #キックとベースの位置 #チェロ #cello
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/daw/mid_artcore_32.json` の `pedal` `piano_low` `strings` `viola` `piano`)
+- 決めた人: 短くするのはユーザーの指示。どのトラックをどれだけ短くするか、低音を打つ位置は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。伸ばす弦と低音 → 短い音と休符
+- コード: 低音 `[bar*4 + 0, "d2", 0.75, 70]` と `[bar*4 + 2.5, …]`。弦は長さを 3/4 に(最長 1.5拍)
+- 意味(理論): 音の間に休符ができると、次の打点が待たれて緊張が出る。低音を同じ D のまま打ち直すと、ペダルポイントの緊張を保ったまま、リズムが前に出る。2.5 拍はキックと同じ位置
+- 数値: 低音 8拍×16音 → 0.75拍×64音。低音ピアノ 4拍 → 1拍。`release` 弦 0.2・低音 0.15・対旋律 0.4。音量は未測定
+- 聴きどころ: 最初の数秒の低音の打点
+- 課題: 低音の長さを 0.75 → 0.25 にして、緊迫感の違いを聴く
+- 関連: L110, L109
+
+### L112 8分の刻みと、ローパスのオートメーションで作る抑揚
+- タグ: #刻み #chop #8分音符 #eighth-note #オスティナート #ostinato #アクセント #accent #ベロシティ #velocity #ローパス #lpf #cutoff #オートメーション #automation #クレッシェンド #crescendo #音色変化 #timbre-automation #ストリングス #strings #チェロ #cello
+- 日付 / 曲: 2026-12-29 / mid_artcore(仮)(`work/daw/mid_artcore_32.json` の `strings` `viola` `pedal` `swell`)
+- 決めた人: 刻むことと部分的なオートメーションはユーザーの指示。刻む対象・細かさ・動かす区間と値は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。伸ばす弦 → 8分の打ち直し。音量ではなく lpf の cutoff を動かす(音量を直接動かす設定がないため)
+- コード: `{"param":"cutoff","points":[[16,70],[32,120], …]}`、弦 `[b + i*0.5, 音, 0.35, 80 or 60]`
+- 意味(理論): 同じ音を細かく打ち直すと、音程を変えずに推進力と緊張が出る(オスティナート)。打ち始めを強くすると拍が聞こえる。ローパスを閉じた状態から開くと、倍音が増えてクレッシェンドのように聞こえる
+- 数値: cutoff 70→120〜128 を 5〜8・13〜16・21〜24・29〜32 小節で。チェロは強さ80(1拍目・3拍目裏)/ 50。音量は未測定
+- 聴きどころ: 約7〜14秒(最初の盛り上がり)、約48〜55秒(最後)
+- 課題: 開始の cutoff を 70 → 55 にして、盛り上がりの幅を聴く
+- 関連: L111, L102
+
+### L113 ペンタトニックへの置き換え(半音のぶつかりをなくす)
+- タグ: #ペンタトニック #pentatonic #sus #sus2 #sus4 #半音 #semitone #導音 #leading-tone #コード進行 #chord-progression
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json`)
+- 決めた人: ペンタトニックにするのはユーザーの指示。置き換える音と和音は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。D ハーモニックマイナー → D マイナー・ペンタトニック(D F G A C)
+- コード: Gm → `["g","sus2"]`、A → 低音 A の上に D・G(`["d","sus4"]`)、B♭ → `["f","major"]`
+- 意味(理論): この5音には半音で隣り合う組がないので、重ねてもぶつかりにくい。代わりに導音 C♯ → D の引っ張りがなくなり、解決感と緊張は弱くなる。sus は和音の3度を2度か4度に替えた形
+- 数値: 旋律163音中54音、対旋律93音中22音を置き換え。5音の外の音は0
+- 聴きどころ: 約5〜7秒(4小節目。元の A の和音の所)
+- 課題: 20小節目の C を D に変えて、落ち着き方を聴き比べる
+- 関連: L112, L110
+
+### L114 役割の入れ替え(ピアノが旋律・弦はスタッカート・フルートの対旋律)
+- タグ: #オーケストレーション #orchestration #対旋律 #countermelody #反進行 #contrary-motion #スタッカート #staccato #アクセント #accent #3-3-2 #強弱 #dynamics #ユニゾン #unison #開離配置 #open-voicing #フルート #flute
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `piano` `piano_low` `strings` `viola` `flute`)
+- 決めた人: 役割はユーザーの指示。弦が旋律を重ねること、アクセントの位置と値、和音の配置、フルートの音は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: 弦 `[位置, 音, 0.25, 強 or 弱]`(8分の 1・4・7 番目が強)、低音ピアノ `g2 d3 a3` を1拍目と3拍目、フルート `[位置, 音, 2, 60]`
+- 意味(理論): 旋律をピアノと弦で重ね(ユニゾン)、弦を短く切ると打点がそろう。3-3-2 のアクセントは拍の裏に重心を作る。低音域の和音は、根音と5度を離して置くと濁りにくい。フルートは長い音で、刻みと反対の動きをするので別の線に聞こえる
+- 数値: 弦の長さ 0.35 → 0.25拍、`release` 0.03。フルート amp 4(録音素材はフルートがバイオリンより約20dB大きい)。旋律とフルートの半音の重なり0。曲全体の音量は未測定
+- 聴きどころ: 約14〜27秒(アクセントと掛け合い)
+- 課題: フルートをミュートして、厚みの違いを聴く
+- 関連: L113, L110, L111
+
+### L115 ラインクリシェのアルペジオ
+- タグ: #クリシェ #line-cliche #アルペジオ #arpeggio #16分音符 #sixteenth-note #半音階 #chromatic #内声 #inner-voice #アクセント #accent #ハープ #harp
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `harp`)
+- 決めた人: クリシェ中心のアルペジオを足すのはユーザーの指示。楽器・音の並び・半音の向き・強さは AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: 1拍 = `[動く音, 固定1, 固定2, 固定1]`。Dm の小節は `D → C# → C → B` + F・A。A の小節は `A → B♭ → B → C#`(上行)+ D・G
+- 意味(理論): 和音の中の1声だけを半音で動かすと、和音を変えなくても流れができる(ラインクリシェ)。下行は沈む感じ、A の小節の上行は次の D へ向かう引っ張りになる。動く音だけを強くすると、その線が聞こえる。ペンタの外の音(C#・B・E など)を使う
+- 数値: 16分 500音。動く音は強さ80、他は40〜50。`amp` 20、`pan` 0.45。動く音が旋律と半音で重なるのは124回中10回、フルートとは13回。音量は未測定
+- 聴きどころ: 約1.7〜3.4秒(2小節目。D → C# → C → B の下行)
+- 課題: ハープだけをソロにして、動く音を口で追いかける
+- 関連: L114, L113
+
+### L116 8小節の区切りを Csus2 にして浮かせる
+- タグ: #浮遊感 #floating #sus2 #sus和音 #suspended #ペダルポイント #pedal-point #共通音 #common-tone #5度積み #fifth-voicing #タイ #tie #つなぎ #transition
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の 8・16小節目)
+- 決めた人: ユーザーが選んだ(5案から D を、8・16小節目の両方に)。音の配置と値は AI が決めた
+- 選んだ案: D の Csus2。選ばなかった案との違い: A(Dsus4)は土台が D のまま、B(4度積み)は土台が D で音の積み方を変える、C は B♭maj7、E は低音を抜く
+- コード: 低音ピアノ `c2 g2 d3`、チェロ `c2`、高音ピアノは2拍目裏でなく3拍目から `d5` を3拍、刻みは休み
+- 意味(理論): 3度がないので明暗が決まらない。曲中 D を保っていた低音がここだけ C に下がるので、土台が離れた感じになる。低音を5度で積むと間が空く。伸ばす D と G は前後の和音との共通音になりうる(推定。聴感は未確認)
+- 数値: 140 BPM の1小節 ≒ 1.7秒。旋律の伸ばし3拍(次の小節へ1拍またぐ)、フルート4拍
+- 聴きどころ: 約12秒(8小節目)と約26秒(16小節目)
+- 課題: 低音ピアノの `d3` を `e3` に変えて、浮遊感が消えるのを確かめる
+- 関連: L113, L115, L091
+
+### L117 クリシェを上の声部へ移し、pluck とパッドを重ねる
+- タグ: #プラック #pluck #パッド #pad #アルペジオ #arpeggio #クリシェ #line-cliche #トップノート #top-note #アクセント #accent #ベロシティ #velocity #声部連結 #voice-leading #共通音 #common-tone #シンセ #synth
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `arp` `pad_syn`)
+- 決めた人: 高音を目立たせる・pluck にする・和音のパッドを足すのはユーザーの指示。クリシェの線を上へ移すこと、パッドの音色と配置、値は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。ハープ(下の線を強調、L115)→ pluck(上の線を強調)
+- コード: 1拍 = `[上の線 90, 30, 30, 30]`。パッドは `g3 a3 d4` → `f3 a3 d4` → … を1小節ずつ
+- 意味(理論): 強い音を一番上に置くと、耳はその線を旋律のように追う(トップノート)。下の音は伴奏に下がる。パッドは隣の小節と同じ音を残して最小の動きでつなぎ(声部連結)、刻みの多い中で和音の地を作る
+- 数値: `pluck` amp 5・release 0.4、`prophet` amp 1・cutoff 80・attack 0.25。上の線が旋律と半音で重なるのは125回中10回、フルートとは12回。amp は録音していない仮の値
+- 聴きどころ: 約1.7〜3.4秒(2小節目の D → C# → C → B が上で鳴る)
+- 課題: パッドの cutoff を 80 → 100 にして、明るさと前への出方を聴き比べる
+- 関連: L115, L116
+
+### L118 アルペジオの強さをそろえて背景にする
+- タグ: #アルペジオ #arpeggio #ベロシティ #velocity #amp #音量バランス #mix-balance #前景と背景 #foreground-background #プラック #pluck
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `arp`)
+- 決めた人: 強さをそろえて背景にするのはユーザーの指示。値は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。上の線を強調(L117)→ 全音同じ強さで小さく
+- コード: 500音すべて強さ60、`amp: 2`
+- 意味(理論): 強弱の差がないと、特定の音が前に出にくく、アルペジオ全体が1つの地(背景)として聞こえやすい。旋律が前景になる
+- 数値: 上の線 7.5 / 他 2.5 → 全音 2.0(`amp × 強さ ÷ 60`)。音量は未測定
+- 聴きどころ: 約1.7秒からの旋律とアルペジオの前後関係
+- 課題: `amp` を 2 → 3 に動かして、背景でなくなる境目を探す
+- 関連: L117, L115
+
+### L119 区切りの装飾(クラッシュ・フィル・サブベース・グリッチ・ライザー・ダウンリフター)
+- タグ: #クラッシュ #crash-cymbal #フィル #drum-fill #タム #tom #サブベース #sub-bass #根音 #root #グリッチ #glitch #スタッター #stutter #ライザー #riser #ダウンリフター #downlifter #ノイズ #noise #ハイパス #hpf #ローパス #lpf #オートメーション #automation #展開 #arrangement
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `s_crash` `s_fill` `s_sub` `s_glitch` `x_riser` `x_down`)
+- 決めた人: A(クラッシュ)・B(フィル)・C(サブベース)はユーザーが選んだ。E(グリッチ)を流れが変わる所にライザー/ダウンリフターと付けるのはユーザーの指示。どの区切りに置くか・どちらを付けるか・値は AI が決めた(ユーザーは未確認)
+- 選んだ案: A・B・C を追加、E は 16→17 と 24→25 だけ。選ばなかった D(グロッケン)は、小節の頭の旋律を高い所で重ねる案
+- コード: クラッシュ 1・9・17・25小節の頭、タム16分4打(8・16・24小節の4拍目)、サイン波のサブ(根音をキックの位置で)、ノイズ + `hpf 40→120`(23〜24)/ `lpf 120→50`(17〜18)
+- 意味(理論): 区切りの頭のクラッシュと直前のフィルは、場面の境目を知らせる。サブは和音の根音を動かして土台の変化を聞かせる。ノイズのハイパスを上げると低い成分が抜けて上昇に聞こえ、次の到着を待たせる。ローパスを下げると下降して落ち着きに聞こえる
+- 数値: `crash` 1.5・`tom` 1.8・`sine` 1.5・`glitch` 1.5・`noise` 1.2(録音していない仮の値)
+- 聴きどころ: 約26〜31秒(16→17小節)、約38〜43秒(23〜25小節)
+- 課題: ライザーをミュートして、25小節目への入り方を比べる
+- 関連: L116, L114
+
+### L120 ドラムンベース風の2ステップと、密度で作る抑揚・16分の刻み
+- タグ: #ドラムンベース #drum-and-bass #2ステップ #two-step #バックビート #backbeat #ゴーストノート #ghost-note #密度 #density #抑揚 #dynamics #16分音符 #sixteenth-note #スネアロール #snare-roll #ビルドアップ #build-up #刻み #chop #連打 #repeated-note #サブベース #sub-bass
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `kick` `snare` `hat` `s_sub` `piano` `strings` `viola`)
+- 決めた人: ドラムンベース風・盛り上がりで密度を上げる・タム削除・旋律をもっと刻むのはユーザーの指示。打つ位置・区間ごとの段階・強さは AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。テンポは 140 のまま
+- コード: 基本形 キック `[0, 10]`・スネア `[4, 7(弱), 12]`(16分の番号)。最高潮は キック `[0,2,6,10,11,14]`
+- 意味(理論): 2・4拍のスネアを保ち、キックを3拍目の裏へずらすと、ドラムンベースの前のめりな形になる。弱いゴーストノートは間を埋めて細かいノリを作る。打つ数の増減が、音量を変えずに盛り上がりの差になる。同じ音を16分で打ち直すと、音程を変えずに推進力が出る
+- 数値: 4小節あたりの打数 キック 8→19、ハット 32→64。旋律 160 → 363音(長さ 0.125拍)。サブはキックの位置(0・2.5拍)に合わせた
+- 聴きどころ: 約34〜41秒(ビルド)、約48〜53秒(最高潮)
+- 課題: スネアの弱い音(強さ30)を消して、ノリの違いを聴く
+- 関連: L119, L112, L001
+
+### L121 リバース(逆再生)のフィルイン
+- タグ: #リバース #reverse #逆再生 #フィルイン #fill-in #リバースシンバル #reverse-cymbal #クレッシェンド #crescendo #加速 #acceleration #つなぎ #transition #サンプル #sample
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `s_revcym` `s_revsn`)
+- 決めた人: リバースでフィルインを作るのはユーザーの指示。素材・場所・打点・強さは AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: シンバルは区切りの2拍前から。スネアは区切りの `-1.5, -1, -0.75, -0.5` 拍から半拍ずつ(強さ 40→100)。素材は `ffmpeg … areverse` で作成(Sonic Pi 同梱の `drum_cymbal_hard` `sn_dolf`)
+- 意味(理論): 打楽器の音は、頭が大きく後ろへ減衰する。逆再生すると小さい音から膨らんで最後に頭の音が来るので、その終わりを区切りの頭に合わせると、次の拍へ吸い込まれるように聞こえる。打つ間隔を詰めると加速感が出る
+- 数値: 長さ シンバル 0.857秒(140 BPM の2拍)・スネア 0.214秒(半拍)。`amp` 0.8。素材の長さは 140 BPM 用なので、テンポを変えたら作り直す。音量は未測定
+- 聴きどころ: 約13秒・27秒・41秒の直前
+- 課題: リバーススネアをミュートして、シンバルだけの入り方と比べる
+- 関連: L119, L120
+
+### L122 休符・音の動き・シンコペーションでグルーヴを作り直す
+- タグ: #グルーヴ #groove #休符 #rest #シンコペーション #syncopation #3-3-2 #tresillo #音価 #note-length #アクセント #accent #旋律の輪郭 #melodic-contour #順次進行 #stepwise-motion #コードトーン #chord-tone #リズム型 #rhythmic-cell
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `piano` `strings` `viola`)
+- 決めた人: 原因1(休み)・2(高さの動き)・3(強い音の位置と長さ)を直すのはユーザーの指示。リズム型・音の動かし方・値は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。16分の連打(L120)→ 休みと動きのある型
+- コード: 型の例 `(0,2,100) (3,2,90) (6,1,70) (7,1,40) (10,2,80)`(16分の位置, 長さ, 強さ)。型を A B A C … の順に並べる
+- 意味(理論): 休みがあると打つ音との差が出て、拍の裏の強い音がシンコペーションとして聞こえる。同じ高さの連打を音階の隣の音へ動かすと、線の上がり下がりが生まれる。強い音を和音の音にすると、動いても和声から外れにくい
+- 数値: 363音 → 175音。16分の枠の使用 71% → 34%。直前と同じ高さ 85% → 21%。強い音(80以上)は拍の頭35・裏64。長さ 0.25〜1拍
+- 聴きどころ: 約41〜48秒(25〜28小節)
+- 課題: A の型の3つ目の位置 6 を 4 にして、裏の感じがどう変わるかを聴く
+- 関連: L120, L006, L112
+
+### L123 弦の出だしを持ち上げた音源でアタックを出す
+- タグ: #アタック #attack #エンベロープ #envelope #トランジェント #transient #スタッカート #staccato #サンプル加工 #sample-editing #ストリングス #strings
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `strings` `viola`)
+- 決めた人: ユーザーが選んだ(5案から B)。加工の値は AI が決めた
+- 選んだ案: B の頭を持ち上げた音源。選ばなかった案との違い: A は強い層の録音(出だしは平らなまま)、C は pluck 重ね、D は弓ノイズ、E は前倒し
+- コード: `voice.name: "work/samples/violin_stac"`、`skip: 0`、`attack: 0`。音源は `ffmpeg` で 0.8秒の位置から切り出し、`volume=1+2*exp(-t/0.035)`
+- 意味(理論): 耳は音の出だしの急な立ち上がりでリズムを捉える。持続音の頭を一瞬だけ大きくすると、打点がはっきりする。本物の弓の弾き始めではなく、加工で作った形
+- 数値: D5 の録音で、最初の20ミリ秒が -36 → -29 dB(約7dB)。音源の長さ 0.8秒。曲全体の音量は未測定
+- 聴きどころ: 約41〜48秒
+- 課題: `attack` を 0 → 0.05 にして、出だしが鈍る様子を聴く
+- 関連: L122, L120
+
+### L124 母音フィルターの合成音で歌う旋律
+- タグ: #フォルマント #formant #母音 #vowel #ノコギリ波 #sawtooth #倍音 #harmonics #バンドパス #bandpass #レガート #legato #グライド #glide #ポルタメント #portamento #ビブラート #vibrato #フレーズ #phrase #息継ぎ #breath #ユニゾン #unison
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `vox` `piano` `strings` `viola`)
+- 決めた人: C の音源にする・旋律を同様の音に置き換えるのはユーザーが選んだ/指示。32小節の旋律の音・フレーズ・値は AI が書いた(ユーザーは未確認)
+- 選んだ案: C の合成音+母音。選ばなかった案との違い: A は Sonic Pi の vowel FX、B は弦の録音を加工、D は NEUTRINO、E は加工せずつなぐだけ
+- コード: `voice: formant_saw_a, glide: 0.2, vibrato: 0.3, vibrato_delay: 0.5`。音源はノコギリ波に 800・1150・2900 Hz のバンドパス
+- 意味(理論): 母音は、強く響く帯(フォルマント)の位置で聞き分けられる。倍音の多いノコギリ波は、その帯を通す成分が多いので母音らしさが出やすい。音をつなぎ、次の音へ滑らせ、遅れてビブラートをかけるのは歌の特徴。4小節ごとの隙間が息継ぎになる
+- 数値: 旋律 175 → 72音。長さ 0.5〜4拍、音域 a4〜d6。1.5拍以上の音56のうち55が和音の音。`amp` 12(音量は未測定)
+- 聴きどころ: 約41〜48秒(25〜28小節、試聴した4小節)
+- 課題: `glide` を 0.2 → 0 にして、歌らしさの変化を聴く
+- 関連: L122, L123
+
+### L125 楽器の旋律を歌うようにする(レガート・フレーズの山・息継ぎ)
+- タグ: #カンタービレ #cantabile #レガート #legato #フレージング #phrasing #息継ぎ #breath #抑揚 #dynamics #クレッシェンド #crescendo #グライド #glide #ビブラート #vibrato #ストリングス #strings
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `piano` `strings` `viola`)
+- 決めた人: 歌声をやめ、元の旋律を歌のようにするのはユーザーの指示。つなぎ方・強弱の形・値は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。歌声トラック(L124)は外した。弦は L123 の短い音源から、持続する録音に戻した
+- コード: 次の音の頭まで伸ばし、4小節の終わりに0.5拍の空き。`glide: 0.12, vibrato: 0.25, vibrato_delay: 0.4`
+- 意味(理論): 歌らしさは、音がつながること、フレーズの中ほどへ向けて強くなり終わりで弱まること、息継ぎの間があることから生まれる。弱い同音の打ち直しは前の音にまとめると、1つの長い音節のようになる。音の高さと打ち始めの位置は変えないので、元の旋律とリズムは残る
+- 数値: 175音 → 156音。次の音につながる割合 39% → 94%。平均の長さ 0.47 → 0.77拍。強さは元の値と山型(60→90→60)の平均。音量は未測定
+- 聴きどころ: 約41〜48秒(25〜28小節)
+- 課題: バイオリンの `glide` を 0.12 → 0 にして聴き比べる
+- 関連: L122, L124, L123
+
+### L126 キックのサイドチェインと、ピアノ・弦のリバーブ
+- タグ: #サイドチェイン #sidechain #ダッキング #ducking #ポンピング #pumping #キック #kick #リバーブ #reverb #残響 #空間 #space #エフェクトの順番 #fx-order
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `sc` `rev`)
+- 決めた人: サイドチェインとリバーブを足すのはユーザーの指示。かける対象と値は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: サイドチェイン `depth 0.6, release 0.35`、キックと同じ99か所。対象はパッド・アルペジオ・サブ・チェロ・低音ピアノ・ピアノ刻み。リバーブ `mix 0.25, room 0.6` はピアノ3本とバイオリン・ヴィオラ
+- 意味(理論): キックの瞬間に伴奏を下げると、低い帯域がキックに譲られ、戻る動きで拍の脈が聞こえる。旋律を対象から外すと、歌う線は揺れない。リバーブは残響で奥行きを足し、音の切れ目を滑らかにする(刻みの輪郭はぼやける)
+- 数値: 下げ幅は 1 → 0.4、戻りは 0.35拍 ≒ 0.15秒(140 BPM)。音量は未測定
+- 聴きどころ: 約48秒からの最高潮(キックが多い)
+- 課題: `depth` を 0.6 → 0.9 にして、脈打ち方の違いを聴く
+- 関連: L125, L004, L120
+
+### L127 2つのリフで作る展開(コール&レスポンスと足し引き)
+- タグ: #展開 #arrangement #構成 #structure #リフ #riff #コールアンドレスポンス #call-and-response #足し引き #layering #イントロ #intro #ビルドアップ #build-up #ドロップ #drop #ブレイク #break #アウトロ #outro #無音 #silence
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop.json`)
+- 決めた人: 構成・長さ・2つのリフを使うことはユーザーの指示。どのリフか・区間の長さ・足し引き・コード進行は AI が決めた(ユーザーは未確認)
+- 選んだ案: A=呼びかけと応え(pluck)、B=低音(tb303)。指定どおり2回目のドロップはなし
+- コード: ドロップは A と B が1小節ずつ交代 → 重ねる → 半小節で交代
+- 意味(理論): 同じ型を使い回すと曲がまとまり、音を足す・抜く・交代させると展開が付く。高い声部と低い声部の交代は会話のように聞こえる。ドロップ直前の無音は落差を作る
+- 数値: 88小節・140 BPM ≒ 2分31秒。区間 16 / 8 / 24 / 16 / 8 / 16
+- 聴きどころ: 0:41(ドロップの入り)
+- 課題: リフBをミュートして、会話がなくなる違いを聴く
+- 関連: L116, L119, L121
+
+### L128 テンションコードでドロップを鮮やかにする(ベース・アルペジオ・ベル)
+- タグ: #テンション #tension-chord #m9 #major9 #add9 #9th #アルペジオ #arpeggio #ベル #bell #ベース #bass #リース #reese #dsaw #音域の住み分け #register
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop.json` の 25〜48・73〜76小節)
+- 決めた人: 刻みをアルペジオに・ベースとベルを追加・テンションコードはユーザーの指示。和音・配置・音色・値は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない。根音は変えず、Gsus2→Gm9、Dm→Dm9、F→Fmaj9、Csus2→Cadd9
+- コード: アルペジオ `f4 a4 c5 e5`(Dm9 の 3・5・7・9)。ベル = 9th を小節の頭。ベース `dsaw` 根音を 0拍・2.5拍
+- 意味(理論): テンションは基本の3和音の上に積む9度などの音で、色彩が増えて明るく広がる。根音をベースに任せ、上は3度から積むと濁りにくい。ペンタの外の B♭・E が入る。低音はベースに譲り、リフBは1オクターブ上げて住み分ける
+- 数値: アルペジオ16分448音(amp 3)、ベース amp 1・cutoff 70、ベル amp 0.8。音量は未測定
+- 聴きどころ: 0:41〜1:22
+- 課題: ベルをミュートして、明るさの違いを聴く
+- 関連: L127, L113
+
+### L129 録音して測る自動ミックス(amp と pan)
+- タグ: #ミックス #mix #音量バランス #mix-balance #LUFS #ラウドネス #loudness #ピーク #peak #パン #pan #定位 #自動化 #automation-tool #EQ #eq #コンプレッサー #compressor
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json`、`scripts/auto_mix.py`)
+- 決めた人: 自動調整の機能を作ることと C 案(EQ まで)はユーザーが選んだ。役割ごとの目標値は AI が決めた(ユーザーは未確認)
+- 選んだ案: C(B の音量・pan + EQ)。今回は第1段階の amp と pan。選ばなかった案: A 計算だけ / B 音量のみ / D 画面のボタン / E 全体処理
+- コード: `uv run scripts/auto_mix.py <曲> --out <新しい曲>`。キックを基準に snare -1 / bass -3 / 主旋律 -4 / pad -13 dB
+- 意味(理論): LUFS は耳の感じ方に近い音量の単位。役割ごとに差を決めると、主役が前、伴奏が奥になる。`amp` は直線の倍率なので、差 X dB は 10^(X/20) 倍にする
+- 数値: 調整前はパッド +20.5dB、フルート +16.8dB など。調整後は目標との差 0.7dB 以内。全体のピーク -0.4dBFS、200Hz 未満が 65%
+- 聴きどころ: 0:41 からのドロップ、1:22 からのブレイク
+- 課題: 元の版と切り替えて、前に出るパートの違いを聴く
+- 関連: L126, L128
+
+### L130 ピアノのクリシェ → アルペジオと、跳躍を追う単音の pluck
+- タグ: #クリシェ #line-cliche #アルペジオ #arpeggio #ピアノ #piano #跳躍 #leap #オクターブ重ね #octave-doubling #伴奏 #accompaniment #展開 #arrangement
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json` の `piano_hi` `piano_lo` `arp`)
+- 決めた人: 役割はユーザーの指示。音・区間・何を「大きい動き」とするかは AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: クリシェ `D → C# → C → B`(イントロは半小節ごと、ビルドアップは拍ごと)/ ドロップは高音16分・低音8分 / pluck はリフが5半音以上跳んだ音の1オクターブ上
+- 意味(理論): 同じ和音の中で1声を半音ずつ下げると、和音を変えずに先へ進む感じが出る(クリシェ)。歩みを速めると緊張が増す。跳躍の所だけを重ねると、旋律の山が強調される
+- 数値: 高音668音・低音288音・pluck 48音。`amp` 高音2.334・低音1.671・pluck 1.872(録音して合わせた値)
+- 聴きどころ: 0:00〜0:41 のクリシェ、0:41 からのアルペジオ
+- 課題: pluck をソロにして、リフの山と合っているかを聴く
+- 関連: L115, L127, L129
+
+### L131 pluck をピアノに置き換え、ピアノ低音を抜く
+- タグ: #ピアノ #piano #音色 #timbre #リバーブ #reverb #音域 #register #低域 #low-end #引き算 #subtraction
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json`)
+- 決めた人: ユーザーの指示(置き換え・リバーブ・音量・低音の削除)。数値と、リフ A(主旋律)も置き換える解釈は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: `riff_a` `arp` の音色 → `piano_knight`。専用の `rev_piano`(reverb `mix` 0.45 / `room` 0.8)。ピアノの `amp` を +3dB(約 1.41 倍)。`piano_lo` を削除
+- 意味(理論): 同じ楽器にまとめると音色の統一感が出る一方、旋律と伴奏の聞き分けは音量と音域が頼りになる。残響を増やすと奥行きが出る。低音のピアノを抜くと低域が空き、低音は sub・ベースが受け持つ
+- 数値: `amp` リフ A 8.474 / acc 10.45 / 高音 3.297 / 単音 6.888。曲全体のピークは未確認(録音を途中で止めた)
+- 聴きどころ: 0:41 からのドロップで、リフ A が高音のアルペジオに埋もれないか
+- 課題: `rev_piano` の `mix` を 0.45 → 0.2 にして、奥行きの違いを聴く
+- その後(2026-12-30、ユーザーの指示): 抜くピアノを入れ替えた。`piano_lo` を戻し、`piano_hi`(クリシェと高音アルペジオ)を削除
+- さらにその後(2026-12-30、ユーザーの指示「ピアノの低音が邪魔」): `piano_lo` を削除。低域は sub とベースに任せる
+- 関連: L129, L130
+
+### L132 着地の音を 16 分遅らせる「溜め」と、ドロップのテンションパッド
+- タグ: #シンコペーション #syncopation #溜め #laid-back #弱起 #pickup #テンション #tension #11th #13th #4度積み #quartal #パッド #pad #レイヤー #layer
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json`)
+- 決めた人: ユーザーの指示(後ろにずらす・ドロップだけ重ねる)。どの音をずらすか、音の積み方と音量は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: リフ A の 8 分以上の音を +0.25 拍(1.5 → 1.75)。助走の 16 分は動かさない。`pad_tension` は Gm `a4 c5 f5` / Dm `g4 c5 d5` / F `a4 d5 g5` / C・Asus4 `g4 a4 d5`(25〜48 小節)
+- 意味(理論): 助走は拍どおりで着地だけ遅れると、間が空いて待たされる感じ(溜め)が出る。パッドに 11 度・13 度を上の音域で足すと、和音の根音を変えずに色が濃くなる
+- 数値: 遅れ 0.25 拍(140 BPM で約 0.11 秒)。ずらした音はリフ A 97/225。テンションパッド `amp` 0.075(元のパッド 0.094)、`pan` 0.3。リフ A・ベル・元のパッドと半音・短 9 度の重なり 0
+- 聴きどころ: 0:14 のリフの着地、0:41〜1:22 のドロップの響き
+- 課題: `pad_tension` をミュートして、ドロップの色の違いを聴く
+- その後(2026-12-30、ユーザーの指示「ずらしすぎ。32分にして」): 遅れを 0.25 拍 → 0.125 拍(32 分、約 0.05 秒)に変更。16 分は「ずれた音符」に、32 分は「わずかな溜め」に聞こえやすい(聴感は未確認)
+- さらにその後(ユーザーの指示「64分にして」): 0.0625 拍(約 0.03 秒)に変更。DAW の位置の刻みを 0.0625 拍まで細かくした。この幅はほとんど「ずれ」と感じない範囲(聴感は未確認)
+- 関連: L128, L131
+
+### L133 音の密度に合わせてリバーブを減らす
+- タグ: #リバーブ #reverb #mix量 #wet #密度 #density #オートメーション #automation #グルーヴ #groove #シンコペーション #syncopation #休符 #rest
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json` の `rev_piano`)
+- 決めた人: ユーザーの指示(全体を弱く、密な所はさらに弱く)。数値と切り替えの位置は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: `mix` 0.45 → 0.22(`room` 0.8 → 0.6)。ビルドアップで 0.22 → 0.08 に徐々に下げ、ドロップは 0.08。ブレイクとアウトロで 0.22 に戻す
+- 意味(理論): 残響は音の間の休みを埋める。密な所で残響を減らすと音の頭と切れ目がはっきりし、拍の裏に置いた音が聞き分けやすくなる
+- 数値: 1 小節あたりの音数はイントロ 11 / ビルドアップ 30 / ドロップ 48 / ブレイク 10
+- 聴きどころ: 0:27〜0:41 で残響が引いていくか、0:41 からの刻みが粒立つか
+- 課題: `rev_piano` のオートメーションのドロップの値を 0.08 → 0.3 にして、ノリの違いを聴く
+- 関連: L126, L131, L132
+
+### L134 フレーズの終わりを 9th・sus4 にして余韻を残す
+- タグ: #9th #ナインス #sus4 #11th #非解決 #unresolved #余韻 #フレーズ #phrase #終止 #cadence #コードトーン #chord-tone #ペンタトニック #pentatonic
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json` の `riff_a` `acc` `arp`)
+- 決めた人: ユーザーの指示。「着地音」を 1 拍以上の休みの前の音とする解釈、音の選び方、伸ばす長さは AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: 小節の和音の根音 +2 半音(9th)か +5 半音(sus4)のうち、ペンタ内で元の音に近いほう。長さは最大 2 拍。Dm は G、Gm は A か C、F は G、C は D
+- 意味(理論): 9th や 4 度は和音の骨格(根音・3 度・5 度)ではないので、落ち着ききらず「続きがある」感じが残る。長三和音の上の 4 度は 3 度と半音でぶつかるので使わない。マイナーの上の 4 度は 11th とも呼ぶ
+- 数値: 着地 62 音(sus4 30 / 9th 32)、高さが変わったのは 57 音。パッド・テンションパッド・ベル・低音ピアノ・フルートと半音・短 9 度の重なり 0
+- 聴きどころ: 0:12〜0:27 の単音と短いフレーズの終わり、曲の最後(2:29 付近)
+- 課題: 最後の音だけ `d5` に戻して、終わった感じの違いを聴く
+- 関連: L128, L132
+
+### L135 フレーズの終わりをコードの 7th にする(低音ピアノと分担)
+- タグ: #7th #セブンス #長7度 #maj7 #短7度 #dom7 #コードトーン #chord-tone #余韻 #終止 #cadence #低音ピアノ #分担 #voicing #短9度
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json`)
+- 決めた人: ユーザーの指示(7th、低音ピアノと組み合わせてもよい)。F は長 7 度、C は短 7 度にすること、ぶつかる所の直し方は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない(L134 の 9th / sus4 から置き換え)
+- コード: Dm は C、Gm は F、F は E、C は B♭。ドロップの C(40・46 小節)は旋律を D にして、低音ピアノが `bb3` を弾く(`c3 bb3 c4 bb3`)
+- 意味(理論): 7th は和音の一員なので音は外れず、根音との間に緊張が残るので終わりきらない。長 7 度(E)は透明で切ない響き、短 7 度(C・F・B♭)は落ち着いた余韻。7th はどの声部が受け持ってもコードは 7th になる
+- 数値: 着地 62 音。パッドと重なって濁る所は、低音ピアノへの分担(2 小節)、小節線で止める(1 か所)、1 オクターブ上げる(1 か所)で解消
+- 聴きどころ: 0:12〜0:27 の単音、1:07 と 1:17 の低音ピアノの B♭
+- 課題: 40 小節の低音ピアノの `bb3` を `g3` に戻して、7th があるときとないときを比べる
+- 関連: L128, L134
+
+### L136 会話のようなコール&レスポンス(ベースに噛み合う呼びかけと 4 種類の応え)
+- タグ: #コールアンドレスポンス #call-and-response #トレシーロ #tresillo #3-3-2 #ピッチベンド #pitch-bend #ベロシティ #velocity #抑揚 #phrasing #割り込み #overlap #対話 #休符 #rest #モチーフ #motif
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json`、案は `mid_artcore_riff_ideas`)
+- 決めた人: 案 3 と「応えに表情を付けて会話にする」はユーザー。応えの 4 種類・順番・音・割り込みは AI が決めた(ユーザーは未確認)
+- 選んだ案: 3「3つ割り」(ユーザーの「C」を 3 番目と解釈)。選ばなかった案: 1 ベースと同じ / 2 隙間を縫う / 4 駆け込み / 5 伸ばしと連打
+- コード: 呼びかけは 16 分の位置 0・3・6・10・14。応えは あいづち(下がって静か)/ 聞き返し(`a3` をベンド +3 で上げる)/ 反論(強い連打)/ 納得(間を空けてベンド -2 で下げる)
+- 意味(理論): 呼びかけは同じ型を保ち、応えだけを変えると、聞き手が型を覚えたうえで変化を楽しめる。語尾の上げ下げは話し言葉の疑問・断定に似る。呼びかけの終わりに重ねて入ると、会話が熱を帯びた感じになる
+- 数値: ドロップ 24 小節と再現 4 小節。応えのベロシティ 50〜110。割り込みは小節の 3.75 拍(33〜40 小節)
+- 聴きどころ: 0:41〜0:55(1 周目)、0:55〜1:08(割り込みあり)、1:08〜1:22
+- 課題: 「聞き返し」のベンドを +3 → 0 にして、問いかけの感じがどう変わるか聴く
+- 関連: L127, L135
+
+### L137 小節の終わりを sus2・sus4 にして次へつなぐ
+- タグ: #sus2 #sus4 #掛留 #suspension #非解決 #unresolved #タイ #tie #レガート #legato #コードトーン #chord-tone #つなぎ
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json` の `riff_a` `riff_b`)
+- 決めた人: ユーザーの指示(7th をやめて sus2 / sus4、小節を終えてつなげる)。和音ごとの選び方と、小節線まで伸ばすことは AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない(L135 の 7th から置き換え)
+- コード: Dm は G(sus4)、Gm は A(sus2)、F は G(sus2)、C は D(sus2)、A は D(sus4)。各小節の最後の音を小節線まで伸ばす。ベンドは ±2 で同じ向きに
+- 意味(理論): sus は 3 度の代わりに 2 度か 4 度を使うので、長調とも短調とも決まらず、次の音へ進みたい感じが残る。音を小節線まで伸ばすと、切れ目なく次のフレーズへ渡る
+- 数値: 着地 85 音(Dm の G が 41)。低音ピアノの `bb3`(8 音)は `g3` に戻した。パッドなどと半音・短 9 度の重なり 0
+- 聴きどころ: 0:41〜1:22 の小節の切れ目
+- 課題: Dm の着地を 1 か所 `e` (sus2)にして、色の違いを聴く
+- 関連: L134, L135, L136
+
+### L138 出すぎる音を、長さ・強さ・重ね・回数で抑える
+- タグ: #音量バランス #mix-balance #マスキング #masking #ベロシティ #velocity #音価 #note-length #オクターブ重ね #octave-doubling #反復 #repetition #sus2
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json` の `riff_a` `acc` `arp`)
+- 決めた人: 「G の主張が強すぎる」という指摘と低音ピアノを戻す指示はユーザー。直し方と数値は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない
+- コード: リフの G は長さ最大 0.75 拍・ベロシティ 40〜60。G の上の音域の重ねを削除。Dm の G 着地を 1 つおきに E(sus2)
+- 意味(理論): 同じ高い音が長く・強く・何度も鳴ると耳がそこに集まり、ほかの音が隠れる(マスキング)。全体の音量を下げるより、その音だけを抑えるほうが旋律の形を保てる
+- 数値: 調整前はリフ A 209 音中 G 72、着地の長さ最大 2.44 拍(他の音の平均 0.52 拍)、強さ最大 110
+- 聴きどころ: 0:41〜1:22 で、低い応えとパッドが聞こえるか
+- 課題: G のベロシティを 60 → 80 に戻し、どこから気になるか探す
+- 関連: L134, L137
+
+### L139 不自然な G の着地を、近い音・解決した音に置き換える
+- タグ: #着地 #終止 #cadence #解決 #resolution #声部進行 #voice-leading #順次進行 #stepwise #跳躍 #leap #同音反復 #sus2 #コードトーン #chord-tone
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json` の `riff_a` `riff_b`)
+- 決めた人: 「G への着地が不自然」という指摘はユーザー。置き換える音と選び方は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない(L137 の sus のルールを一部ゆるめた)
+- コード: Dm の G → E(sus2)、ぶつかる所は D(根音)。F の G → A(3 度)。直前の音に近いオクターブを選ぶ
+- 意味(理論): sus4 は 3 度へ下がって解決すると自然だが、解決しないまま区切ると宙ぶらりんに聞こえる。直前と同じ音や大きな跳躍で着くと、さらに唐突になる。近い音へ順に動いて着くと自然
+- 数値: G の着地 47 音(直前から 3 半音以上の跳躍 18、直前も G が 18)→ E 16 / D 13 / A 18
+- 聴きどころ: 0:41〜1:22 のフレーズの終わり
+- 課題: 26 小節の応えの最後を画面で G に戻して、違いを聴く
+- 関連: L137, L138
+
+### L140 呼びかけと応えの音域を寄せ、音量と重ねを減らす
+- タグ: #音域 #register #跳躍 #leap #オクターブ #octave #声部進行 #voice-leading #音量バランス #mix-balance #重ね #doubling #引き算 #subtraction #コールアンドレスポンス #call-and-response
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json`)
+- 決めた人: ユーザーが原因の説明を受けて案 2 を選んだ。音ごとのオクターブの選び方と、ぶつかる 18 音の直しは AI が決めた(ユーザーは未確認)
+- 選んだ案: 2(王道)。選ばなかった案: 1 音量のみ / 3 順次進行に書き直す / 4 重ねだけ削除 / 5 応えもピアノにまとめる
+- コード: 呼びかけ `e4`〜`e5`、応え `d4`〜`c5`。`riff_a` `riff_b` の `amp` を -3dB。`acc` `arp` を削除
+- 意味(理論): 受け渡しの高さが近いと、2 つの声が 1 本の会話として聞こえる。高くて跳ぶ音は耳を引きやすく、ドラムより前に出る
+- 数値: 隣の音との差 平均 9.2 → 約 4.4 半音、受け渡し平均 27.7 → 約 6 半音、最大 43 → 14。`amp` リフ A 8.474 → 5.999、応え 0.262 → 0.185
+- 聴きどころ: 0:41〜1:22 でドラムが前に戻ったか、パッドと重なってこもらないか
+- 課題: リフ A の `amp` を 8.474 に戻して、ドラムとの前後を聴き比べる
+- その後(2026-12-30、ユーザーの指示「ピアノの amp 差を小さく」): ピアノの各音のベロシティを平均に寄せて差を約 3 割にした(平均の音量はほぼ同じ)
+- 関連: L136, L138, L139
+
+### L141 裏の音を 64 分遅らせる(スウィング)
+- タグ: #スウィング #swing #裏拍 #offbeat #レイドバック #laid-back #グルーヴ #groove #ハイハット #hi-hat #タイミング #timing
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json`)
+- 決めた人: ユーザーの指示。16 分のハットの小節では 16 分の裏だけ、それ以外は拍の頭でない音すべて、逆再生の音は除く、という分け方は AI が決めた(ユーザーは未確認)
+- 選んだ案: 1(ハットを跳ねさせる)を裏の音全体に適用
+- コード: 該当する音の位置を +0.0625 拍。DAW のドラムの位置の刻みを 0.25 → 0.0625 拍に細かくした
+- 意味(理論): 拍の頭はそのままで裏だけ遅らせると、表と裏の長さが不均等になり、跳ねる感じが出る。同じ位置の楽器を一緒に動かすと、音が二重にならない
+- 数値: 0.0625 拍(140 BPM で約 27 ミリ秒)、659 音。8 分では表:裏 = 56:44
+- 聴きどころ: 0:41〜0:55(8 分のハット)と 0:55〜(16 分)の跳ね方の違い
+- 課題: ハットだけをソロにして、手拍子と合わせて聴く
+- 関連: L132, L133
+
+### L142 テンポトラック: ビルドアップで前のめりにし、ドロップ直前で溜める
+- タグ: #テンポ #tempo #テンポトラック #tempo-map #アッチェレランド #accelerando #リタルダンド #ritardando #溜め #緊張と解放 #tension-release #ビルドアップ #build-up #ドロップ #drop
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json` の `tempo`)
+- 決めた人: 案 2 はユーザーが選んだ。BPM と点の位置、逆再生シンバルの移動は AI が決めた(ユーザーは未確認)
+- 選んだ案: 2(王道)。選ばなかった案: 1 直前の 2 拍だけ / 3 ブレイクを落とす / 4 終わりのリタルダンド / 5 大胆に 90 まで
+- コード: `"tempo": [[64,140],[88,146],[94,146],[96,120],[96,140], …]`(17〜24 小節と 65〜72 小節)
+- 意味(理論): 少しずつ速くすると前のめりの勢いが出て、直後に遅くすると到着が待たされる。ドロップで元の速さに急に戻すと、解放された感じになる
+- 数値: 140 → 146(約 4%)→ 120(最後の 2 拍)→ 140。曲の長さは約 0.5 秒短い。逆再生シンバルは長さが固定なので開始位置を後ろへ
+- 聴きどころ: 0:27 からの加速、0:40 と 2:02 の溜め
+- 課題: 120 の点を 130 に上げて、溜めの強さの違いを聴く
+- 関連: L132, L141
+
+### L143 裏拍の遅れをやめ、旋律のアタックを遅くする
+- タグ: #アタック #attack #エンベロープ #envelope #ADSR #裏拍 #offbeat #グリッド #quantize #グルーヴ #groove #ピアノ #piano
+- 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_drop_mix.json`)
+- 決めた人: ユーザーの指示。着地の 64 分の溜め(L132)も一緒に戻すことと、`attack` の値は AI が決めた(ユーザーは未確認)
+- 選んだ案: 具体的な指示のため案は出していない(L141 のスウィングを取り消し)
+- コード: 0.0625 拍の遅れをすべて 0 に。`riff_a` `riff_b` の `attack` を 0.12(拍)
+- 意味(理論): attack は音が最大になるまでの時間。長くすると打鍵の硬さが取れ、音が少し後ろから立ち上がるように聞こえる。拍の位置は変えないので、リズムの土台は崩れない
+- 数値: 0.12 拍 = 140 BPM で約 0.05 秒
+- 聴きどころ: 0:12 の単音の立ち上がり、0:41 からの刻みがぼやけないか
+- 課題: リフ A の `attack` を 0 と 0.3 にして聴き比べる
+- 関連: L132, L141
