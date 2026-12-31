@@ -1,4 +1,5 @@
 import math
+import shutil
 import wave
 
 import chisa
@@ -127,6 +128,7 @@ def test_clip_detects_lead_keeps_length_and_applies_gain(lead):
     assert y[sr // 2] == pytest.approx(0.5 * 10 ** (-6 / 20)) and y[int(1.5 * sr)] == pytest.approx(0.5)
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg がない")
 def test_clip_command_reads_the_build_record(tmp_path, monkeypatch, capsys):
     import json
     src = tmp_path / "x_v1.wav"
