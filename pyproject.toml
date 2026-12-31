@@ -4,7 +4,8 @@ version = "0.2.0"
 description = "Sonic Pi のライブコーディングで曲を作るユーザーを、改善案・次のステム提案・最終レビューで支援する AI エージェント用リポジトリ"
 requires-python = ">=3.11"
 dependencies = [
-  "numpy>=1.26",
+  "numpy>=1.26; python_version < '3.14'",
+  "numpy>=2.3; python_version >= '3.14'",   # 2.3 より前は、Python 3.14 で大きな配列の計算が壊れる
 ]
 
 [dependency-groups]
