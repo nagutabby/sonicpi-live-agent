@@ -34,7 +34,7 @@ VoiSona にはコマンド操作も API もない。合成と WAV の書き出�
 
 | 順 | だれが | 何をする | ファイル(`work/vocals/`) |
 |---|---|---|---|
-| 1 | AI | 歌詞・旋律・表情を書く | `NN_x.json` |
+| 1 | AI | メロディを譜面にして、シラブル → 歌詞 → 表情の順に書く(`syllables` `lyrics` `live-vocal`) | `NN_x.json` |
 | 2 | AI | `lyric_check.py` → `chisa.py build` | `NN_x_vN.tssln` / `.musicxml` / `.build.json` |
 | 3 | ユーザー | `.tssln` を VoiSona で開いて聴く。気になる所を伝える(または画面で直す) | |
 | 4 | ユーザー | 「ファイル」>「エクスポート」で WAV を書き出す。名前は `.tssln` と同じ | `NN_x_vN.wav` |
