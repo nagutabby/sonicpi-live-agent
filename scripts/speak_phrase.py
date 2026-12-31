@@ -3,8 +3,10 @@
 
   speak_phrase.py <phrase.json> [--voice Kyoko] [--lead-beats 4]
 
+声の既定は、知声(日本語)のフレーズなら Kyoko、Chis-A(英語)なら Samantha。英語は単語ごとに読む。
+
 macOS の `say` で音節ごとに読み上げ、音符の頭に置く。長さは音符の長さで切る(伸ばさない)。
-NEUTRINO の出力は譜面の前に 1 小節の無音を持つので、--lead-beats(既定 4)で同じ位置に揃える。
+chisa.py build の曲は頭に 1 小節の無音を持つので、--lead-beats(既定 4)で同じ位置に揃える。
 出力は work/vocals/<phrase名>_speak_vN.wav(48kHz/16bit/モノラル。既存は上書きしない)。
 """
 
@@ -18,6 +20,7 @@ import wave
 from pathlib import Path
 
 import numpy as np
+from chisa import VOICES, load_phrase, voice_of, words
 from common import WORK
 
 SR = 48000
@@ -45,52 +48,49 @@ def next_version(stem: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("phrase", type=Path)
-    ap.add_argument("--voice", default="Kyoko")
+    ap.add_argument("--voice", help="say の声(既定はフレーズの言語に合わせる)")
     ap.add_argument("--lead-beats", type=float, default=4.0)
     ap.add_argument("--by-bar", action="store_true",
                     help="1 小節ぶんの歌詞をまとめて普通に読み、その小節の長さに速さを合わせる")
     args = ap.parse_args()
 
     spec = json.loads(args.phrase.read_text(encoding="utf-8"))
-    beat = 60.0 / spec["bpm"]
-    total = sum(n[2] for n in spec["notes"]) + args.lead_beats + 4
+    bpm, parsed, _ = load_phrase(spec)
+    english = voice_of(spec) == "chis-a"
+    args.voice = args.voice or VOICES[voice_of(spec)]["say"]
+    beat = 60.0 / bpm
+    total = sum(n.beats for n in parsed) + args.lead_beats + 4
     out = np.zeros(int(total * beat * SR), dtype=np.float32)
+
+    def place(x: np.ndarray, start_beat: float, max_len: int) -> None:
+        x = x[:max_len].copy()
+        fade = min(len(x), int(0.02 * SR))
+        x[len(x) - fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+        i = int((start_beat + args.lead_beats) * beat * SR)
+        x = x[:len(out) - i]
+        out[i:i + len(x)] += x
+
+    # (読む文字, 開始拍, 拍数)
+    sung = words(parsed) if english else [(n.lyric, n.start, n.beats) for n in parsed if n.midi is not None]
     with tempfile.TemporaryDirectory() as t:
-        tmp, cache, pos = Path(t), {}, args.lead_beats
+        tmp, cache = Path(t), {}
         if args.by_bar:
-            bar, filled = [], 0.0  # [(開始拍, 歌詞, 拍数)]
-            for lyric, pitch, beats in spec["notes"]:
-                if lyric and pitch:
-                    bar.append((pos + filled, lyric, beats))
-                filled += beats
-                if abs(filled - 4.0) < 1e-9:
-                    if bar:
-                        start = bar[0][0]
-                        span = int((bar[-1][0] + bar[-1][2] - start) * beat * SR)
-                        text, rate = "".join(b[1] for b in bar), 175
-                        for _ in range(3):  # 長さが合うように読む速さを寄せる
-                            x = say_syllable(text, args.voice, tmp, rate)
-                            rate = int(min(400, max(80, rate * len(x) / span)))
-                        x = x[:span].copy()
-                        fade = min(len(x), int(0.02 * SR))
-                        x[len(x) - fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
-                        i = int(start * beat * SR)
-                        out[i:i + len(x)] += x
-                    pos += 4.0
-                    bar, filled = [], 0.0
-            notes = []
+            bars: dict[int, list] = {}
+            for n in sung:
+                bars.setdefault(int(n[1] // 4), []).append(n)
+            for group in bars.values():
+                start = group[0][1]
+                span = int((group[-1][1] + group[-1][2] - start) * beat * SR)
+                text, rate = (" " if english else "").join(n[0] for n in group), 175
+                for _ in range(3):  # 長さが合うように読む速さを寄せる
+                    x = say_syllable(text, args.voice, tmp, rate)
+                    rate = int(min(400, max(80, rate * len(x) / span)))
+                place(x, start, span)
         else:
-            notes = spec["notes"]
-        for lyric, pitch, beats in notes:
-            if lyric and pitch:
-                if lyric not in cache:
-                    cache[lyric] = say_syllable(lyric, args.voice, tmp)
-                x = cache[lyric][: int(beats * beat * SR)].copy()
-                fade = min(len(x), int(0.02 * SR))
-                x[len(x) - fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
-                i = int(pos * beat * SR)
-                out[i:i + len(x)] += x
-            pos += beats
+            for text, start, beats in sung:
+                if text not in cache:
+                    cache[text] = say_syllable(text, args.voice, tmp)
+                place(cache[text], start, int(beats * beat * SR))
 
     peak = np.abs(out).max()
     if peak > 0:

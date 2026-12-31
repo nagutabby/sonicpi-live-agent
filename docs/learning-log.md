@@ -51,12 +51,12 @@
 | L014 | ビブラフォン風(pretty_bell + tremolo) | #ビブラフォン #vibraphone #tremolo #トレモロ #pretty_bell #reverb #リバーブ |
 | L015 | clap の合成と帯域設計 | #clap #クラップ #ノイズ #noise #バンドパス #bandpass #rbpf #pnoise #帯域設計 #リバーブ #胴鳴り |
 | L016 | EQ で重みを出す・声との被りを削る | #EQ #イコライザー #equalizer #low_shelf #high_shelf #マスキング #masking #帯域 #試験録音 |
-| L017 | ボコーダーの声(NEUTRINO + 調声 + DSP ボコーダー) | #ボコーダー #vocoder #フォルマント #formant #母音 #vowel #NEUTRINO #調声 #pitch-lock #smooth #glide-ms #歌声合成 |
+| L017 | ボコーダーの声(歌声合成 + 調声 + DSP ボコーダー) | #ボコーダー #vocoder #フォルマント #formant #母音 #vowel #調声 #pitch-lock #smooth #glide-ms #歌声合成 |
 | L018 | ハモリ(3度上・3度下) | #ハモリ #harmony #3度 #third #コードトーン #上ハモリ #下ハモリ |
 | L019 | 声を刻む・全員で刻む(tutti) | #刻み #chop #tutti #ユニゾン #unison #アクセント #accent #start-finish #スライス |
 | L020 | 区間の管理(on_air・小節の表・plan) | #on_air #小節の表 #構成管理 #live_loop #sleep #plan #区間 #define |
 | L021 | 音量管理と試験録音(drop_gain・ピーク) | #ゲインステージング #gain-staging #peak #ピーク #RMS #drop_gain #試験録音 #wav_stats #ヘッドルーム |
-| L022 | 権利と配布(CC0・NEUTRINO・MIT / CC BY) | #ライセンス #license #CC0 #NEUTRINO規約 #CC-BY #MIT #配布 |
+| L022 | 権利と配布(CC0・歌声合成・MIT / CC BY) | #ライセンス #license #CC0 #CC-BY #MIT #配布 |
 | L023 | 付点で跳ねるキック(ハーフタイムの土台) | #キック #kick #付点8分 #dotted-eighth #シンコペーション #syncopation #ハーフタイム #half-time #bd_tek #16分グリッド #3-3-2 |
 | L024 | Pad と借用和音 IV(近接転回・supersaw・ロングテイル) | #パッド #pad #supersaw #借用和音 #borrowed-chord #近接転回 #voice-leading #ナチュラルマイナー #natural-minor #コード進行 #chord-progression #リバーブ #reverb #ロングテイル #long-tail #env-pad #cutoff #detune |
 | L025 | ロングテイルのスネア(ハーフタイムの3拍目 + 深いリバーブ) | #スネア #snare #ハーフタイム #half-time #バックビート #backbeat #リバーブ #reverb #ロングテイル #long-tail #damp #hpf #sn_dolf |
@@ -79,7 +79,7 @@
 | L042 | ビルドアップ:stem を2小節ごとに増やす・ライザー・弦の段階的な増音 | #ビルドアップ #build-up #ライザー #riser #ノイズ #noise #rlpf #cutoff_slide #stem追加 #段階的な展開 #クレッシェンド #crescendo #チョップ #slicer #glitch |
 | L043 | チップ系リード + アルペジオ(glitch との相性) | #チップチューン #chiptune #chiplead #矩形波 #square-wave #アルペジオ #arpeggio #スタッカート #staccato #glitch #パン #pan #散りばめる |
 | L044 | 曲全体の組み立て(define と in_thread)と、最後の音を伸ばし切る | #曲全体の組み立て #song-assembly #define #in_thread #set #get #time-state #変数のスコープ #sustain #release #伸ばし切る #録音スクリプト |
-| L045 | ボーカルチョップ(NEUTRINO → 調声 → ボコーダー → 16分チョップ) | #ボーカルチョップ #vocal-chop #ボコーダー #vocoder #NEUTRINO #調声 #pitch-lock #grid_chop #from #16分 #フォルマント #formant #母音 #vowel #歌声合成 #アルペジオに重ねる |
+| L045 | ボーカルチョップ(歌声合成 → 調声 → ボコーダー → 16分チョップ) | #ボーカルチョップ #vocal-chop #ボコーダー #vocoder #調声 #pitch-lock #grid_chop #from #16分 #フォルマント #formant #母音 #vowel #歌声合成 #アルペジオに重ねる |
 | L046 | chiptune の高音を EQ で削る・音量とリバーブの微調整 | #EQ #イコライザー #equalizer #high_shelf #ハイシェルフ #chiptune #帯域 #reverb #amp #微調整 #試験録音 |
 | L047 | Dark Bass へ: 低音管楽器のスタッカート・1オクターブ上の pad・9度つきの pluck | #低音管楽器 #brass #スタッカート #staccato #gate #オクターブ上のpad #pluck #9th #ナインス #EQ #high_shelf #bass-extension #サイドチェイン #amp #cutoff |
 | L048 | ドロップのリードシンセ: 音階を1〜2度ずつ進み、音が短くなって、サブドミナントで終わる | #リードシンセ #dsaw #パワーコード #音階 #scale #ナチュラルマイナー #サブドミナント #subdominant #緊張感 #音価 #note-length #トップノート |
@@ -408,8 +408,6 @@
 | #mix量 | L133 |
 | #motif | L136 |
 | #natural-minor | L024, L052 |
-| #NEUTRINO | L017, L045 |
-| #NEUTRINO規約 | L022 |
 | #ninth | L041, L101 |
 | #noise | L015, L042, L078, L098, L119 |
 | #note-length | L048, L122, L138 |
@@ -1143,13 +1141,13 @@
 - 課題: `mid: -0.2` を -0.1 と -0.35 にして、ワブルの明るさと声の聞こえやすさの違いを聴き比べる
 - 関連: L003, L015, L017
 
-### L017 ボコーダーの声(NEUTRINO + 調声 + DSP ボコーダー)
-- タグ: #ボコーダー #vocoder #フォルマント #formant #母音 #vowel #NEUTRINO #調声 #pitch-lock #smooth #glide-ms #歌声合成
+### L017 ボコーダーの声(歌声合成 + 調声 + DSP ボコーダー)
+- タグ: #ボコーダー #vocoder #フォルマント #formant #母音 #vowel #調声 #pitch-lock #smooth #glide-ms #歌声合成
 - 日付 / 曲: 2026-10-12 / Dark Kawaii Future Bass(`work/vocals/` の「う」「あ」だけの声、`live_loop :vocal`)
 - 決めた人: ユーザーの指示(ドロップに声、「ウーアー」、滑らかに)。調声パラメータは AI が決めた
 - 選んだ案: 歌詞は意味のない母音「う」「あ」だけ。ギザギザしないよう滑らかに調声した
-- コード: `neutrino_tune.py … --preset vocoder --smooth 7 --glide-ms 90 --hf-boost 0.2 --cons-boost 0.3`、`vocode.py … --dynamics --attack-beats 1`
-- 意味(理論): 声の「う」と「あ」は、口の中の共鳴の山(フォルマント)の位置の違いで決まる。ボコーダーは、その形(包絡)を、鋸波などのシンセ音に載せて、機械的に歌わせる。音程は NEUTRINO の f0 が決めるので、f0 の揺れが大きいとギザギザに聞こえる。`--smooth`(移動平均を長く)と `--glide-ms`(音符の頭の滑らかな入りを長く)で滑らかにし、高域の持ち上げ(`--hf-boost`)を弱めると、シャリつきが減る。
+- コード: `vocode.py … --dynamics --attack-beats 1`
+- 意味(理論): 声の「う」と「あ」は、口の中の共鳴の山(フォルマント)の位置の違いで決まる。ボコーダーは、その形(包絡)を、鋸波などのシンセ音に載せて、機械的に歌わせる。音程は歌声の f0 が決めるので、f0 の揺れが大きいとギザギザに聞こえる。f0 の移動平均を長くし、音符の頭の滑らかな入りを長くして滑らかにし、高域の持ち上げを弱めると、シャリつきが減る。
 - 数値: 音高のずれ 11 → 16 セント(100 セント = 半音)、4kHz 以上 3.6% → 0.8%。音の立ち上がりを 0.5 → 1 拍に
 - 聴きどころ: 長い「う」の音程の安定と、音の頭のなめらかさ
 - 課題: `--smooth` を 7 から 12 にして作り直し、滑らかさと音の頭の鈍さのバランスを聴き比べる
@@ -1203,15 +1201,15 @@
 - 課題: `drop_gain` を 1.0 と 1.4 にして録音し、`wav_stats.py` のピークの違いを比べる
 - 関連: L016, L020
 
-### L022 権利と配布(CC0・NEUTRINO・MIT / CC BY)
-- タグ: #ライセンス #license #CC0 #NEUTRINO規約 #CC-BY #MIT #配布
+### L022 権利と配布(CC0・歌声合成・MIT / CC BY)
+- タグ: #ライセンス #license #CC0 #CC-BY #MIT #配布
 - 日付 / 曲: 2026-10-12 / Dark Kawaii Future Bass(`LICENSE-MIT`、`LICENSE-CC-BY-4.0`)
 - 決めた人: ユーザーの指示(MIT と CC BY 4.0)
 - 選んだ案: コードは MIT、曲の録音(mp3)は CC BY 4.0。声の素材(wav)は配布しない
-- 意味(運用): Sonic Pi の同梱サンプルは CC0(クレジット不要)。NEUTRINO の声は、作った音声を音楽に使えるが、音源・サンプルライブラリとしての利用や、AI・機械学習の学習データ・変換元としての利用は禁止。ボコーダー(DSP)は機械学習を使わないので該当しない。CC BY は他の制限を足せないので、声の注意書きは「第三者の素材の注意」として README に書いた。
+- 意味(運用): Sonic Pi の同梱サンプルは CC0(クレジット不要)。歌声合成の声は、作った音声を音楽に使えても、音源・サンプルライブラリとしての利用や、AI・機械学習の学習データ・変換元としての利用が禁止されることがある。ボコーダー(DSP)は機械学習を使わないので該当しない。CC BY は他の制限を足せないので、声の注意書きは「第三者の素材の注意」として README に書いた。
 - 数値: (なし)
 - 聴きどころ: (なし。運用の項目)
-- 課題: 自分の曲をアップロードする前に、最新の NEUTRINO の `license.pdf` と、公開先の規約を読み直す
+- 課題: 自分の曲をアップロードする前に、使った歌声合成の最新の利用規約と、公開先の規約を読み直す
 - 関連: L017
 
 ### L023 付点で跳ねるキック(ハーフタイムの土台)
@@ -1481,11 +1479,11 @@
 - 課題: `sleep 4 if held_last` をなくして、リバーブの尾が切れる様子を確かめる
 - 関連: L020
 
-### L045 ボーカルチョップ(NEUTRINO → 調声 → ボコーダー → 16分チョップ)
-- タグ: #ボーカルチョップ #vocal-chop #ボコーダー #vocoder #NEUTRINO #調声 #pitch-lock #grid_chop #from #16分 #フォルマント #formant #母音 #vowel #歌声合成 #アルペジオに重ねる
+### L045 ボーカルチョップ(歌声合成 → 調声 → ボコーダー → 16分チョップ)
+- タグ: #ボーカルチョップ #vocal-chop #ボコーダー #vocoder #調声 #pitch-lock #grid_chop #from #16分 #フォルマント #formant #母音 #vowel #歌声合成 #アルペジオに重ねる
 - 日付 / 曲: 2026-10-14 / Dark Future Bass(`live_loop :lead_vox`、ドロップA・B)
 - 決めた人: ユーザーの指示(「アルペジオにボコーダーで作って16分に切った音を重ねて」「ボーカルを少し大きく、リバーブを増やして」「ボーカルのattackをほんの少し遅く」)。歌詞(ら・な・お・い・ま・あ)、音の長さの割り当て、調声の値、切る位置は AI が決めた
-- 選んだ案: アルペジオと同じ音・同じタイミングを NEUTRINO(MERROW)に歌わせる。フレーズA(ドロップAの進行)とフレーズB(ドロップB後半の進行)の2本。歌える音域(MIDI 55〜72)を超える音は1オクターブ下げる。調声(`--preset vocoder`)で `--pitch-lock` を 0.9 → 1.0 に動かし、音高のずれを 59 → 36 セントに縮めた。ボコーダー変換(DSP のみ)で4小節 = 16拍の wav にし、`grid_chop` でアルペジオの6つの位置から 16分(0.25拍)ずつ切って重ねる
+- 選んだ案: アルペジオと同じ音・同じタイミングを歌声合成に歌わせる。フレーズA(ドロップAの進行)とフレーズB(ドロップB後半の進行)の2本。歌える音域(MIDI 55〜72)を超える音は1オクターブ下げる。調声で音高を譜面に寄せる強さを 0.9 → 1.0 に動かし、音高のずれを 59 → 36 セントに縮めた。ボコーダー変換(DSP のみ)で4小節 = 16拍の wav にし、`grid_chop` でアルペジオの6つの位置から 16分(0.25拍)ずつ切って重ねる
 - コード: `vox_pos = [0.25, 0.75, 1.0, 1.5, 2.25, 3.25]` / `vox_from4 = (0..3).flat_map { |b| vox_pos.map { |p| b * 4 + p } }` / `grid_chop vox_a, arp_r, from: vox_from4, amp: 0.7, pan: 0.0, attack: 0.03` / `with_fx :reverb, room: 0.85, mix: 0.5, damp: 0.5`
 - 意味(理論): ボコーダーは、声の音色(フォルマント = 声道の共鳴)を、鋸波のキャリアに写す DSP。母音ごとに共鳴の位置が変わるので、同じ音高でも「あ・い・お」の違いが聞こえる。16分に切ると、母音の頭(子音と母音の立ち上がり)だけが短く鳴り、声が「楽器の粒」になる。アルペジオと同じ音・同じ位置に重ねると、粒が1つに溶けて、きらめきに声の質感が足される。`attack` を標準の 0.008拍から 0.03拍(約 14ms)に遅らせると、頭の硬い子音が少し丸くなる。リバーブを深くすると(`room 0.85`・`mix 0.5`)、短い粒に残響が付いて、空間に滲む
 - 数値: 声の wav はピーク -1.9 dBFS(曲に重ねるときは amp 0.7 に下げた)。アルペジオの位置の RMS は -17〜-19 dBFS、休みの位置は -33 dBFS で、狙った位置に音がある。調声後の 4kHz 以上の比は 5.3%(子音が聞こえる)。通し録音(40)は、ピーク -5.0 dBFS、RMS -23.4 dBFS
@@ -1712,7 +1710,7 @@
 - タグ: #vox #ボーカルチョップ #vocal-chop #フォルマント #formant #grid_vsing #ディストーション #distortion #EQ #eq #リバーブ #reverb #パン #pan #16分 #配置
 - 日付 / 曲: 2026-10-17 / Dark Future Bass x Phonk(`work/current.rb` の `grid_formants` `grid_vsing` `vox_pat` `live_loop :vox`)
 - 決めた人: ユーザーの指示(voxを作り細かく配置、ディストーションを加える、上げる、ampを下げる/上げる、EQで高音を減らし低音を増やす)。音節・音高・配置・数値は AI が決めた
-- 選んだ案: `docs/vocal-helper.rb` の `vsing` を `grid_vsing` に写し、saw を母音のフォルマント(F1 F2 F3)の `bpf` 3つに通して声に聞かせる。音節 `ha ya o a ya ho` ほか、16分の裏(奇数小節 2 5 7 10 13 15 / 偶数小節 1 4 6 9 11 14)に 0.2 拍で散らす。音高は和音の根音から 根音・5度・オクターブ(Eb4 付近)。`distort` 0.85、`lpf` 105、`eq`(low_shelf +0.5 @ 262Hz、high_shelf -0.6 @ 831Hz)、リバーブ。`vox_amp` は 0.4 → 0.8 → 0.5 → 0.2 → 0.12 → 0.16 → 0.2。選ばなかった案: NEUTRINO の歌声をボコーダーにして `grid_chop` で切る方法
+- 選んだ案: `docs/vocal-helper.rb` の `vsing` を `grid_vsing` に写し、saw を母音のフォルマント(F1 F2 F3)の `bpf` 3つに通して声に聞かせる。音節 `ha ya o a ya ho` ほか、16分の裏(奇数小節 2 5 7 10 13 15 / 偶数小節 1 4 6 9 11 14)に 0.2 拍で散らす。音高は和音の根音から 根音・5度・オクターブ(Eb4 付近)。`distort` 0.85、`lpf` 105、`eq`(low_shelf +0.5 @ 262Hz、high_shelf -0.6 @ 831Hz)、リバーブ。`vox_amp` は 0.4 → 0.8 → 0.5 → 0.2 → 0.12 → 0.16 → 0.2。選ばなかった案: 歌声合成の声をボコーダーにして `grid_chop` で切る方法
 - コード: `grid_vsing vox_syl[k], bass_midi[(i / 16) % 4] + 36 + vox_off[k], 0.2, vox_amp * lvl, pan` / `with_fx :distortion, distort: 0.85 …` / `with_fx :eq, low_shelf: 0.5, low_shelf_note: 60, high_shelf: -0.6, high_shelf_note: 80`
 - 意味(理論): 声の母音は、口の形で決まる共鳴(フォルマント)の位置の違い。鋸波を帯域通過フィルタに通すと、母音らしい響きになる。短く散らす16分の配置で、phonk のチョップ感が出る。ディストーションは倍音を増やして荒くする。歪みの強さは入力の `amp` に依存する(`amp` を下げると歪みも弱まる)。EQ の `shelf` は、指定の周波数より上(または下)をまとめて持ち上げ・削る
 - 数値: 録音(16秒)は ピーク -3.4 dBFS・RMS -16.4 dBFS・0.8〜4kHz 1%。最初の `amp` 0.4 では 800〜2500Hz が +0.7dB でほとんど聞こえず、0.8 + `distort` 0.85 では中高域 11% まで増えた。聴感は未確認
@@ -2445,7 +2443,7 @@
 - タグ: #フォルマント #formant #母音 #vowel #ノコギリ波 #sawtooth #倍音 #harmonics #バンドパス #bandpass #レガート #legato #グライド #glide #ポルタメント #portamento #ビブラート #vibrato #フレーズ #phrase #息継ぎ #breath #ユニゾン #unison
 - 日付 / 曲: 2026-12-30 / mid_artcore(仮)(`work/daw/mid_artcore_32_penta.json` の `vox` `piano` `strings` `viola`)
 - 決めた人: C の音源にする・旋律を同様の音に置き換えるのはユーザーが選んだ/指示。32小節の旋律の音・フレーズ・値は AI が書いた(ユーザーは未確認)
-- 選んだ案: C の合成音+母音。選ばなかった案との違い: A は Sonic Pi の vowel FX、B は弦の録音を加工、D は NEUTRINO、E は加工せずつなぐだけ
+- 選んだ案: C の合成音+母音。選ばなかった案との違い: A は Sonic Pi の vowel FX、B は弦の録音を加工、D は歌声合成、E は加工せずつなぐだけ
 - コード: `voice: formant_saw_a, glide: 0.2, vibrato: 0.3, vibrato_delay: 0.5`。音源はノコギリ波に 800・1150・2900 Hz のバンドパス
 - 意味(理論): 母音は、強く響く帯(フォルマント)の位置で聞き分けられる。倍音の多いノコギリ波は、その帯を通す成分が多いので母音らしさが出やすい。音をつなぎ、次の音へ滑らせ、遅れてビブラートをかけるのは歌の特徴。4小節ごとの隙間が息継ぎになる
 - 数値: 旋律 175 → 72音。長さ 0.5〜4拍、音域 a4〜d6。1.5拍以上の音56のうち55が和音の音。`amp` 12(音量は未測定)

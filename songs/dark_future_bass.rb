@@ -1,13 +1,9 @@
 # Dark Future Bass(完成版 v1)/ 68小節 ≒ 125.5秒 / BPM130・F ナチュラルマイナー / スタイル②(AI がコードを書き、ユーザーが聴いて方向を決めた)
 #
 # ■ 声(ボーカルチョップ)の素材について
-#   声の wav(NEUTRINO で作った歌声をボコーダーにかけたもの)は、NEUTRINO の利用許諾により配布しない。このファイルは、下のパスに wav があるときだけ声が鳴る。
-#   作り直すには(NEUTRINO を ~/NEUTRINO に置き、このリポジトリの scripts/ で。譜面の JSON は下に書いておく):
-#     1) work/vocals/01_arp_a.json と 01_arp_b.json を作る(中身は下)
-#     2) uv run scripts/neutrino_sing.py work/vocals/01_arp_a.json   (b も同じ)
-#     3) uv run scripts/neutrino_tune.py work/vocals/01_arp_a_v1 --preset vocoder --pitch-lock 1.0   (b も同じ)
-#     4) uv run scripts/vocode.py work/vocals/01_arp_a_tuned_v2.wav work/vocals/01_arp_a_tuned_v2.f0 --bpm 130 --beats 16   (b も同じ)
-#        → work/vocals/01_arp_a_tuned_voc_v2.wav と 01_arp_b_tuned_voc_v2.wav ができる(下の vox_a・vox_b が指すファイル。パスは自分の環境に直す)
+#   声の wav(歌声合成の声をボコーダーにかけたもの)は配布しない。このファイルは、下のパスに wav があるときだけ声が鳴る。
+#   下の JSON は、声が歌っている音の記録。歌声を作り直すときは docs/chisa.md を使う(ボコーダーはこのリポジトリに含まれない)。
+#   パスは自分の環境に直す。
 #   01_arp_a.json = {"bpm": 130, "notes": [["", "", 0.25], ["ら", "F4", 0.5], ["な", "Ab4", 0.25], ["お", "C5", 0.5], ["い", "Eb4", 0.75], ["ら", "C5", 1.0], ["な", "Ab4", 0.75], ["", "", 0.25], ["ま", "F4", 0.5], ["な", "Ab4", 0.25], ["あ", "C5", 0.5], ["い", "Db4", 0.75], ["ら", "C5", 1.0], ["お", "Ab4", 0.75], ["", "", 0.25], ["ら", "G4", 0.5], ["な", "Ab4", 0.25], ["お", "C5", 0.5], ["い", "Eb4", 0.75], ["ま", "C5", 1.0], ["あ", "Ab4", 0.75], ["", "", 0.25], ["な", "F4", 0.5], ["ら", "Bb4", 0.25], ["あ", "D4", 0.5], ["お", "F4", 0.75], ["い", "D4", 1.0], ["ら", "Bb4", 0.75]]}
 #   01_arp_b.json = {"bpm": 130, "notes": [["", "", 0.25], ["ら", "F4", 0.5], ["な", "Ab4", 0.25], ["お", "C5", 0.5], ["い", "Eb4", 0.75], ["ら", "C5", 1.0], ["な", "Ab4", 0.75], ["", "", 0.25], ["ま", "F4", 0.5], ["な", "Ab4", 0.25], ["あ", "Bb4", 0.5], ["い", "Db4", 0.75], ["ら", "Bb4", 1.0], ["お", "Ab4", 0.75], ["", "", 0.25], ["ら", "F4", 0.5], ["な", "Ab4", 0.25], ["お", "C5", 0.5], ["い", "Db4", 0.75], ["ま", "C5", 1.0], ["あ", "Ab4", 0.75], ["", "", 0.25], ["な", "G4", 0.5], ["ら", "Bb4", 0.25], ["あ", "D4", 0.5], ["お", "Eb4", 0.75], ["い", "D4", 1.0], ["ら", "Bb4", 0.75]]}
 #
@@ -602,7 +598,7 @@ define :grid_song_dropA do
     end
   end
   # --- ボコーダーの声の16分チョップ(アルペジオに重ねる)---
-  # 声は NEUTRINO で歌わせ(work/vocals/01_arp_*.json)、調声して、ボコーダーにかけたもの(vocode.py。DSP のみ)。アルペジオと同じ音を、同じタイミングで歌っている。
+  # 声は歌声合成で歌わせ(work/vocals/01_arp_*.json)、調声して、ボコーダー(DSP のみ)にかけたもの。アルペジオと同じ音を、同じタイミングで歌っている。
   # 元の wav は 4小節 = 16拍(BPM130 で 7.385秒)。アルペジオの6つの位置で、各音の頭から 16分(0.25拍)ずつ切って鳴らす
   vox_a = grid_clip "/Users/nagutabby/sonicpi-live-agent/work/vocals/01_arp_a_tuned_voc_v2.wav", 16   # Fm7 → Dbmaj7 → Abmaj7 → Bb(ドロップAの進行)
   vox_b = grid_clip "/Users/nagutabby/sonicpi-live-agent/work/vocals/01_arp_b_tuned_voc_v2.wav", 16   # Fm7 → Bbm7 → Dbmaj7 → Ebmaj7(ドロップB 後半の進行)
@@ -1077,7 +1073,7 @@ define :grid_song_dropB do
     end
   end
   # --- ボコーダーの声の16分チョップ(アルペジオに重ねる)---
-  # 声は NEUTRINO で歌わせ(work/vocals/01_arp_*.json)、調声して、ボコーダーにかけたもの(vocode.py。DSP のみ)。アルペジオと同じ音を、同じタイミングで歌っている。
+  # 声は歌声合成で歌わせ(work/vocals/01_arp_*.json)、調声して、ボコーダー(DSP のみ)にかけたもの。アルペジオと同じ音を、同じタイミングで歌っている。
   # 元の wav は 4小節 = 16拍(BPM130 で 7.385秒)。アルペジオの6つの位置で、各音の頭から 16分(0.25拍)ずつ切って鳴らす
   vox_a = grid_clip "/Users/nagutabby/sonicpi-live-agent/work/vocals/01_arp_a_tuned_voc_v2.wav", 16   # Fm7 → Dbmaj7 → Abmaj7 → Bb(ドロップAの進行)
   vox_b = grid_clip "/Users/nagutabby/sonicpi-live-agent/work/vocals/01_arp_b_tuned_voc_v2.wav", 16   # Fm7 → Bbm7 → Dbmaj7 → Ebmaj7(ドロップB 後半の進行)

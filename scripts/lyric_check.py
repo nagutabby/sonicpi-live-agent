@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""歌詞つきフレーズ JSON(neutrino_sing.py の入力)を検査する。
+"""歌詞つきフレーズ JSON(chisa.py build の入力)を検査する。
 
   lyric_check.py <phrase.json> [<phrase2.json> …]
 
-誤り(終了コード 2): NEUTRINO に渡すと失敗する、または歌詞が崩れるもの。
-  - 1 音符に 2 モーラ以上(NEUTRINO は 1 音符 = 1 かな。「きょ」のような拗音は 1 モーラ)
-  - かな以外の文字 / 使えない長さ / 小節をまたぐ音符 / 合計が 4 拍の倍数でない / tie の音名違い
-警告(終了コード 1): 歌い方が平坦・不自然になりやすいもの。
+誤り(終了コード 2): ファイルが作れない、または歌詞が崩れるもの。
+  - 日本語(知声): 1 音符に 2 モーラ以上(母音脱落の「です’」は除く。「きょ」のような拗音は 1 モーラ)/ かな以外の文字 / 半角の '
+  - 英語(Chis-A): 英字以外の文字 / 1 音符に 2 語以上 / 前の音がないのに「-」で始まる
+  - 合計が 4 拍の倍数でない / 表情の指定の誤り
+警告(終了コード 1): 不自然になりやすいもの。
   - 「は」「へ」「を」(助詞なら わ・え・お と発音どおりに書く)
-  - フレーズ中の細かい休符(0.5 拍以下)/ ブレスも休符もなく長く続くフレーズ(既定 16 拍超)
-  - 16 分音符(0.25 拍)の連続が長い(4 つ超)
-参考(終了コードには影響しない): 長い音符(2 拍以上)の母音。
+  - 声の推奨音域・推奨テンポの外(知声 G3〜D5・80〜145 / Chis-A F3〜D5・70〜145)
+  - フレーズ中の細かい休符(0.5 拍以下)/ ブレスも休符もなく長く続くフレーズ(16 拍超)
+  - 16 分音符の連続が長い(4 つ超)/ 1 音だけの母音脱落 / ビブラートが始まる前に音が終わる
+参考(終了コードには影響しない): 長い音符(2 拍以上)の母音、多くの音符に同じ表情、英語で音節が複数ありそうな語。
 """
 
 from __future__ import annotations
@@ -21,88 +23,112 @@ import re
 import sys
 from pathlib import Path
 
-from neutrino_sing import TYPES, parse_pitch, split_note
+from chisa import EXPRESSIONS, VOICES, Note, curves, load_phrase, parse_pitch, pitch_name, voice_of
 
 MAX_PHRASE_BEATS = 16.0
+ENGLISH = re.compile(r"-?'?[A-Za-z]+(?:'[A-Za-z]*)*[,.!?]?/?")
 SMALL = "ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ"
-MORA = re.compile(rf"^(?:[ぁ-ゖァ-ヺ](?![{SMALL}])|[ぁ-ゖァ-ヺ][{SMALL}]|っ|ッ|ん|ン|ー)'?$")
+MORA = re.compile(rf"[ぁ-ゖァ-ヺ](?![{SMALL}])|[ぁ-ゖァ-ヺ][{SMALL}]|ー")
 PARTICLES = {"は": "わ", "へ": "え", "を": "お"}
 VOWEL_ROWS = {"あ": "あかさたなはまやらわがざだばぱ", "い": "いきしちにひみりぎじびぴ", "う": "うくすつぬふむゆるぐずぶぷ",
               "え": "えけせてねへめれげぜでべぺ", "お": "おこそとのほもよろをごぞどぼぽ"}
 
 
 def vowel_of(ch: str) -> str:
-    for v, row in VOWEL_ROWS.items():
-        if ch in row:
-            return v
-    return ""
+    return next((v for v, row in VOWEL_ROWS.items() if ch in row), "")
+
+
+def moras(lyric: str) -> list[str] | None:
+    """歌詞をモーラに分ける。かな以外が混じれば None。"""
+    found = MORA.findall(lyric)
+    return found if "".join(found) == lyric else None
+
+
+def syllables(word: str) -> int:
+    """英単語の音節数の見当(母音字のまとまり。語末の黙字の e は数えない)。正確ではない。"""
+    w = re.sub(r"[^a-z]", "", word.lower())
+    n = len(re.findall(r"[aeiouy]+", w))
+    if w.endswith("e") and not w.endswith(("le", "ee")):
+        n -= 1
+    return max(1, n)
+
+
+def check_english(note: Note, prev: Note | None, where: str, errors: list[str], infos: list[str]) -> None:
+    lyric = note.lyric
+    if " " in lyric.strip():
+        errors.append(f"{where}: {lyric!r} は 1 音符に 2 語以上。1 音節を 1 音符にする")
+    elif not ENGLISH.fullmatch(lyric):
+        errors.append(f"{where}: Chis-A の歌詞は英字で書く: {lyric!r}(日本語は知声で歌わせる)")
+    elif lyric.startswith("-") and (prev is None or prev.midi is None):
+        errors.append(f"{where}: 「{lyric}」は単語の続きの印「-」で始まるが、直前に音符がない")
+    elif not lyric.startswith("-") and (n := syllables(lyric)) > 1:
+        infos.append(f"{where}: 「{lyric}」は {n} 音節かもしれない。分けるなら 2 つ目以降を「-」で始める(例: li / -ke)")
+
+
+def check_lyric(note: Note, where: str, errors: list[str], warns: list[str]) -> None:
+    lyric = note.lyric
+    if "'" in lyric:
+        errors.append(f"{where}: 母音脱落は全角の ’ を使う(例: です’)")
+        return
+    devoice = lyric.endswith("’")
+    parts = moras(lyric.removesuffix("’"))
+    if not parts or (len(parts) > 1 and not devoice):
+        errors.append(f"{where}: 歌詞 {lyric!r} は 1 音符 1 モーラ(かな。拗音は 1 モーラ、っ・ん・ー)にする")
+    elif devoice and len(parts) == 1:
+        warns.append(f"{where}: 「{lyric}」は母音が 1 つだけなので脱落しない。前のかなと同じ音符にする(例: です’)")
+    if lyric in PARTICLES:
+        warns.append(f"{where}: 「{lyric}」は助詞なら「{PARTICLES[lyric]}」と発音どおりに書く")
 
 
 def check(spec: dict) -> tuple[list[str], list[str], list[str]]:
     errors: list[str] = []
     warns: list[str] = []
     infos: list[str] = []
-    if not isinstance(spec.get("bpm"), (int, float)) or not spec["bpm"] > 0:
-        errors.append("bpm が数値ではありません")
-    filled, bar, tie_next = 0.0, 1, ""
-    phrase_start, phrase_beats, pos = None, 0.0, 0.0
-    small_run = 0
-    notes = spec.get("notes", [])
-    for i, raw in enumerate(notes):
-        where = f"{i + 1}番目(小節{bar})"
-        try:
-            lyric, pitch, beats, flags = split_note(raw)
-        except (ValueError, IndexError, TypeError) as e:
-            errors.append(f"{where}: {e}")
+    try:
+        bpm, notes, _ = load_phrase(spec)
+        curves(bpm, notes)
+        key = voice_of(spec)
+    except (ValueError, TypeError) as e:
+        return [str(e)], warns, infos
+    voice = VOICES[key]
+    low, high = voice["tempo"]
+    if not low <= bpm <= high:
+        warns.append(f"テンポ {bpm:g} は {voice['name']} の推奨({low}〜{high})の外")
+    phrase_beats, run16 = 0.0, 0
+    for i, note in enumerate(notes):
+        where = f"{i + 1}番目(小節{int(note.start // 4) + 1})"
+        if note.midi is None:
+            inside = phrase_beats and i + 1 < len(notes) and notes[i + 1].midi is not None
+            if inside and note.beats <= 0.5:
+                warns.append(f"{where}: フレーズ中の細かい休符({note.beats:g} 拍)。ブレス音が入ることがある(聴いて確かめる)")
+            if note.beats >= 1:
+                phrase_beats = 0.0
+            run16 = 0
             continue
-        if beats not in TYPES:
-            errors.append(f"{where}: 対応していない長さ {beats} 拍(使える値: {sorted(TYPES)})")
-        if filled + beats > 4.0 + 1e-9:
-            errors.append(f"{where}: 小節をまたぎます({filled:g}+{beats:g} 拍)。tie で繋ぐ")
-        if pitch:
-            try:
-                parse_pitch(pitch)
-            except ValueError as e:
-                errors.append(f"{where}: {e}")
-            if tie_next and pitch != tie_next:
-                errors.append(f"{where}: tie の次は同じ音名にする({tie_next} → {pitch})")
-            if lyric and not tie_next:
-                if not MORA.match(lyric):
-                    errors.append(f"{where}: 歌詞 {lyric!r} は 1 音符 1 モーラ(かな 1 字、拗音は 1 モーラ、っ・ん・ー)にする")
-                if lyric in PARTICLES:
-                    warns.append(f"{where}: 「{lyric}」は助詞なら「{PARTICLES[lyric]}」と発音どおりに書く")
-                if beats >= 2 and (v := vowel_of(lyric[0])):
-                    infos.append(f"{where}: 長い音符({beats:g} 拍)の母音は「{v}」。伸ばした先が聴きやすいかを聴いて確かめる")
-            elif not lyric and not tie_next:
-                errors.append(f"{where}: 音符に歌詞がありません(休符にするなら音名を空に)")
-            if lyric == "ー" and i == 0:
-                errors.append(f"{where}: 先頭に「ー」は置けません(伸ばす母音がない)")
-        tie_next = pitch if "tie" in flags and pitch else ""
-        # フレーズ(ブレスか休符で囲まれた区間)の長さ
-        if pitch:
-            if phrase_start is None:
-                phrase_start, phrase_beats = pos, 0.0
-            phrase_beats += beats
-            small_run = small_run + 1 if beats == 0.25 else 0
-            if small_run == 5:
-                warns.append(f"{where}: 16 分音符が 5 つ以上続きます(歌詞が詰まって聞こえやすい)")
+        if key == "chisei":
+            check_lyric(note, where, errors, warns)
         else:
-            if phrase_start is not None and 0 < beats <= 0.5 and i + 1 < len(notes) and notes[i + 1][1]:
-                warns.append(f"{where}: フレーズ中の細かい休符({beats:g} 拍)。NEUTRINO は情報が減って平坦になりやすい(休符を音符に繋ぐ)")
-            small_run = 0
-        if (not pitch and beats >= 1) or "br" in flags or i == len(notes) - 1:
-            if phrase_start is not None and phrase_beats > MAX_PHRASE_BEATS:
-                warns.append(f"{where}: ブレスも休符もなく {phrase_beats:g} 拍続くフレーズ(息継ぎの位置に br か休符を)")
-            if not pitch and beats >= 1 or "br" in flags:
-                phrase_start = None
-        pos += beats
-        filled += beats
-        if abs(filled - 4.0) < 1e-9:
-            filled, bar = 0.0, bar + 1
-    if filled > 1e-9:
-        errors.append(f"最後の小節が 4 拍になっていません(あと {4.0 - filled:g} 拍)")
-    if tie_next:
-        errors.append("最後の音符に tie が付いています(次の音符がない)")
+            check_english(note, notes[i - 1] if i else None, where, errors, infos)
+        low, high = voice["range"]
+        if not parse_pitch(low) <= note.midi <= parse_pitch(high):
+            warns.append(f"{where}: {pitch_name(note.midi)} は {voice['name']} の推奨音域({low}〜{high})の外")
+        if key == "chisei" and note.beats >= 2 and (v := vowel_of(note.lyric[0])):
+            infos.append(f"{where}: 長い音符({note.beats:g} 拍)の母音は「{v}」。伸ばした先が聴きやすいかを聴いて確かめる")
+        if (vib := note.opts.get("vib")) and vib["delay"] >= note.beats * 60000 / bpm:
+            warns.append(f"{where}: ビブラートの delay {vib['delay']:g}ms が音の長さ以上で、かからない")
+        run16 = run16 + 1 if note.beats == 0.25 else 0
+        if run16 == 5:
+            warns.append(f"{where}: 16 分音符が 5 つ以上続く(歌詞が詰まって聞こえやすい)")
+        phrase_beats += note.beats
+        if note.opts.get("breath") or i == len(notes) - 1 or (notes[i + 1].midi is None and notes[i + 1].beats >= 1):
+            if phrase_beats > MAX_PHRASE_BEATS:
+                warns.append(f"{where}: 息継ぎなしで {phrase_beats:g} 拍続く(breath か 1 拍以上の休符を)")
+            phrase_beats = 0.0
+    sung = [n for n in notes if n.midi is not None]
+    for key in EXPRESSIONS:
+        used = sum(1 for n in sung if n.opts.get(key))
+        if len(sung) >= 4 and used > len(sung) / 2:
+            infos.append(f"{key} が {used}/{len(sung)} 音符に付いている(聴かせたい音に絞ると単調になりにくい)")
     return errors, warns, infos
 
 
