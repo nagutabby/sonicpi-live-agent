@@ -76,3 +76,94 @@ test('エフェクトの種類を変えるとパラメータも初期値にな�
   expect((await daw.track('verb')).voice.name).toEqual('echo');
   expect((await daw.track('verb')).voice.params).toHaveProperty('phase');
 });
+
+async function open_noise(daw: Daw, track: any = melody()) {
+  await daw.open(project([track]), { only: C, track: track.id });
+  await daw.page.getByTitle('音色を選ぶ').click();
+  await daw.page.locator('.spop input').fill('noise_eq');
+  await daw.page.locator('.spop .srow').first().click();
+}
+const field = (daw: Daw, label: string) => daw.page.getByLabel(label, { exact: true });
+
+/** ノイズから音を作る音色。選んだだけで鳴るように、倍音 3 本の帯域が入る。
+ * 決定: ユーザー(ホワイトノイズを EQ で削って音源を作れるようにする)。既定の帯域は未確認
+ */
+test('音色にnoise_eqを選ぶと帯域が入り明るさが全開になる', async ({ daw }) => {
+  await open_noise(daw);
+  const v = (await daw.track('mel')).voice;
+  expect(v.bands.map((b: any) => b.freq)).toEqual([1, 2, 3]);
+  expect(v.cutoff).toEqual(130);
+});
+
+/** ドラムは、高い帯域だけを残した短い音(ハット)から始める。
+ * 決定: 未確認
+ */
+test('ドラムでnoise_eqを選ぶとハイパスと長さが入る', async ({ daw }) => {
+  await open_noise(daw, drum());
+  const v = (await daw.track('kick')).voice;
+  expect([v.bands, v.eq[0].type, v.decay]).toEqual([[], 'highpass', 0.08]);
+});
+
+/** Q は帯域の狭さ。大きいほど音程がはっきりする。
+ * 決定: ユーザー(EQ で音を作る)
+ */
+test('帯域のQを変えると音色に反映される', async ({ daw }) => {
+  await open_noise(daw);
+  await field(daw, '帯域1 Q').fill('80');
+  await field(daw, '帯域1 Q').blur();
+  expect((await daw.track('mel')).voice.bands[0].q).toEqual(80);
+});
+
+/** サーバーと同じ範囲に収めて、画面の値と鳴る値を揃える。
+ * 決定: 未確認
+ */
+test('範囲を超える数値は上限になる', async ({ daw }) => {
+  await open_noise(daw);
+  await field(daw, '帯域1 Q').fill('999');
+  await field(daw, '帯域1 Q').blur();
+  expect((await daw.track('mel')).voice.bands[0].q).toEqual(200);
+});
+
+/** 倍音を足して音色を変える。
+ * 決定: ユーザー(EQ で音を作る)
+ */
+test('帯域を足せる', async ({ daw }) => {
+  await open_noise(daw);
+  await daw.page.getByRole('button', { name: '＋ 帯域' }).click();
+  expect((await daw.track('mel')).voice.bands.length).toEqual(4);
+});
+
+/** 帯域をすべて消すと、ノイズそのものになる。
+ * 決定: ユーザー(EQ で音を作る)
+ */
+test('帯域を削除できる', async ({ daw }) => {
+  await open_noise(daw);
+  await daw.page.getByTitle('帯域2を削除').click();
+  expect((await daw.track('mel')).voice.bands.map((b: any) => b.freq)).toEqual([1, 3]);
+});
+
+/** 抽出したあとの音を、まとめて整える。
+ * 決定: ユーザー(EQ で音を作る)
+ */
+test('仕上げのEQを足せる', async ({ daw }) => {
+  await open_noise(daw);
+  await daw.page.getByRole('button', { name: '＋ EQ' }).click();
+  expect((await daw.track('mel')).voice.eq).toEqual([{ type: 'peak', freq: 1000, q: 1, gain: 6 }]);
+});
+
+/** ローパス・ハイパスなどを選ぶ。
+ * 決定: ユーザー(EQ で音を作る)
+ */
+test('EQの種類を選べる', async ({ daw }) => {
+  await open_noise(daw, drum());
+  await field(daw, 'EQ1 種類').selectOption('lowpass');
+  expect((await daw.track('kick')).voice.eq[0].type).toEqual('lowpass');
+});
+
+/** ノイズの音色を持たないシンセには、EQ の欄を出さない。
+ * 決定: 未確認
+ */
+test('ほかの音色ではEQの欄が出ない', async ({ daw }) => {
+  await open_mel(daw);
+  expect(await daw.page.locator('.noise').count()).toEqual(0);
+});

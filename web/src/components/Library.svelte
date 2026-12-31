@@ -28,7 +28,7 @@
     try { await app.api('/api/preset/delete', { id: pr.id }); await app.loadPresets(); app.say('プリセットを削除しました'); } catch (e: any) { app.say(e.message, 1); }
   }
   const edit = (st: Stem | null) => openLayer('ov', StemEditor, { app, st });
-  const engine = (st: Stem) => st.kind === 'fx' ? 'fx' : st.kind === 'drum' ? 'sample' : 'synth';
+  const engine = (st: Stem) => st.kind === 'fx' ? 'fx' : st.voice.name === 'noise_eq' ? 'noise' : st.kind === 'drum' ? 'sample' : 'synth';
 </script>
 
 <div class="settings">

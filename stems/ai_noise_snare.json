@@ -1,0 +1,32 @@
+{
+  "name": "ノイズ スネア",
+  "kind": "drum",
+  "voice": {
+    "name": "noise_eq",
+    "amp": 1.0,
+    "pan": 0,
+    "bands": [
+      {
+        "freq": 200,
+        "q": 6,
+        "gain": 0
+      },
+      {
+        "freq": 3500,
+        "q": 0.7,
+        "gain": -3
+      }
+    ],
+    "eq": [
+      {
+        "type": "highpass",
+        "freq": 120,
+        "q": 0.7,
+        "gain": 0
+      }
+    ],
+    "decay": 0.18
+  },
+  "description": "胴(200Hz)と響き線(3.5kHz)の 2 帯域で作るスネア",
+  "source": "ai"
+}

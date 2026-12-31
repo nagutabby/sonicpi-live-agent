@@ -2,10 +2,12 @@
   // stem 編集画面: 名前・説明・種類・音色をフォームで直す。右の「コード(JSON)」は stem の定義そのもの
   import { untrack } from 'svelte';
   import type { App } from '../../lib/app.svelte';
+  import { isNoise, withSound } from '../../lib/noise';
   import { deleteStem } from '../../lib/stems';
   import type { Kind, Stem, Voice } from '../../lib/types';
   import { fxVoice } from '../../lib/widgets';
   import FxFields from './FxFields.svelte';
+  import NoiseFields from './NoiseFields.svelte';
   import SoundButton from './SoundButton.svelte';
   let { app, st, close }: { app: App; st: Stem | null; close: () => void } = $props();
   const s = untrack(() => app.s);
@@ -21,7 +23,7 @@
   let json = $state('');
   const sync = () => { json = JSON.stringify(clean(), null, 2); };
   untrack(sync);
-  const audition = (name?: string) => app.audio.audition({ kind: e.kind, voice: { pan: 0, cutoff: 100, env: 'stab', ...e.voice, ...(name ? { name } : {}) } });
+  const audition = (name?: string) => app.audio.audition({ kind: e.kind, voice: withSound(s.cat, { pan: 0, cutoff: 100, env: 'stab', ...e.voice }, name ?? e.voice.name, e.kind === 'drum') });
 
   function setKind(kind: Kind) {
     const was = e.kind; e.kind = kind;
@@ -29,7 +31,10 @@
     else {
       let voice: Voice = e.voice;
       if (was === 'fx') voice = { name: kind === 'drum' ? 'bd_haus' : 'prophet' };
-      else if ((kind === 'drum') !== (was === 'drum')) voice.name = kind === 'drum' ? 'bd_haus' : 'prophet';
+      else if ((kind === 'drum') !== (was === 'drum')) {   // 帯域の意味(倍率と Hz)が変わるので、noise_eq の指定も捨てる
+        voice.name = kind === 'drum' ? 'bd_haus' : 'prophet';
+        delete voice.bands; delete voice.eq; delete voice.decay;
+      }
       e.voice = { amp: 1, pan: 0, cutoff: 100, env: 'stab', ...voice };
     }
     sync();
@@ -64,7 +69,8 @@
       {#if e.kind === 'fx'}
         <FxFields {app} v={e.voice} onchange={sync} onname={v => { e.voice = v; sync(); }} />
       {:else}
-        <label>音色<SoundButton {app} kind={e.kind} value={e.voice.name} onpick={n => { e.voice.name = n; sync(); }} preview={audition} /></label>
+        <label>音色<SoundButton {app} kind={e.kind} value={e.voice.name} onpick={n => { e.voice = withSound(s.cat, e.voice, n, e.kind === 'drum'); sync(); }} preview={audition} /></label>
+        {#if isNoise(e.voice)}<NoiseFields {app} v={e.voice} drum={e.kind === 'drum'} onchange={sync} />{/if}
         {@render slider('音量 amp', 'amp', 0, 32, .05)}
         {@render slider('定位 pan', 'pan', -1, 1, .1)}
         {#if e.kind !== 'drum'}

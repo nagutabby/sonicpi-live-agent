@@ -302,47 +302,6 @@ def test_voice_attack_release_override_env():
     assert "attack" not in g.validate(tr({"name": "saw", "env": "stab"}))["tracks"][0]["voice"]   # 省略すると env の値
 
 
-def test_sample_voice_skip_starts_mid_sample():
-    pr = {"name": "p", "bpm": 130, "bars": 1, "key": {"root": "c", "scale": "minor"}, "prog": [None],
-          "tracks": [{"name": "V", "kind": "melody", "voice": {"name": "work/samples/violin_section", "skip": 1.2},
-                      "notes": [[0, "c4", 1, 60]]}]}
-    try:
-        v = g.validate(pr)["tracks"][0]["voice"]
-    except ValueError:
-        return   # wav が置いていない環境では楽器として読めない
-    assert v["skip"] == 1.2
-    assert "start: 1.2 / (sample_duration(f) * 60.0 / current_bpm)" in g.generate(pr)
-    pr["tracks"][0]["voice"]["skip"] = 99
-    assert g.validate(pr)["tracks"][0]["voice"]["skip"] == 8
-
-
-def test_sample_voice_glide_slides_rate():
-    pr = {"name": "p", "bpm": 130, "bars": 1, "key": {"root": "c", "scale": "minor"}, "prog": [None],
-          "tracks": [{"name": "V", "kind": "melody", "voice": {"name": "work/samples/violin_section", "glide": 0.25},
-                      "notes": [[0, "a4", 1, 60], [1, "bb4", 1, 60]]}]}
-    try:
-        v = g.validate(pr)["tracks"][0]["voice"]
-    except ValueError:
-        return   # wav が置いていない環境では楽器として読めない
-    assert v["glide"] == 0.25
-    code = g.generate(pr)
-    assert "rate_slide: g" in code and "control s, rate: 2**((note(n) + bd - m) / 12.0)" in code
-    assert "[0, :a4, 1, 60, 1, 0.75, 0.25]" in code   # 次の音(bb4)が続くので、最後の 0.25 拍で +1 半音滑る
-
-
-def test_sample_voice_vibrato_modulates_rate():
-    pr = {"name": "p", "bpm": 125, "bars": 1, "key": {"root": "c", "scale": "minor"}, "prog": [None],
-          "tracks": [{"name": "V", "kind": "melody", "voice": {"name": "work/samples/violin_section", "vibrato": 0.3, "vibrato_rate": 99},
-                      "notes": [[0, "a4", 2, 60]]}]}
-    try:
-        v = g.validate(pr)["tracks"][0]["voice"]
-    except ValueError:
-        return   # wav が置いていない環境では楽器として読めない
-    assert v["vibrato"] == 0.3 and v["vibrato_rate"] == 12 and v["vibrato_delay"] == 0.25   # 範囲外は直す / 省略は既定
-    code = g.generate(pr)
-    assert "Math.sin(2 * Math::PI * 12 * k * 60.0 / current_bpm)" in code and "control s, rate:" in code
-
-
 def test_採掘の棚は曲と一緒に残る():
     p = g.validate({"bars": 4, "shelf": [{"name": "A", "from": 3, "bars": 2, "notes": [[0, "C5", 1], [7.5, "eb5", 4]]}]})
     assert p["shelf"] == [{"name": "A", "from": 3, "bars": 2, "notes": [[0, "c5", 1, 60], [7.5, "eb5", 0.5, 60]]}]

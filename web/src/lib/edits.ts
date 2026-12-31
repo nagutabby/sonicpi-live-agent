@@ -7,7 +7,7 @@ import type { Block, Preset, Project, Stem, Track } from './types';
 export function trackFromStem(app: App, st: Stem): Track {   // stem(音色の雛形)から、空のトラックを作る
   const S = app.s, id = st.kind + (app.h.counter++);
   let name = st.name; for (let k = 2; S.P.tracks.some(t => t.name === name); k++) name = st.name + ' ' + k;
-  const t: Track = { id, name, kind: st.kind, mute: false, solo: false, voice: st.kind === 'fx' ? JSON.parse(JSON.stringify(st.voice)) : { pan: 0, cutoff: 100, env: 'stab', ...st.voice } };
+  const t: Track = { id, name, kind: st.kind, mute: false, solo: false, voice: JSON.parse(JSON.stringify(st.kind === 'fx' ? st.voice : { pan: 0, cutoff: 100, env: 'stab', ...st.voice })) };
   if (st.kind === 'fx') { t.targets = []; if (st.voice.name === 'sidechain') t.steps = '.'.repeat(app.totalCells()); }
   else if (st.kind === 'drum') t.hits = []; else t.notes = [];
   return t;

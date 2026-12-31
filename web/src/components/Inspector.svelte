@@ -2,10 +2,12 @@
   // 選んだトラックの音色・音量・パン・エフェクトの設定
   import type { App } from '../lib/app.svelte';
   import { dbText } from '../lib/music';
+  import { isNoise, withSound } from '../lib/noise';
   import type { Track, Voice } from '../lib/types';
   import AmpFader from './parts/AmpFader.svelte';
   import ColorInput from './parts/ColorInput.svelte';
   import FxFields from './parts/FxFields.svelte';
+  import NoiseFields from './parts/NoiseFields.svelte';
   import SoundButton from './parts/SoundButton.svelte';
   let { app, t }: { app: App; t: Track } = $props();
 
@@ -33,7 +35,7 @@
     </div>
     <small class="hint">エフェクトの効果は、▶ で曲を鳴らして確認します(音色の試聴では鳴りません)。</small>
   {:else}
-    <label>音色<SoundButton {app} kind={t.kind} value={t.voice.name} onpick={n => { t.voice.name = n; app.dirty(); }} preview={n => app.audio.audition({ kind: t.kind, voice: { ...t.voice, name: n } })} /></label>
+    <label>音色<SoundButton {app} kind={t.kind} value={t.voice.name} onpick={n => { t.voice = withSound(app.s.cat, t.voice, n, t.kind === 'drum'); app.dirty(); }} preview={n => app.audio.audition({ kind: t.kind, voice: withSound(app.s.cat, t.voice, n, t.kind === 'drum') })} /></label>
     <label>音量<AmpFader {app} {t} /><span>{dbText(t.voice.amp ?? 1)}</span></label>
     {@render slider('定位 pan', 'pan', -1, 1, .1)}
     {#if t.kind !== 'drum'}
@@ -41,6 +43,10 @@
       <label>音の形<select value={t.voice.env} onchange={ev => { t.voice.env = ev.currentTarget.value; app.dirty(); }}>
         <option value="pluck">pluck(短く)</option><option value="stab">stab(ふつう)</option><option value="pad">pad(ゆっくり)</option><option value="swell">swell(膨らむ)</option>
       </select></label>
+    {/if}
+    {#if isNoise(t.voice)}
+      <NoiseFields {app} v={t.voice} drum={t.kind === 'drum'} onchange={app.dirty} />
+      <button onclick={() => app.audio.audition(t)}>♪ 試聴</button>
     {/if}
   {/if}
 </div>

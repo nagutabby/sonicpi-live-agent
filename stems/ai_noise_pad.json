@@ -1,0 +1,26 @@
+{
+  "name": "ノイズ 風のパッド",
+  "kind": "chord",
+  "voice": {
+    "name": "noise_eq",
+    "amp": 0.6,
+    "pan": 0,
+    "cutoff": 130,
+    "env": "pad",
+    "bands": [
+      {
+        "freq": 1,
+        "q": 20,
+        "gain": 0
+      },
+      {
+        "freq": 2,
+        "q": 20,
+        "gain": -9
+      }
+    ],
+    "eq": []
+  },
+  "description": "少し広い帯域(Q 20)の、風のような和音",
+  "source": "ai"
+}

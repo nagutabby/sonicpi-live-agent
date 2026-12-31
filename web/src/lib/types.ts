@@ -3,6 +3,10 @@ export type Kind = 'drum' | 'bass' | 'chord' | 'melody' | 'fx';
 export type Note = [beat: number, pitch: string, length: number, velocity: number, bend?: number];
 export type Hit = [beat: number, velocity: number, length: number];
 export type Chord = [root: string, type: string];
+/** noise_eq の抽出する帯域(並列)。freq は音程つきなら倍率、ドラムなら Hz。gain は dB */
+export interface NoiseBand { freq: number; q: number; gain: number }
+/** noise_eq の仕上げの EQ(直列)。freq は Hz */
+export interface NoiseFilter { type: string; freq: number; q: number; gain: number }
 export interface Voice {
   name: string;
   amp?: number;
@@ -51,6 +55,7 @@ export interface Catalog {
   sample_group: Record<string, string>;
   synths: string[];
   synth_info: Record<string, [string, string]>;
+  noise: { name: string; types: Record<string, string>; limits: Record<string, [number, number]>; defaults: Record<'tone' | 'drum', Partial<Voice>>; max_bands: number; max_eq: number };
   fx_info: Record<string, { label: string; desc: string; mix: number; params: Record<string, [string, number, number, number]> }>;
 }
 /** ドラム・サイドチェインの音を同じ形で扱う: [開始マス, 長さ(マス), ベロシティ or 'X' などの文字] */

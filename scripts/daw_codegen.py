@@ -3,6 +3,7 @@
 プロジェクトは work/daw/<名前>.json。トラックの種類:
   drum   サンプルをグリッドで鳴らす(kick・snare・hat など)
   bass / chord / melody  シンセ。ピアノロールの音([拍の位置, 音名, 長さ(拍)])を鳴らす(役割の違いは音色・音域だけ)
+  音色に noise_eq を選ぶと、シンセ・サンプルの代わりに、ホワイトノイズを EQ で削った音(noise_eq.py)を鳴らす
   (古い形式の bass / chord = グリッド + コード進行 は、読み込むとき音程つきの音に直す)
   fx     エフェクト。ほかのトラック(targets。空なら全トラック)の live_loop を with_fx で包む。
          sidechain だけは、グリッド(steps)の X の位置で、対象の音量を一瞬下げて戻す(キックに合わせて息をする)
@@ -16,6 +17,7 @@ import json
 import math
 import re
 
+import noise_eq
 from common import ROOT
 
 CHORD_TYPES = {  # 名前 -> 音程(半音)。GUI の試聴とコード選びに使う。名前は Sonic Pi の chord の名前
@@ -134,6 +136,7 @@ SYNTH_INFO = {
     "pretty_bell": ["鍵盤・ベル", "きらっとしたベル"],
     "dull_bell": ["鍵盤・ベル", "鈍く落ち着いたベル"],
     "pluck": ["鍵盤・ベル", "撥弦(はじいた弦)。短く立ち上がって減衰する"],
+    "noise_eq": ["ノイズ", "ホワイトノイズを EQ で削って作る自作の音色。帯域を選んで、笛・風・ハット・スネアなどを作る"],
     "noise": ["ノイズ", "ホワイトノイズ。ライザーやスネアの飾りに"],
     "bnoise": ["ノイズ", "ブラウンノイズ。低域が重いノイズ"],
     "cnoise": ["ノイズ", "クリップノイズ。ざらついたノイズ"],
@@ -161,7 +164,11 @@ def catalog() -> dict:
     samples = sorted({n for names in c["samples"].values() for n in names})
     group_of = {n: g for g, names in c["samples"].items() for n in names}
     synths = sorted(n for n in c["synths"] if n not in NOT_MUSICAL)
-    return {"synths": synths, "samples": samples, "chords": CHORD_TYPES, "roots": ROOTS,
+    synths, samples = [*synths, noise_eq.NAME], [*samples, noise_eq.NAME]   # 自作の音色。ドラムと音程つきのどちらでも選べる
+    group_of[noise_eq.NAME] = "自作(ノイズ)"
+    noise = {"name": noise_eq.NAME, "types": noise_eq.EQ_TYPES, "limits": noise_eq.LIMITS, "defaults": noise_eq.DEFAULTS,
+             "max_bands": noise_eq.MAX_BANDS, "max_eq": noise_eq.MAX_EQ}
+    return {"synths": synths, "samples": samples, "noise": noise, "chords": CHORD_TYPES, "roots": ROOTS,
             "fx_info": {n: {"label": v[0], "desc": v[1], "mix": v[2], "params": {k: list(q) for k, q in v[3].items()}}
                         for n, v in FX_INFO.items()},
             "synth_info": {n: SYNTH_INFO.get(n, ["その他", ""]) for n in synths},
@@ -428,9 +435,7 @@ def validate(project: dict) -> dict:
             tracks.append(fx_track(t, tid, v, bars * cells_bar))
             continue
         pool = cat["samples"] if kind == "drum" else cat["synths"]
-        if kind == "drum" and is_vocal_wav(name):   # 歌声・取り込んだ wav(work/vocals, work/samples 内)は、サンプル名の代わりにパスで指せる
-            pass
-        elif kind != "drum" and name not in pool and sample_pitches(name):   # 音名つき wav のフォルダ(work/samples/<楽器>)は、音程つきサンプル楽器になる
+        if kind == "drum" and is_vocal_wav(name):   # 歌声の wav(work/vocals 内)は、サンプル名の代わりにパスで指せる
             pass
         elif name not in pool:
             raise ValueError(f"{tid}: 音色が見つかりません: {name}")
@@ -446,22 +451,18 @@ def validate(project: dict) -> dict:
         if kind == "drum" and num(v.get("rate"), -2, 2, 1) not in (0, 1):   # サンプルの再生速度。-1 = 逆再生(リバース)
             voice["rate"] = round(num(v.get("rate"), -2, 2, 1), 2)
         if kind != "drum":
-            voice["cutoff"] = int(num(v.get("cutoff"), 20, 130, 100))
+            voice["cutoff"] = int(num(v.get("cutoff"), 20, 130, 130 if name == noise_eq.NAME else 100))
             voice["env"] = v.get("env") if v.get("env") in ENVS else "stab"
-            if v.get("skip") is not None and num(v.get("skip"), 0, 8, 0) > 0:   # wav 楽器: 元の音の頭を飛ばす秒数(ゆっくり立ち上がる音源の、途中から鳴らす)
-                voice["skip"] = round(num(v.get("skip"), 0, 8, 0), 2)
-            if num(v.get("vibrato"), 0, 2, 0) > 0:   # wav 楽器: ビブラート(音程の周期的な揺れ)。幅(半音)・速さ(Hz)・かかり始めるまでの拍
-                voice["vibrato"] = round(num(v.get("vibrato"), 0, 2, 0), 2)
-                voice["vibrato_rate"] = round(num(v.get("vibrato_rate"), 1, 12, 5.5), 2)
-                voice["vibrato_delay"] = round(num(v.get("vibrato_delay"), 0, 4, 0.25), 2)
             for key, hi in (("attack", 2), ("release", 4)):   # env の attack / release(拍)を個別に上書きする(省略すると env の値)
                 if v.get(key) is not None:
                     voice[key] = round(num(v.get(key), 0, hi, ENV_BEATS[voice["env"]][0 if key == "attack" else 1]), 3)
-            if num(v.get("glide"), 0, 2, 0) > 0 and (name in pool or sample_pitches(name)):   # グライド(ポルタメント): 次の音に続くとき、音の最後の glide 拍で次の音程へ滑る
+            if num(v.get("glide"), 0, 2, 0) > 0:   # グライド(ポルタメント): 次の音に続くとき、音の最後の glide 拍で次の音程へ滑る
                 voice["glide"] = round(num(v.get("glide"), 0, 2, 0), 2)
             if name.startswith("mod_"):   # mod_* は音程を周期的に揺らせる。ビブラート = 小さい mod_range をゆっくり揺らす
                 voice["mod_range"] = round(num(v.get("mod_range"), 0, 12, 0.4), 2)    # 揺れの幅(半音)
                 voice["mod_phase"] = round(num(v.get("mod_phase"), 0.05, 2, 0.35), 2)  # 揺れの周期(拍)
+        if name == noise_eq.NAME:
+            voice.update(noise_eq.normalize(v, kind == "drum"))
         if kind != "drum":  # bass / chord / melody はすべて音程つきの音(ピアノロール)
             beats_total = bars * meter
             raw = t.get("notes")
@@ -575,38 +576,13 @@ def bend_rows(notes: list, glide: float):
     return rows
 
 
-WAV_DIRS = ("vocals", "samples")   # ユーザー/AI が置いた wav の置き場(work/ の下)
-SAMPLE_PITCH = re.compile(r"^([A-Ga-g])([#b]?)(-?\d)$")   # ファイル名の `_` 区切りの 1 語が音名(例 A#3, Bb2, C4)
-
-
 def is_vocal_wav(name) -> bool:
-    """work/vocals/ か work/samples/ の中の、実在する .wav への絶対パスか(歌声・取り込んだ wav を DAW のドラム行で鳴らす用)。"""
+    """work/vocals/ の中の、実在する .wav のパスか(歌声を DAW のドラム行で鳴らす用)。"""
     try:
         p = (ROOT / str(name)).resolve()   # 相対パスは ROOT(リポジトリ直下)から。stem に入れても環境で変わらない
-        return p.suffix == ".wav" and p.is_file() and any(p.is_relative_to((ROOT / "work" / d).resolve()) for d in WAV_DIRS)
+        return p.suffix == ".wav" and p.is_file() and p.is_relative_to((ROOT / "work" / "vocals").resolve())
     except (OSError, ValueError):
         return False
-
-
-def sample_pitches(name) -> list[tuple[int, str]]:
-    """work/samples/ の中のフォルダにある、音名つきの wav の一覧 [(MIDI 番号, 絶対パス)]。音名はファイル名の `_` 区切りの 1 語から読む。
-    同じ音が複数あれば(ラウンドロビン・マイク違い)、名前順で最初の 1 つ。フォルダでなければ空。"""
-    try:
-        d = (ROOT / str(name)).resolve()
-        if not (d.is_dir() and d.is_relative_to((ROOT / "work" / "samples").resolve())):
-            return []
-    except (OSError, ValueError):
-        return []
-    found: dict[int, str] = {}
-    for f in sorted(d.rglob("*.wav")):
-        for tok in f.stem.split("_"):
-            m = SAMPLE_PITCH.match(tok)
-            if m:
-                letter, acc, octv = m.groups()
-                midi = 12 * (int(octv) + 1) + {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}[letter.lower()] + {"#": 1, "b": -1, "": 0}[acc]
-                found.setdefault(midi, str(f))
-                break
-    return sorted(found.items())
 
 
 def sample_ref(name: str) -> str:
@@ -655,16 +631,27 @@ def opts_str(voice: dict, kind: str) -> str:
     return ", ".join(parts)
 
 
-def sample_opts(voice: dict) -> str:
-    """音程つきサンプル楽器の sample のオプション。env は attack / release(拍)、sustain は音の長さ l。"""
+def noise_opts(voice: dict) -> str:
+    """noise_eq の音程つきの音の sample のオプション。env は attack / release(拍)。sustain(音の長さ)は呼ぶ側で足す。"""
     att, rel = env_beats(voice)
     parts = [f"amp: {amp_expr(voice)}"]
     if voice.get("pan"):
         parts.append(f"pan: {voice['pan']:g}")
-    if voice.get("skip"):
-        # start は 0〜1 の割合。秒を、その wav の長さ(秒)で割る。sample_duration は BPM で割った値(拍)を返すので、60 / BPM を掛けて秒に戻す
-        parts.append(f"start: {voice['skip']:g} / (sample_duration(f) * 60.0 / current_bpm)")
     return ", ".join(parts + [f"cutoff: {voice['cutoff']}", f"attack: {att:g}", f"release: {rel:g}"])
+
+
+def noise_table(tid: str, voice: dict, notes: list, bpm: float) -> list[str]:
+    """noise_eq の音程つきトラック用: 使う高さごとに音を作り、MIDI 番号 → wav の表にする。
+    wav の長さは、その高さのいちばん長い音(attack + 長さ + release)に足りる秒数。ピッチを上げる音は、速く読む分だけ長くする。"""
+    att, rel = env_beats(voice)
+    need: dict[int, float] = {}
+    for n in notes:
+        midi, up = name_midi(n[1]), max(n[4], 0) if len(n) > 4 else 0
+        need[midi] = max(need.get(midi, 0), (att + n[2] + rel) * 60 / bpm * 2 ** (up / 12))
+    params = noise_eq.normalize(voice, False)
+    table = ", ".join(f"{m} => {json.dumps(noise_eq.render(params, m, math.ceil(sec + 0.05)))}" for m, sec in sorted(need.items()))
+    return [f"noise_{tid} = {{{table}}}   # MIDI 番号 => ホワイトノイズを EQ で削った音",
+            f"noise_{tid}.each_value {{ |f| load_sample f }}   # 鳴らす前に読み込む(1 周目の遅れを防ぐ)"]
 
 
 def active(tracks: list[dict]) -> list[dict]:
@@ -760,10 +747,10 @@ def generate(project: dict, lead: dict | None = None) -> str:
     def bent_rows(rows):
         return ", ".join(f"[{r[0]:g}, {pitch_sym(r[1])}, {r[2]:g}, {r[3]}, {r[4]:g}, {r[5]:g}, {r[6]:g}]" for r in rows)
 
-    def bends(t, lt, glide, force=False):
+    def bends(t, lt, glide):
         """ベンドつきの行 (全体, 1 周目)。どちらかにあれば、列の数をそろえて両方に作る。なければ (None, None)。"""
         full, part = bend_rows(t["notes"], glide), bend_rows(lt["notes"], glide) if lt else None
-        if full is None and part is None and not force:
+        if full is None and part is None:
             return None, None
 
         def flat(ns):
@@ -774,39 +761,30 @@ def generate(project: dict, lead: dict | None = None) -> str:
     for t in music:
         i, v = t["id"], t["voice"]
         lt = head_of.get(i)
+        noise = v["name"] == noise_eq.NAME
         if t["kind"] == "drum":   # 1 マスごとのベロシティで、サンプルを鳴らす
+            if noise:
+                ref = json.dumps(noise_eq.render(noise_eq.normalize(v, True)))
+                out.append(f"load_sample {ref}   # ホワイトノイズを EQ で削った音")
+            else:
+                ref = sample_ref(v["name"])
             out += data_lines(f"hits_{i}", hit_rows(t), "[拍の位置, ベロシティ]", hit_rows(lt) if lt else None)
             opts = [f"amp: {amp_expr(v)}"] + ([f"pan: {v['pan']:g}"] if v.get("pan") else []) + ([f"rate: {v['rate']:g}"] if v.get("rate") else [])
             loops[i] = [f"live_loop :{i} do", *lap_head(f"hits_{i}", "b, vel", total, lead_total),
-                        f"    sample {sample_ref(v['name'])}, {', '.join(opts)}", "    t = b", "  end", *lap_tail(total, lead_total)]
-        elif sample_pitches(v["name"]):   # 音名つき wav: いちばん近い音の wav を rate で音程をずらして鳴らす
-            table = ", ".join(f"[{m}, {json.dumps(path)}]" for m, path in sample_pitches(v["name"]))
-            out.append(f"smp_{i} = [{table}]   # [MIDI 番号, wav]")
-            rows, lead_rows = bends(t, lt, v.get("glide", 0), force=bool(v.get("vibrato")))
-            if v.get("vibrato"):   # ビブラート(+グライド): 音の間じゅう、細かい刻みで rate を動かす(0.05 拍ごとに control)
+                        f"    sample {ref}, {', '.join(opts)}", "    t = b", "  end", *lap_tail(total, lead_total)]
+        elif noise:   # ホワイトノイズを EQ で削った音。高さごとに作った wav を鳴らす
+            rows, lead_rows = bends(t, lt, v.get("glide", 0))
+            bent = rows is not None
+            out += noise_table(i, v, (rows if bent else t["notes"]) + ((lead_rows if bent else lt["notes"]) if lt else []), p["bpm"])
+            if bent:   # グライド・ベンド: sample の rate を、滑り始める拍で次の音程へ動かす(rate_slide)
                 out += data_lines(f"notes_{i}", bent_rows(rows), "[拍の位置, 音名, 長さ(拍), ベロシティ, ピッチベンド(半音), 滑り始めまでの拍, 滑る拍数]", bent_rows(lead_rows) if lt else None)
-                vd, vr, vl = v["vibrato"], v["vibrato_rate"], v["vibrato_delay"]
-                loops[i] = [f"live_loop :{i} do", *lap_head(f"notes_{i}", "b, n, l, vel, bd, gs, g", total, lead_total),
-                            f"    m, f = smp_{i}.min_by {{ |k, _| (k - note(n)).abs }}",
-                            f"    s = sample f, rate: 2**((note(n) - m) / 12.0), {sample_opts(v)}, sustain: l * 60.0 / current_bpm, rate_slide: 0.05",
-                            "    in_thread do", "      k = 0.0", "      while k < l",
-                            "        sg = (bd != 0 && k >= gs) ? bd * [(k - gs) / g, 1.0].min : 0.0",
-                            f"        vb = {vd:g} * [[(k - {vl:g}) / 0.5, 0.0].max, 1.0].min * Math.sin(2 * Math::PI * {vr:g} * k * 60.0 / current_bpm)   # 幅 {vd:g} 半音・{vr:g} Hz。かかり始めは {vl:g} 拍後から 0.5 拍かけて深くなる",
-                            "        control s, rate: 2**((note(n) + sg + vb - m) / 12.0)", "        sleep 0.05", "        k += 0.05", "      end", "    end",
-                            "    t = b", "  end", *lap_tail(total, lead_total)]
-            elif rows is not None:   # グライド・ベンド: sample の rate を、滑り始める拍で次の音程へ動かす(rate_slide)
-                out += data_lines(f"notes_{i}", bent_rows(rows), "[拍の位置, 音名, 長さ(拍), ベロシティ, ピッチベンド(半音), 滑り始めまでの拍, 滑る拍数]", bent_rows(lead_rows) if lt else None)
-                loops[i] = [f"live_loop :{i} do", *lap_head(f"notes_{i}", "b, n, l, vel, bd, gs, g", total, lead_total),
-                            f"    m, f = smp_{i}.min_by {{ |k, _| (k - note(n)).abs }}",
-                            f"    s = sample f, rate: 2**((note(n) - m) / 12.0), {sample_opts(v)}, sustain: l * 60.0 / current_bpm, rate_slide: g",
-                            "    if bd != 0", "      in_thread do", "        sleep gs", "        control s, rate: 2**((note(n) + bd - m) / 12.0)", "      end", "    end",
-                            "    t = b", "  end", *lap_tail(total, lead_total)]
+                play = [f"    s = sample noise_{i}[note(n)], {noise_opts(v)}, sustain: l, rate_slide: g",
+                        "    if bd != 0", "      in_thread do", "        sleep gs", "        control s, rate: 2**(bd / 12.0)", "      end", "    end"]
             else:
                 out += data_lines(f"notes_{i}", note_rows(t), "[拍の位置, 音名, 長さ(拍), ベロシティ]", note_rows(lt) if lt else None)
-                loops[i] = [f"live_loop :{i} do", *lap_head(f"notes_{i}", "b, n, l, vel", total, lead_total),
-                            f"    m, f = smp_{i}.min_by {{ |k, _| (k - note(n)).abs }}",
-                            f"    sample f, rate: 2**((note(n) - m) / 12.0), {sample_opts(v)}, sustain: l * 60.0 / current_bpm",
-                            "    t = b", "  end", *lap_tail(total, lead_total)]
+                play = [f"    sample noise_{i}[note(n)], {noise_opts(v)}, sustain: l"]
+            loops[i] = [f"live_loop :{i} do", *lap_head(f"notes_{i}", f"b, n, l, vel{', bd, gs, g' if bent else ''}", total, lead_total),
+                        *play, "    t = b", "  end", *lap_tail(total, lead_total)]
         else:
             rows, lead_rows = bends(t, lt, v.get("glide", 0))
             bent = rows is not None

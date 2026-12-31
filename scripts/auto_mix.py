@@ -49,6 +49,8 @@ def role_of(t: dict, has_lead: bool) -> str:
     name = str(t["voice"].get("name", "")).split("/")[-1].lower()
     tid = t["id"].lower()
     if t["kind"] == "drum":
+        if name == "noise_eq":   # 自作の音色は、名前から役割が分からないので id で見る
+            return next((r for r in ("kick", "snare", "hat", "cymbal") if r in tid), "fx")
         if name.startswith("rev_"):
             return "fx"
         if name.startswith("bd_") or "kick" in tid:
@@ -60,7 +62,7 @@ def role_of(t: dict, has_lead: bool) -> str:
         if re.search(r"cymbal|splash", name):
             return "cymbal"
         return "fx"
-    if "noise" in name:
+    if "noise" in name and name != "noise_eq":
         return "fx"
     if t["kind"] == "bass":
         return "sub" if name == "sine" else "bass"
@@ -74,7 +76,7 @@ def role_of(t: dict, has_lead: bool) -> str:
 def assign_roles(tracks: list[dict], override: dict[str, str] | None = None) -> dict[str, str]:
     """音を持つトラックの id → 役割。主旋律(lead)は、melody のうち音が最も多い 1 本。"""
     override = override or {}
-    melodies = [t for t in tracks if t["kind"] == "melody" and "noise" not in str(t["voice"].get("name"))]
+    melodies = [t for t in tracks if t["kind"] == "melody" and role_of(t, True) != "fx"]
     lead = max(melodies, key=lambda t: len(t.get("notes") or []))["id"] if melodies else None
     return {t["id"]: override.get(t["id"]) or role_of(t, t["id"] != lead) for t in tracks}
 

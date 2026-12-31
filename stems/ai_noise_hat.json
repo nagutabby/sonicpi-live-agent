@@ -1,0 +1,21 @@
+{
+  "name": "ノイズ ハット",
+  "kind": "drum",
+  "voice": {
+    "name": "noise_eq",
+    "amp": 0.5,
+    "pan": 0.2,
+    "bands": [],
+    "eq": [
+      {
+        "type": "highpass",
+        "freq": 8000,
+        "q": 0.8,
+        "gain": 0
+      }
+    ],
+    "decay": 0.06
+  },
+  "description": "ノイズの高域だけを残した短いハット",
+  "source": "ai"
+}

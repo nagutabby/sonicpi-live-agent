@@ -39,6 +39,8 @@ scripts/play.sh work/renders/current_v1.wav              # 試聴
 uv run scripts/daw_server.py --open   # http://127.0.0.1:8765/
 ```
 
+音色 `noise_eq` を選ぶと、ホワイトノイズを EQ で削って自分の音源を作れます([docs/noise-eq.md](docs/noise-eq.md))。
+
 ## 開発
 - Python: `uv run ruff check .` / `uv run pytest`
 - 画面(`web/` に移動して実行): `pnpm check`(型)/ `pnpm test`(仕様テスト。Google Chrome が要る)/ `pnpm dev`(開発サーバー。API は起動中の `daw_server.py` に中継する)
@@ -47,5 +49,5 @@ uv run scripts/daw_server.py --open   # http://127.0.0.1:8765/
 ## ライセンス
 | 対象 | ライセンス |
 |---|---|
-| コード(`scripts/`、`songs/*.rb`、ドキュメントなど) | MIT([LICENSE-MIT](LICENSE-MIT)) |
-| 曲の録音(`songs/*.mp3`) | CC BY 4.0([LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0)) |
+| コード(`scripts/`、ドキュメントなど) | MIT([LICENSE-MIT](LICENSE-MIT)) |
+| 曲の録音 | CC BY 4.0([LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0)) |

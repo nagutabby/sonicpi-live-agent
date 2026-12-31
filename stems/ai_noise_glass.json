@@ -1,0 +1,32 @@
+{
+  "name": "ノイズ ガラス",
+  "kind": "melody",
+  "voice": {
+    "name": "noise_eq",
+    "amp": 0.7,
+    "pan": 0,
+    "cutoff": 130,
+    "env": "pluck",
+    "release": 1.2,
+    "bands": [
+      {
+        "freq": 1,
+        "q": 150,
+        "gain": 0
+      },
+      {
+        "freq": 2.76,
+        "q": 150,
+        "gain": -6
+      },
+      {
+        "freq": 5.4,
+        "q": 150,
+        "gain": -12
+      }
+    ],
+    "eq": []
+  },
+  "description": "整数倍でない帯域(2.76 倍・5.4 倍)の、金属やガラスのような響き",
+  "source": "ai"
+}

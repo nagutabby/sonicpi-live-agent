@@ -10,7 +10,7 @@ def track(i, kind, name, events=(), **extra):
 def test_roles_from_kind_and_voice():
     ts = [
         track("kick", "drum", "bd_haus"), track("sn", "drum", "sn_dolf"), track("h", "drum", "hat_cab"),
-        track("c", "drum", "drum_cymbal_hard"), track("rc", "drum", "work/samples/reverse/rev_snare.wav"),
+        track("c", "drum", "drum_cymbal_hard"), track("rc", "drum", "work/vocals/rev_snare.wav"),
         track("sub", "bass", "sine"), track("b", "bass", "dsaw"), track("n", "melody", "noise", [[0, "a4", 1, 60]] * 9),
         track("a", "melody", "pluck", [[0, "a4", 1, 60]] * 3), track("bell", "melody", "pretty_bell", [[0, "a4", 1, 60]]),
         track("pad", "chord", "prophet", [[0, "a3", 4, 60]]), track("arp", "chord", "pluck", [[0, "a3", 0.25, 60]]),
